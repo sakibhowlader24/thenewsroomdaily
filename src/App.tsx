@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, Link, useParams, Navigate, useSearchParam
 import { ARTICLES } from './data/articles'
 import { CATEGORIES, SITE_NAME, categoryBySlug } from './data/site'
 import {
-  fetchPublishedArticles, fetchArticleBySlug, fetchRelatedArticles, isDuePublished,
+  fetchPublishedArticles, loadCachedPublishedArticles, saveCachedPublishedArticles, fetchArticleBySlug, fetchRelatedArticles, isDuePublished,
   fetchArticleById, articleUrl,
   incrementArticleViews,
   fetchHomepageCategories,
@@ -45,11 +45,11 @@ export function useSeo(title: string, description: string) {
 }
 
 function useArticles(): { articles: PublicArticle[]; loading: boolean } {
-  const [articles, setArticles] = useState<PublicArticle[]>(ARTICLES as PublicArticle[])
-  const [loading, setLoading] = useState(true)
+  const [articles, setArticles] = useState<PublicArticle[]>(() => loadCachedPublishedArticles() ?? (ARTICLES as PublicArticle[]))
+  const [loading, setLoading] = useState(() => loadCachedPublishedArticles() === null)
   useEffect(() => {
     let live = true
-    fetchPublishedArticles().then((list) => { if (live) setArticles(list) }).catch(() => {}).finally(() => { if (live) setLoading(false) })
+    fetchPublishedArticles().then((list) => { if (live) { setArticles(list); saveCachedPublishedArticles(list) } }).catch(() => {}).finally(() => { if (live) setLoading(false) })
     return () => { live = false }
   }, [])
   return { articles, loading }
