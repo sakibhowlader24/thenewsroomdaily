@@ -128,14 +128,18 @@ export function articleToRow(a: PublicArticle): Omit<ArticleRow, 'id' | 'correct
   }
 }
 
-// Public read: visible articles (Published, or Scheduled and due), newest first,
+export const HOMEPAGE_ARTICLES_CACHE_KEY = 'newsroom-homepage-articles-v1';
+export function loadCachedPublishedArticles(): PublicArticle[] | null {
+    try { const raw = localStorage.getItem(HOMEPAGE_ARTICLES_CACHE_KEY); if (!raw) return null; const parsed: unknown = JSON.parse(raw); if (!parsed || typeof parsed !== 'object' || !Array.isArray((parsed as { articles?: unknown }).articles)) return null; const articles = (parsed as { articles: PublicArticle[] }).articles; return articles.length ? articles : null; } catch 
+    
+    { return null; } } export function saveCachedPublishedArticles(articles: PublicArticle[]): void { try { localStorage.setItem(HOMEPAGE_ARTICLES_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), articles })); } catch { /* ignore: storage must never break the homepage */ } } // Public read: visible articles (Published, or Scheduled and due), newest first,
 // featured articles pinned at the top. Falls back to the local seed data when
 // Supabase cannot be reached. Trashed articles are never returned.
 export async function fetchPublishedArticles(): Promise<PublicArticle[]> {
   if (!supabase) return ARTICLES as PublicArticle[]
   const { data, error } = await supabase
     .from('articles')
-    .select('*')
+    .select('id, slug, title, excerpt, meta_description, cover_image, cover_alt, category, published_at, scheduled_at, status, is_featured, views')
     .is('deleted_at', null)
     .order('published_at', { ascending: false })
   if (error || !data) return ARTICLES as PublicArticle[]
