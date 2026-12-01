@@ -83,7 +83,7 @@ async function fetchFromSupabase() {
   }
   const endpoint =
     `${url.replace(/\/+$/, '')}/rest/v1/articles` +
-    '?select=id,category,published_at,scheduled_at,status,updated_at,deleted_at' +
+    '?select=id,category,published_at,scheduled_at,status,corrected_at,deleted_at' +
     '&deleted_at=is.null&order=published_at.desc&limit=1000';
   const response = await fetch(endpoint, {
     headers: {
@@ -104,7 +104,7 @@ async function fetchFromSupabase() {
     .map((row) => ({
       id: Number(row.id),
       category: String(row.category),
-      date: toDate(row.published_at || row.scheduled_at || row.updated_at, today()),
+      date: toDate(row.published_at || row.scheduled_at || row.corrected_at, today()),
     }))
     .filter((article) => Number.isFinite(article.id) && article.category);
 }
