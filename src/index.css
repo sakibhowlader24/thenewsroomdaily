@@ -101,3 +101,32 @@ nav[aria-label="Table of contents"] a { overflow-wrap: break-word; word-break: b
 @media print {
   .bbc-article-headline-block { display: block !important; }
 }
+
+
+/* BBC-style homepage — mobile only (max-width: 767px). First story stays big (full-width image, large bold serif headline, 2-3 line summary); every following story in LATEST ARTICLES and the category sections becomes a small row: 112px thumbnail on the left, bold serif headline on the right, separated by thin dividers. No LIVE badge or live-style label is added anywhere. Desktop (md and up), the header, footer and article pages are untouched: every rule below lives inside this max-width: 767px block and is scoped to the homepage-only classes added in App.tsx. */
+@media (max-width: 767px) {
+  .bbc-mobile-hero { min-width: 0; }
+  .bbc-mobile-hero .hero-cover { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .bbc-mobile-hero h1 { font-family: "Playfair Display", Merriweather, Georgia, "Times New Roman", serif; font-size: 30px; line-height: 1.15; font-weight: 900; }
+  .bbc-mobile-hero h1 a { overflow-wrap: break-word; }
+  .bbc-mobile-hero .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; font-size: 15px; line-height: 1.5; }
+  .bbc-mobile-hero .grid { gap: 24px; }
+  .bbc-mobile-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .bbc-mobile-category .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .bbc-mobile-rows > article, .bbc-mobile-category .grid > article { display: flex; align-items: flex-start; gap: 12px; min-width: 0; padding: 14px 0; border-bottom: 1px solid #e5e7eb; }
+  .bbc-mobile-rows > article > a, .bbc-mobile-category .grid > article > a { flex: 0 0 112px; width: 112px; height: 84px; display: block; }
+  .bbc-mobile-rows > article > a img, .bbc-mobile-category .grid > article > a img { width: 112px; height: 84px; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .bbc-mobile-rows > article > div, .bbc-mobile-category .grid > article > div { flex: 1 1 auto; min-width: 0; padding-top: 0; }
+  .bbc-mobile-rows > article h3, .bbc-mobile-category .grid > article h3 { font-family: "Playfair Display", Merriweather, Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.3; font-weight: 700; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; }
+  .bbc-mobile-rows > article > div > p.line-clamp-1, .bbc-mobile-category .grid > article > div > p.line-clamp-1 { display: none; }
+  .bbc-mobile-rows > article > div > span, .bbc-mobile-category .grid > article > div > span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 6px; }
+  .bbc-mobile-rows > article > div > span > p, .bbc-mobile-category .grid > article > div > span > p { margin-top: 0; font-size: 12px; }
+  .bbc-mobile-rows > article > div > span > button, .bbc-mobile-category .grid > article > div > span > button { padding: 4px 10px; font-size: 11px; }
+  .dark .bbc-mobile-rows > article, .dark .bbc-mobile-category .grid > article { border-bottom-color: #24405E; }
+  .bbc-mobile-feature > div { display: flex; align-items: flex-start; gap: 12px; }
+  .bbc-mobile-feature > div > div:first-child { order: 2; flex: 1 1 auto; min-width: 0; }
+  .bbc-mobile-feature > div > div:last-child { order: 1; flex: 0 0 112px; width: 112px; }
+  .bbc-mobile-feature img { width: 112px; height: 84px; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .bbc-mobile-feature h2 { font-family: "Playfair Display", Merriweather, Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.3; font-weight: 700; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; }
+  .bbc-mobile-feature .line-clamp-3 { display: none; } /* Homepage newsletter, mobile only: move it to the bottom of the homepage, make it small and minimalist, and use light colours in light mode. */ div:has(> .home-newsletter) { display: flex; flex-direction: column; } .home-newsletter { order: 99; margin: 0; padding: 16px; border-top: 1px solid #e5e7eb; border-radius: 8px; background-color: #ffffff; color: #0F2A44; } .home-newsletter .newsletter-title { color: #0F2A44; font-size: 19px; line-height: 1.3; } .home-newsletter > h2 + p { margin-top: 4px; font-size: 13px; color: #475569; } .home-newsletter form { margin-top: 12px; } .home-newsletter form > label { font-size: 13px; color: #0F2A44; } .home-newsletter form > span { flex-direction: column; align-items: stretch; } .home-newsletter form input { flex: none; width: 100%; } .home-newsletter form button { width: 100%; background-color: #C8102E; } .home-newsletter form > span + span { color: #6B7280; } .dark .home-newsletter { border-top-color: #24405E; background-color: #122840; color: #f1f5f9; } .dark .home-newsletter .newsletter-title { color: #ffffff; } .dark .home-newsletter > h2 + p { color: #cbd5e1; } .dark .home-newsletter form > label { color: #f1f5f9; } .dark .home-newsletter form > span + span { color: #94a3b8; } .dark .home-newsletter form input { background-color: #0B1B2E; }
+}
