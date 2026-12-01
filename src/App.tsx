@@ -73,7 +73,7 @@ const relativeDay = (s: string): string => { const d = new Date(s); if (Number.i
         </Link>
   )}
       <div className="pt-4">
-        <header className="bbc-article-headline-block mx-auto w-full max-w-[728px] text-left"><p className="text-xs font-bold tracking-wide text-[#C8102E]">{cat?.name.toUpperCase()}</p>
+        <p className="text-xs font-bold tracking-wide text-[#C8102E]">{cat?.name.toUpperCase()}</p>
         <h3 className="text-[22px] font-bold mt-2 leading-snug">
           <Link to={articleUrl(a)} className="hover:text-[#C8102E] hover:underline">{a.title}</Link>
         </h3>
