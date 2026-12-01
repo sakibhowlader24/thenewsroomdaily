@@ -126,9 +126,9 @@ function Layout({ children }: { children: ReactNode }) {
             <button className="md:hidden w-9 h-9 shrink-0 flex items-center justify-center -ml-1" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => { setMenuOpen(!menuOpen); setSearchOpen(false) }}>
               <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
             </button>
-            <Link to="/" className="text-center py-3 md:py-4 hover:opacity-90 min-w-0" aria-label="The Newsroom Daily home">
-              <span className="block font-serif font-black text-4xl md:text-5xl leading-none tracking-tight text-white">The Newsroom</span>
-              <span className="mt-1 flex items-center justify-center gap-2 text-[#C8102E] font-black tracking-[0.35em] md:tracking-[0.45em] text-xs md:text-sm">DAILY <span className="inline-block w-3 h-3 bg-[#C8102E]" aria-hidden="true" /></span>
+            <Link to="/" className="site-header-logo text-center py-3 md:py-4 hover:opacity-90 min-w-0" aria-label="The Newsroom Daily home">
+              <span className="site-header-logo-main block font-serif font-black text-4xl md:text-5xl leading-none tracking-tight text-white">The Newsroom</span>
+              <span className="mt-1 site-header-logo-daily flex items-center justify-center gap-2 text-[#C8102E] font-black tracking-[0.35em] md:tracking-[0.45em] text-xs md:text-sm">DAILY <span className="inline-block w-3 h-3 bg-[#C8102E]" aria-hidden="true" /></span>
             </Link>
             <span className="flex items-center gap-1.5 shrink-0">
               <button type="button" className="w-9 h-9 flex items-center justify-center rounded-full border border-white/50 text-white hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E] dark:hover:border-[#C8102E]" aria-label={searchOpen ? 'Close search' : 'Open search'} aria-expanded={searchOpen} onClick={() => { setSearchOpen(!searchOpen); setMenuOpen(false) }}>
