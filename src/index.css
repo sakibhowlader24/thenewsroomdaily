@@ -91,3 +91,13 @@ nav[aria-label="Table of contents"] a { overflow-wrap: break-word; word-break: b
   .bbc-article-body iframe { width: 100%; }
   .bbc-article-body blockquote { margin-top: 1.5rem; margin-bottom: 1.5rem; }
 }
+
+
+/* Desktop: the article body is plain text, not a card. */
+@media (min-width: 1024px) {
+  .bbc-article-body-text { background-color: transparent !important; border-width: 0 !important; padding: 0 !important; box-shadow: none !important; }
+  .dark .bbc-article-body-text { background-color: transparent !important; }
+}
+@media print {
+  .bbc-article-headline-block { display: block !important; }
+}
