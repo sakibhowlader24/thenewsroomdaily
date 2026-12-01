@@ -433,8 +433,7 @@ export function MostReadList({ articles, compact }: { articles: PublicArticle[];
         {mostRead.map((a, i) => (
           <li key={a.slug} className={compact ? "flex items-start gap-3 border-b border-gray-100 py-4 md:py-7 first:pt-0 last:border-b-0 last:pb-0 dark:border-[#24405E]/60" : "flex items-start gap-4"}>
             <span aria-hidden="true" className="font-serif text-3xl font-black leading-none text-[#C8102E]">{i + 1}</span>
-            {a.cover && (<Link to={articleUrl(a)} className="hidden shrink-0 md:block"><img src={a.cover} alt={a.cover_alt || a.title} loading="lazy" className="h-[54px] w-[72px] rounded-sm object-cover" /></Link>)}
-            
+            {a.cover && (<Link to={articleUrl(a)} className="hidden shrink-0 md:block"><img src={a.cover} alt={a.cover_alt || a.title} loading="lazy" className="h-[54px] w-[72px] rounded-sm object-cover" /></Link>)}            
             <span>
               <Link to={articleUrl(a)} className={compact ? "text-[15px] font-bold leading-snug text-[#0F2A44] hover:text-[#C8102E] hover:underline dark:text-slate-100 dark:hover:text-white" : "text-[18px] font-bold leading-snug text-[#0F2A44] hover:text-[#C8102E] hover:underline dark:text-slate-100 dark:hover:text-white"}>{a.title}</Link>
             </span>
