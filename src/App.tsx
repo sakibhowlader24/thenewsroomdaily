@@ -73,7 +73,7 @@ const relativeDay = (s: string): string => { const d = new Date(s); if (Number.i
         </Link>
   )}
       <div className="pt-4">
-        <p className="text-xs font-bold tracking-wide text-[#C8102E]">{cat?.name.toUpperCase()}</p>
+        <header className="bbc-article-headline-block mx-auto w-full max-w-[728px] text-left"><p className="text-xs font-bold tracking-wide text-[#C8102E]">{cat?.name.toUpperCase()}</p>
         <h3 className="text-[22px] font-bold mt-2 leading-snug">
           <Link to={articleUrl(a)} className="hover:text-[#C8102E] hover:underline">{a.title}</Link>
         </h3>
@@ -322,10 +322,10 @@ function ArticlePage() {
   const words = countWords(a.content.join(' '))
   const minutes = Math.max(1, Math.ceil(words / 200))
   return (
-    <article>
+    <article className="bbc-article-page w-full">
       <ReadingProgressBar />
-      <p className="text-xs font-bold tracking-wide text-[#C8102E]">{categoryBySlug(a.category)?.name.toUpperCase()}</p>
-      <h1 className="text-3xl md:text-4xl font-black mt-2 leading-tight">{a.title}</h1>
+      <header className="bbc-article-headline-block mx-auto w-full max-w-[728px] text-left"><p className="text-xs font-bold tracking-wide text-[#C8102E]">{categoryBySlug(a.category)?.name.toUpperCase()}</p>
+      <h1 className="bbc-article-headline font-serif text-3xl md:text-4xl lg:text-[42px] lg:leading-[48px] font-black mt-2 leading-tight">{a.title}</h1>
       <p className="text-sm text-[#6B7280] mt-3">{a.date} | The Newsroom Daily | {minutes} min read{a.views > 0 ? ` \u00B7 ${a.views} views` : ''}</p>
       <div className="mt-4 flex flex-nowrap items-center gap-1.5 overflow-x-auto print-hidden" data-testid="reader-controls" aria-label="Article toolbar">
         <FontSizeControl size={fontSize} onChange={setFontSize} />
@@ -335,7 +335,7 @@ function ArticlePage() {
         <ShareButtons article={a} />
         <BookmarkButton article={a} />
       </div>
-      {toc.length > 0 && (
+      <div className="mt-5 flex items-center gap-3"><span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0F2A44] text-base font-bold text-white dark:bg-[#24405E]">{a.author ? a.author.charAt(0).toUpperCase() : 'N'}</span><span><span className="block text-[15px] font-bold leading-tight text-[#0F2A44] dark:text-white">{a.author}</span><span className="block text-sm leading-tight text-[#6B7280] dark:text-slate-400">{a.author === 'The Newsroom Daily' ? 'Editorial team' : SITE_NAME}</span></span></div>{toc.length > 0 && (
         <nav aria-label="Table of contents" className="mt-6 w-full max-w-full box-border overflow-hidden bg-white border rounded-lg p-5 shadow-sm dark:bg-[#122840] dark:border-[#24405E] print-hidden">
           <button type="button" data-testid="toc-toggle" aria-expanded={tocOpen} aria-controls="toc-list" onClick={() => setTocOpen(!tocOpen)} className="flex w-full items-center justify-between gap-2 text-left font-bold text-[#0F2A44] dark:text-slate-100">
             <span>On this page</span>
@@ -348,8 +348,8 @@ function ArticlePage() {
           )}
         </nav>
       )}
-      {a.cover && (<img src={a.cover} alt={a.cover_alt || a.title} className="w-full rounded-lg mt-6 print:hidden" />)}
-      <div data-testid="article-body" data-font-size={fontSize} style={{ fontSize: ARTICLE_FONT_SIZE_PX[fontSize] }} className="mt-6 space-y-4 leading-relaxed bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
+      </header>{a.cover && (<figure className="bbc-article-hero mx-auto mt-8 w-full max-w-[930px]"><img src={a.cover} alt={a.cover_alt || a.title} className="w-full rounded-lg print:hidden" /><figcaption className="mt-2 text-sm text-[#6B7280] dark:text-slate-400">Cover image &middot; {SITE_NAME}</figcaption></figure>)}
+      <div className="bbc-article-body mx-auto w-full max-w-[728px]"><div data-testid="article-body" data-font-size={fontSize} style={{ fontSize: ARTICLE_FONT_SIZE_PX[fontSize] }} className="bbc-article-body-text mt-6 space-y-4 leading-relaxed bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
         {a.content.map((block, i) => {
           if (block.startsWith('## ')) return <h2 key={i} id={blockAnchorId(a.content, i)} className="text-2xl font-bold mt-2 scroll-mt-24">{block.slice(3)}</h2>
           return <p key={i} id={blockAnchorId(a.content, i)} className="scroll-mt-24">{renderRichText(block)}</p>
@@ -361,8 +361,8 @@ function ArticlePage() {
       <div className="mt-6 print-hidden">
         <ShareButtons article={a} />
       </div>
-      <RelatedArticles a={a} />
-      <p className="mt-8 print-hidden"><Link to="/" className="text-[#C8102E] underline">&larr; Back to home</Link></p>
+      </div><div className="mx-auto w-full max-w-[930px]"><RelatedArticles a={a} />
+      <p className="mt-8 print-hidden"><Link to="/" className="text-[#C8102E] underline">&larr; Back to home</Link></p></div>
     </article>
   )
 }
