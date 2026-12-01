@@ -176,6 +176,18 @@ export function ReadingProgressBar() {
 }
 
 // ---- Rich text: turn markdown links, legacy "(link to URL)" notes and bare URLs in article body blocks into clickable links. Same-site URLs become internal <Link> so a future domain change never breaks them. ----
+// Article bodies stored in Supabase still link to the old
+// thenewsroomdaily.vercel.app host. Rewrite those links to the
+// canonical thenewsroomdaily.com host here, at render time, so every
+// article (old and future) shows the new domain without touching the
+// stored content.
+const LEGACY_SITE_HOST = 'thenewsroomdaily.vercel.app'
+const CANONICAL_SITE_URL = 'https://thenewsroomdaily.com'
+
+function rewriteLegacySiteHost(value: string): string {
+  return value.includes(LEGACY_SITE_HOST) ? value.replace(LEGACY_SITE_HOST, 'thenewsroomdaily.com') : value
+}
+
 export function renderRichText(block: string): ReactNode[] {
   const pattern = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\(link to (https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s)]+)/g
   const nodes: ReactNode[] = []
@@ -184,8 +196,8 @@ export function renderRichText(block: string): ReactNode[] {
   let m: RegExpExecArray | null
   while ((m = pattern.exec(block)) !== null) {
     if (m.index > last) nodes.push(block.slice(last, m.index))
-    let url = m[2] || m[3] || m[4] || ''
-    const label = m[1] || url
+    let url = rewriteLegacySiteHost(m[2] || m[3] || m[4] || '')
+    const label = rewriteLegacySiteHost(m[1] || url)
     let trail = ''
     const trailMatch = url.match(/[.,;:!?]+$/)
     if (trailMatch && !m[1]) { trail = trailMatch[0]; url = url.slice(0, -trail.length) }
@@ -200,8 +212,8 @@ export function renderRichText(block: string): ReactNode[] {
 function renderRichLink(url: string, label: string, key: number) {
   const site = SITE_URL.replace(/\/$/, '')
   const cls = 'text-[#C8102E] underline'
-  if (url.startsWith(site)) {
-    const path = url.slice(site.length) || '/'
+  if (url.startsWith(site) || url.startsWith(CANONICAL_SITE_URL)) {
+    const path = url.slice(url.startsWith(site) ? site.length : CANONICAL_SITE_URL.length) || '/'
     return (<Link key={key} to={path} className={cls}>{label}</Link>)
   }
   return (<a key={key} href={url} target="_blank" rel="noopener noreferrer" className={cls}>{label}</a>)
