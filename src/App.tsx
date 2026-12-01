@@ -79,7 +79,7 @@ const relativeDay = (s: string): string => { const d = new Date(s); if (Number.i
         </h3>
         <p className="text-[#6B7280] mt-2 line-clamp-1">{a.excerpt}</p>
         <span className="flex items-end justify-between gap-3">
-          <p className="text-sm text-[#6B7280] mt-3">{relativeDay(a.date)} | The Newsroom Daily{a.views > 0 ? ` \u00B7 ${a.views} views` : ''}</p>
+          <p className="text-sm text-[#6B7280] mt-3">{relativeDay(a.date)} | The Newsroom Daily</p>
           <button onClick={() => { if (articleId != null) toggleSaved(articleId) }} disabled={articleId == null} className="shrink-0 border rounded-full px-3 py-1 text-xs font-bold hover:border-[#C8102E] hover:text-[#C8102E]">{saved ? 'Saved' : 'Save'}</button>
         </span>
       </div>
@@ -326,7 +326,7 @@ function ArticlePage() {
       <ReadingProgressBar />
       <header className="bbc-article-headline-block mx-auto w-full max-w-[728px] text-left"><p className="text-xs font-bold tracking-wide text-[#C8102E]">{categoryBySlug(a.category)?.name.toUpperCase()}</p>
       <h1 className="bbc-article-headline font-serif text-3xl md:text-4xl lg:text-[42px] lg:leading-[48px] font-black mt-2 leading-tight">{a.title}</h1>
-      <p className="text-sm text-[#6B7280] mt-3">{a.date} | The Newsroom Daily | {minutes} min read{a.views > 0 ? ` \u00B7 ${a.views} views` : ''}</p>
+      <p className="text-sm text-[#6B7280] mt-3">{a.date} | The Newsroom Daily | {minutes} min read</p>
       <div className="mt-4 flex flex-nowrap items-center gap-1.5 overflow-x-auto print-hidden" data-testid="reader-controls" aria-label="Article toolbar">
         <FontSizeControl size={fontSize} onChange={setFontSize} />
         <ListenControl text={a.content.join(' ')} title={a.title} />

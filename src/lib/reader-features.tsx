@@ -435,7 +435,6 @@ export function MostReadList({ articles, compact }: { articles: PublicArticle[];
             <span aria-hidden="true" className="font-serif text-3xl font-black leading-none text-[#C8102E]">{i + 1}</span>
             <span>
               <Link to={articleUrl(a)} className={compact ? "text-[15px] font-bold leading-snug text-[#0F2A44] hover:text-[#C8102E] hover:underline dark:text-slate-100 dark:hover:text-white" : "text-[18px] font-bold leading-snug text-[#0F2A44] hover:text-[#C8102E] hover:underline dark:text-slate-100 dark:hover:text-white"}>{a.title}</Link>
-              <span className="mt-1 block text-xs text-[#6B7280] dark:text-slate-400">{a.views > 0 ? a.views + ' views' : ''}</span>
             </span>
           </li>
         ))}

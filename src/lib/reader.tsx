@@ -267,7 +267,7 @@ export function ReaderArticleCard({ a }: { a: PublicArticle }) {
       <h3 className="text-xl font-bold mt-2 leading-snug"><Link to={articleUrl(a)} className="hover:underline">{a.title}</Link></h3>
       <p className="text-[#6B7280] mt-2 dark:text-slate-400">{a.excerpt}</p>
       <div className="mt-3 flex items-center justify-between gap-2">
-        <p className="text-sm text-[#6B7280] dark:text-slate-400">{a.date} | {a.author}{a.views > 0 ? ' | ' + a.views + ' views' : ''}</p>
+        <p className="text-sm text-[#6B7280] dark:text-slate-400">{a.date} | {a.author}</p>
         {articleId != null && (
           <button type="button" onClick={() => toggleSaved(articleId)} aria-pressed={saved} aria-label={(saved ? 'Remove bookmark for ' : 'Save for later: ') + a.title} className={saved ? 'shrink-0 rounded-full bg-[#C8102E] px-3 py-1 text-xs font-bold text-white hover:bg-[#A50D26]' : 'shrink-0 rounded-full border border-[#0F2A44]/20 px-3 py-1 text-xs font-bold text-[#0F2A44] hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E] dark:text-slate-100 dark:hover:border-[#C8102E] dark:hover:text-white'}>
             {saved ? 'Saved' : 'Save'}
