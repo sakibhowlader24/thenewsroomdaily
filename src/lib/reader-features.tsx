@@ -9,21 +9,22 @@ import {
   type PublicArticle,
 } from './supabase'
 
-// ---- Font size control (article pages): 90 / 100 / 110 / 125 / 150 percent ----
+// ---- Font size control (article pages): 50 / 60 / 70 / 80 / 90 / 100 / 110 / 120 / 130 / 140 / 150 percent ----
 // The storage key is unchanged ('newsroom-article-font-size') so readers keep
-// their setting. Old values map to the closest new step: small -> 90, medium -> 100, large -> 125.
-export type ArticleFontSize = '90' | '100' | '110' | '125' | '150'
+// their setting. Old values map to the closest new step: small -> 90, medium -> 100, large -> 130, and a saved '125' maps to 130.
+export type ArticleFontSize = '50' | '60' | '70' | '80' | '90' | '100' | '110' | '120' | '130' | '140' | '150'
 export const FONT_SIZE_KEY = 'newsroom-article-font-size'
-export const FONT_SIZE_STEPS: ArticleFontSize[] = ['90', '100', '110', '125', '150']
+export const FONT_SIZE_STEPS: ArticleFontSize[] = ['50', '60', '70', '80', '90', '100', '110', '120', '130', '140', '150']
 
 export function getSavedFontSize(): ArticleFontSize {
   try {
     const saved = localStorage.getItem(FONT_SIZE_KEY)
     if (saved === 'small') return '90'
     if (saved === 'medium') return '100'
-    if (saved === 'large') return '125'
-    if (saved === '90' || saved === '100' || saved === '110' || saved === '125' || saved === '150') return saved
-    if (saved === '90%' || saved === '100%' || saved === '110%' || saved === '125%' || saved === '150%') return saved.slice(0, -1) as ArticleFontSize
+      if (saved === 'large') return '130'
+      if (saved === '125' || saved === '125%') return '130'
+      if (saved === '50' || saved === '60' || saved === '70' || saved === '80' || saved === '90' || saved === '100' || saved === '110' || saved === '120' || saved === '130' || saved === '140' || saved === '150') return saved
+      if (saved === '50%' || saved === '60%' || saved === '70%' || saved === '80%' || saved === '90%' || saved === '100%' || saved === '110%' || saved === '120%' || saved === '130%' || saved === '140%' || saved === '150%') return saved.slice(0, -1) as ArticleFontSize
   } catch {
     // ignore
   }
@@ -31,29 +32,45 @@ export function getSavedFontSize(): ArticleFontSize {
 }
 
 export const ARTICLE_FONT_SIZE_PX: Record<ArticleFontSize, string> = {
-  '90': '1rem',
-  '100': '1.125rem',
-  '110': '1.25rem',
-  '125': '1.406rem',
-  '150': '1.688rem',
+    '50': '0.563rem',
+    '60': '0.675rem',
+    '70': '0.788rem',
+    '80': '0.9rem',
+    '90': '1.013rem',
+    '100': '1.125rem',
+    '110': '1.238rem',
+    '120': '1.35rem',
+    '130': '1.463rem',
+    '140': '1.575rem',
+    '150': '1.688rem',
 }
 
 const iconButtonClass = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#0F2A44]/20 bg-white text-[#0F2A44] hover:border-[#C8102E] hover:text-[#C8102E] disabled:opacity-40 dark:border-[#24405E] dark:bg-[#122840] dark:text-slate-100 dark:hover:border-[#C8102E] dark:hover:text-white'
 
 export function FontSizeControl({ size, onChange }: { size: ArticleFontSize; onChange: (next: ArticleFontSize) => void }) {
   const index = FONT_SIZE_STEPS.indexOf(size)
-  const safeIndex = index < 0 ? 1 : index
+    const safeIndex = index < 0 ? 5 : index
   const decrease = () => { if (safeIndex > 0) onChange(FONT_SIZE_STEPS[safeIndex - 1]) }
   const increase = () => { if (safeIndex < FONT_SIZE_STEPS.length - 1) onChange(FONT_SIZE_STEPS[safeIndex + 1]) }
+    const isAtMax = safeIndex >= FONT_SIZE_STEPS.length - 1
+    const reset = () => onChange('100')
   return (
     <span data-testid="font-size-control" role="group" aria-label="Text size" className="inline-flex shrink-0 items-center gap-1">
       <button type="button" data-testid="font-size-decrease" aria-label="Decrease text size" disabled={safeIndex <= 0} onClick={decrease} className={iconButtonClass}>
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /><path d="M8 11h6" /></svg>
       </button>
       <span data-testid="font-size-percent" aria-live="polite" className="w-10 shrink-0 text-center text-xs font-bold text-[#C8102E] dark:text-[#FF6B81]">{size}%</span>
+      {isAtMax ? (
+              <button type="button" data-testid="font-size-reset" aria-label="Reset text size" title="Reset text size" onClick={reset} className={iconButtonClass}>
+                          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeJoin="round" aria-hidden="true">
+                                      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0 -6.74 2.74L3 8" />
+                                      <path d="M3 3v5h5" /></svg>
+              </button>
+            ) : (
       <button type="button" data-testid="font-size-increase" aria-label="Increase text size" disabled={safeIndex >= FONT_SIZE_STEPS.length - 1} onClick={increase} className={iconButtonClass}>
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /><path d="M11 8v6M8 11h6" /></svg>
       </button>
+            )}
     </span>
   )
 }
