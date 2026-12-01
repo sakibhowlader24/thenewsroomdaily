@@ -76,3 +76,28 @@ main, article { min-width: 0; max-width: 100%; } @media (min-width: 768px) { .he
 [data-testid="article-body"] p, [data-testid="article-body"] h2, [data-testid="article-body"] a { overflow-wrap: break-word; word-break: break-word; }
 nav[aria-label="Table of contents"] { width: 100%; max-width: 100%; box-sizing: border-box; overflow: hidden; }
 nav[aria-label="Table of contents"] a { overflow-wrap: break-word; word-break: break-word; }
+
+
+/* BBC-style article pages (desktop only, min-width 1024px). Mobile layout is unchanged. */
+@media (min-width: 1024px) {
+  .bbc-article-headline { font-size: 42px; line-height: 48px; }
+  .bbc-article-body { font-size: 18px; line-height: 1.6; }
+  .bbc-article-body p { margin-bottom: 1.5rem; }
+  .bbc-article-body h2 { margin-top: 2.25rem; margin-bottom: 1rem; }
+  .bbc-article-body h3 { margin-top: 2rem; margin-bottom: 0.75rem; }
+  .bbc-article-body ul, .bbc-article-body ol { margin-bottom: 1.5rem; }
+  .bbc-article-body li { margin-bottom: 0.5rem; }
+  .bbc-article-body img, .bbc-article-body iframe, .bbc-article-body video, .bbc-article-body table { max-width: 100%; }
+  .bbc-article-body iframe { width: 100%; }
+  .bbc-article-body blockquote { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+}
+
+
+/* Desktop: the article body is plain text, not a card. */
+@media (min-width: 1024px) {
+  .bbc-article-body-text { background-color: transparent !important; border-width: 0 !important; padding: 0 !important; box-shadow: none !important; }
+  .dark .bbc-article-body-text { background-color: transparent !important; }
+}
+@media print {
+  .bbc-article-headline-block { display: block !important; }
+}
