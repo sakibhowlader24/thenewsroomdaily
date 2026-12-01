@@ -1,13 +1,14 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { BrowserRouter, Routes, Route, Link, useParams, Navigate, useSearchParams, useLocation } from 'react-router-dom'
 import { ARTICLES } from './data/articles'
-import { CATEGORIES, SITE_NAME, categoryBySlug } from './data/site'
+import { CATEGORIES, SITE_LOGO_URL, SITE_NAME, SITE_URL, categoryBySlug } from './data/site'
 import {
   fetchPublishedArticles, loadCachedPublishedArticles, saveCachedPublishedArticles, fetchArticleBySlug, fetchRelatedArticles, isDuePublished,
   fetchArticleById, articleUrl,
   incrementArticleViews,
   fetchHomepageCategories,
   formatUsDate,
+  toStoredPublishedAt,
   ALL_CATEGORY_SLUGS,
   type PublicArticle,
 } from './lib/supabase'
@@ -28,20 +29,136 @@ function getInitialTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
-export function useSeo(title: string, description: string) {
+export interface SeoArticle {
+  headline: string
+  description: string
+  image?: string
+  author: string
+  datePublished?: string
+  dateModified?: string
+  url: string
+}
+
+export interface SeoBreadcrumbItem {
+  name: string
+  url: string
+}
+
+export interface SeoOptions {
+  canonical?: string
+  ogType?: string
+  ogUrl?: string
+  ogImage?: string
+  twitterTitle?: string
+  twitterDescription?: string
+  twitterImage?: string
+  article?: SeoArticle
+  breadcrumbs?: SeoBreadcrumbItem[]
+}
+
+const ORGANIZATION_ID = SITE_URL + '/#organization'
+
+function setMetaProperty(prop: string, val?: string) {
+  const t = document.querySelector('meta[property="' + prop + '"]')
+  if (val === undefined) { t?.remove(); return }
+  let el = t
+  if (!el) { el = document.createElement('meta'); el.setAttribute('property', prop); document.head.appendChild(el) }
+  el.setAttribute('content', val)
+}
+
+function setMetaName(name: string, val?: string) {
+  const t = document.querySelector('meta[name="' + name + '"]')
+  if (val === undefined) { t?.remove(); return }
+  let el = t
+  if (!el) { el = document.createElement('meta'); el.setAttribute('name', name); document.head.appendChild(el) }
+  el.setAttribute('content', val)
+}
+
+function setCanonical(href?: string) {
+  const t = document.querySelector('link[rel="canonical"]')
+  if (href === undefined) { t?.remove(); return }
+  let el = t
+  if (!el) { el = document.createElement('link'); el.setAttribute('rel', 'canonical'); document.head.appendChild(el) }
+  el.setAttribute('href', href)
+}
+
+function setJsonLd(id: string, data: unknown) {
+  let el = document.getElementById(id) as HTMLScriptElement | null
+  if (data === undefined) { el?.remove(); return }
+  if (!el) { el = document.createElement('script'); el.id = id; el.type = 'application/ld+json'; document.head.appendChild(el) }
+  el.textContent = JSON.stringify(data)
+}
+
+// Site-wide Organization + WebSite structured data, set once per page load.
+// No sameAs links: the site has no real social profile URLs yet.
+export function useSiteJsonLd() {
+  useEffect(() => {
+    setJsonLd('seo-organization', {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: SITE_LOGO_URL,
+    })
+    setJsonLd('seo-website', {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': SITE_URL + '/#website',
+      name: SITE_NAME,
+      url: SITE_URL,
+      publisher: { '@id': ORGANIZATION_ID },
+    })
+  }, [])
+}
+
+export function useSeo(title: string, description: string, options: SeoOptions = {}) {
+  const optionsKey = JSON.stringify(options)
   useEffect(() => {
     document.title = title + ' | ' + SITE_NAME
     let m = document.querySelector('meta[name="description"]')
     if (m) m.setAttribute('content', description)
-    const setOg = (prop: string, val: string) => {
-      let t = document.querySelector('meta[property="' + prop + '"]')
-      if (!t) { t = document.createElement('meta'); t.setAttribute('property', prop); document.head.appendChild(t) }
-      t.setAttribute('content', val)
-    }
-    setOg('og:title', title)
-    setOg('og:description', description)
-    setOg('og:type', 'article')
-  }, [title, description])
+    setMetaProperty('og:title', title)
+    setMetaProperty('og:description', description)
+    setMetaProperty('og:type', options.ogType ?? 'article')
+    setMetaProperty('og:url', options.ogUrl)
+    setMetaProperty('og:image', options.ogImage)
+    setMetaName('twitter:title', options.twitterTitle)
+    setMetaName('twitter:description', options.twitterDescription)
+    setMetaName('twitter:image', options.twitterImage)
+    setCanonical(options.canonical)
+    const article = options.article
+    setJsonLd('seo-article', article ? {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: article.headline,
+      description: article.description,
+      ...(article.image ? { image: article.image } : {}),
+      author: { '@type': 'Person', name: article.author },
+      ...(article.datePublished ? { datePublished: article.datePublished } : {}),
+      ...(article.dateModified ? { dateModified: article.dateModified } : {}),
+      mainEntityOfPage: { '@type': 'WebPage', '@id': article.url },
+      publisher: {
+        '@type': 'Organization',
+        '@id': ORGANIZATION_ID,
+        name: SITE_NAME,
+        logo: { '@type': 'ImageObject', url: SITE_LOGO_URL },
+      },
+    } : undefined)
+    const breadcrumbs = options.breadcrumbs
+    setJsonLd('seo-breadcrumb', breadcrumbs && breadcrumbs.length > 0 ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((item, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: item.name,
+        item: item.url,
+      })),
+    } : undefined)
+    // The effect depends on the serialised options (optionsKey) below, not
+    // on the options object itself, which is recreated on every render.
+  }, [title, description, optionsKey])
 }
 
 function useArticles(): { articles: PublicArticle[]; loading: boolean } {
@@ -110,6 +227,7 @@ function Layout({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const location = useLocation()
+  useSiteJsonLd()
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
     try { localStorage.setItem(THEME_KEY, theme) } catch { /* ignore */ }
@@ -315,7 +433,30 @@ function ArticlePage() {
     run().catch(() => { if (live) setLoading(false) })
     return () => { live = false }
   }, [id, slug])
-  useSeo(a ? a.title : 'Article', a ? a.description : 'Read a guide on The Newsroom Daily.')
+  const articleUrlValue = a ? SITE_URL + articleUrl(a) : undefined
+  const publishedAt = a ? toStoredPublishedAt(a.date) ?? undefined : undefined
+  useSeo(a ? a.title : 'Article', a ? a.description : 'Read a guide on The Newsroom Daily.', a && articleUrlValue ? {
+    canonical: articleUrlValue,
+    ogUrl: articleUrlValue,
+    ogImage: a.cover,
+    twitterTitle: a.title,
+    twitterDescription: a.description,
+    twitterImage: a.cover,
+    article: {
+      headline: a.title,
+      description: a.description,
+      image: a.cover,
+      author: a.author || SITE_NAME,
+      datePublished: publishedAt,
+      dateModified: a.corrected_at ?? publishedAt,
+      url: articleUrlValue,
+    },
+    breadcrumbs: [
+      { name: 'Home', url: SITE_URL + '/' },
+      { name: categoryBySlug(a.category)?.name ?? a.category, url: SITE_URL + '/category/' + a.category },
+      { name: a.title, url: articleUrlValue },
+    ],
+  } : undefined)
   if (loading) return <p className="text-[#6B7280]">Loading article...</p>
   if (!a) return <p>Article not found. <Link to="/" className="text-[#C8102E] underline">Go home</Link></p>
   if (category && a.category !== category) return <Navigate to={articleUrl(a)} replace />
