@@ -349,7 +349,7 @@ function ArticlePage() {
         </nav>
       )}
       </header>{a.cover && (<figure className="bbc-article-hero mx-auto mt-8 w-full max-w-[930px]"><img src={a.cover} alt={a.cover_alt || a.title} className="w-full rounded-lg print:hidden" /><figcaption className="mt-2 text-sm text-[#6B7280] dark:text-slate-400">Cover image &middot; {SITE_NAME}</figcaption></figure>)}
-      <div className="bbc-article-body mx-auto w-full max-w-[728px]"><div data-testid="article-body" data-font-size={fontSize} style={{ fontSize: ARTICLE_FONT_SIZE_PX[fontSize] }} className="bbc-article-body-text mt-6 space-y-4 leading-relaxed bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
+      <div className="bbc-article-body mx-auto w-full max-w-[728px]"><div data-testid="article-body" data-font-size={fontSize} style={{ fontSize: ARTICLE_FONT_SIZE_PX[fontSize] }} className="bbc-article-body-text mt-6 space-y-4 leading-relaxed bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E] lg:space-y-0 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:dark:bg-transparent">
         {a.content.map((block, i) => {
           if (block.startsWith('## ')) return <h2 key={i} id={blockAnchorId(a.content, i)} className="text-2xl font-bold mt-2 scroll-mt-24">{block.slice(3)}</h2>
           return <p key={i} id={blockAnchorId(a.content, i)} className="scroll-mt-24">{renderRichText(block)}</p>
