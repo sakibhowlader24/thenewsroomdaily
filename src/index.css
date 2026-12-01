@@ -103,11 +103,11 @@ nav[aria-label="Table of contents"] a { overflow-wrap: break-word; word-break: b
 }
 
 
-/* BBC-style homepage — mobile only (max-width: 767px). First story stays big (full-width image, large bold serif headline, no summary on mobile); every following story in LATEST ARTICLES and the category sections becomes a small row: 112px thumbnail on the left, bold serif headline on the right, separated by thin dividers. No LIVE badge or live-style label is added anywhere. Desktop (md and up), the header, footer and article pages are untouched: every rule below lives inside this max-width: 767px block and is scoped to the homepage-only classes added in App.tsx. */
+/* BBC-style homepage — mobile only (max-width: 767px). First story is compact on mobile (170px cover, 24px bold serif headline, no summary, date or button); every following story in LATEST ARTICLES and the category sections becomes a small row: 112px thumbnail on the left, bold serif headline on the right, separated by thin dividers. No LIVE badge or live-style label is added anywhere. Desktop (md and up), the header, footer and article pages are untouched: every rule below lives inside this max-width: 767px block and is scoped to the homepage-only classes added in App.tsx. */
 @media (max-width: 767px) {
   .bbc-mobile-hero { min-width: 0; }
-  .bbc-mobile-hero .hero-cover { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-  .bbc-mobile-hero h1 { font-family: "Playfair Display", Merriweather, Georgia, "Times New Roman", serif; font-size: 30px; line-height: 1.15; font-weight: 900; }
+  .bbc-mobile-hero .hero-cover { width: 100%; height: 170px; max-height: 170px; aspect-ratio: auto; object-fit: cover; }
+  .bbc-mobile-hero h1 { font-family: "Playfair Display", Merriweather, Georgia, "Times New Roman", serif; font-size: 24px; line-height: 1.2; font-weight: 900; } .bbc-mobile-hero .home-hero-date { display: none; } .bbc-mobile-hero .home-hero-cta { display: none; }
   .bbc-mobile-hero h1 a { overflow-wrap: break-word; }
   .bbc-mobile-hero .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; font-size: 15px; line-height: 1.5; }
   .bbc-mobile-hero .home-hero-excerpt { display: none; }

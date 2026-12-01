@@ -195,8 +195,8 @@ function Home() {
             <p className="text-xs font-bold tracking-widest text-[#C8102E]">LATEST ARTICLE</p>
             <h1 className="text-4xl md:text-[40px] font-black mt-2 leading-tight"><Link to={articleUrl(latest)} className="hover:text-[#C8102E] hover:underline">{latest.title}</Link></h1>
             <p className="home-hero-excerpt text-[#6B7280] mt-3 line-clamp-2">{latest.excerpt}</p>
-            <p className="text-sm text-[#6B7280] mt-3">{latest.date} | The Newsroom Daily</p>
-            <Link to={articleUrl(latest)} className="inline-block mt-4 bg-[#C8102E] text-white font-bold px-4 py-2 rounded hover:bg-[#A50D26]">Read the guide &rarr;</Link></div></div><div className="home-most-read md:col-span-2 flex flex-col md:border-l md:border-gray-200 md:dark:border-[#24405E] md:pl-6"><MostReadList articles={visible} compact /></div></div></section>
+            <p className="home-hero-date text-sm text-[#6B7280] mt-3">{latest.date} | The Newsroom Daily</p>
+            <Link to={articleUrl(latest)} className="home-hero-cta inline-block mt-4 bg-[#C8102E] text-white font-bold px-4 py-2 rounded hover:bg-[#A50D26]">Read the guide &rarr;</Link></div></div><div className="home-most-read md:col-span-2 flex flex-col md:border-l md:border-gray-200 md:dark:border-[#24405E] md:pl-6"><MostReadList articles={visible} compact /></div></div></section>
       )}
       
       <section className="home-latest"><div className="mb-4"><h2 className="text-lg font-bold uppercase tracking-wide text-[#0F2A44] dark:text-slate-100">Latest articles</h2><div className="mt-2 h-[3px] w-10 bg-[#C8102E]" /></div>
