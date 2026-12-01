@@ -179,7 +179,7 @@ export default function Admin() {
     setResetError('')
     setResetSent('')
     if (!supabase) { setResetError('Supabase is not configured.'); return }
-    const { error } = await supabase.auth.resetPasswordForEmail('rtvsakib@gmail.com', { redirectTo: 'https://thenewsroomdaily.vercel.app/admin' })
+    const { error } = await supabase.auth.resetPasswordForEmail('rtvsakib@gmail.com', { redirectTo: 'https://thenewsroomdaily.com/admin' })
     if (error) setResetError(error.message)
     else setResetSent('পাসওয়ার্ড রিসেটের লিঙ্ক rtvsakib@gmail.com-এ পাঠানো হয়েছে। ইনবক্স (এবং স্প্যাম ফোল্ডার) চেক করুন।')
   }
@@ -525,7 +525,7 @@ export default function Admin() {
           <p className="text-sm">Meta description: {metaLen} characters (target 150-160) {metaLen >= 150 && metaLen <= 160 ? (<span className="text-green-700 font-bold">OK</span>) : (<span className="text-red-600 font-bold">outside target</span>)}</p>
           <div className="mt-3 bg-white border rounded p-3">
             <p className="text-[#1a0dab] text-lg leading-snug">{title || 'Article title'}</p>
-            <p className="text-[#006621] text-sm">thenewsroomdaily.vercel.app/{category}/{editingId ?? 'article-id'}</p>
+            <p className="text-[#006621] text-sm">thenewsroomdaily.com/{category}/{editingId ?? 'article-id'}</p>
             <p className="text-sm text-[#545454]">{meta || excerpt || 'Meta description preview.'}</p>
           </div>
           <p className="text-sm mt-2">{words} words · about {readMinutes} min read</p>
