@@ -1,40 +1,289 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://thenewsroomdaily.com/</loc></url>
-<url><loc>https://thenewsroomdaily.com/category/gaming</loc></url>
-<url><loc>https://thenewsroomdaily.com/category/tech-how-to</loc></url>
-<url><loc>https://thenewsroomdaily.com/category/money-finance</loc></url>
-<url><loc>https://thenewsroomdaily.com/category/career-work</loc></url>
-<url><loc>https://thenewsroomdaily.com/category/everyday-guides</loc></url>
-<url><loc>https://thenewsroomdaily.com/about</loc></url>
-<url><loc>https://thenewsroomdaily.com/contact</loc></url>
-<url><loc>https://thenewsroomdaily.com/privacy</loc></url>
-<url><loc>https://thenewsroomdaily.com/gaming/1</loc></url>
-<url><loc>https://thenewsroomdaily.com/tech-how-to/2</loc></url>
-<url><loc>https://thenewsroomdaily.com/money-finance/3</loc></url>
-<url><loc>https://thenewsroomdaily.com/gaming/9</loc></url>
-<url><loc>https://thenewsroomdaily.com/tech-how-to/10</loc></url>
-<url><loc>https://thenewsroomdaily.com/money-finance/11</loc></url>
-<url><loc>https://thenewsroomdaily.com/career-work/12</loc></url>
-<url><loc>https://thenewsroomdaily.com/gaming/13</loc></url>
-<url><loc>https://thenewsroomdaily.com/tech-how-to/14</loc></url>
-<url><loc>https://thenewsroomdaily.com/money-finance/15</loc></url>
-<url><loc>https://thenewsroomdaily.com/career-work/16</loc></url>
-<url><loc>https://thenewsroomdaily.com/money-finance/17</loc></url>
-<url><loc>https://thenewsroomdaily.com/gaming/18</loc></url>
-<url><loc>https://thenewsroomdaily.com/money-finance/19</loc></url>
-<url><loc>https://thenewsroomdaily.com/tech-how-to/23</loc></url>
-<url><loc>https://thenewsroomdaily.com/career-work/24</loc></url>
-<url><loc>https://thenewsroomdaily.com/gaming/25</loc></url>
-<url><loc>https://thenewsroomdaily.com/career-work/26</loc></url>
-<url><loc>https://thenewsroomdaily.com/tech-how-to/27</loc></url>
-<url><loc>https://thenewsroomdaily.com/career-work/28</loc></url>
-<url><loc>https://thenewsroomdaily.com/gaming/29</loc></url>
-<url><loc>https://thenewsroomdaily.com/money-finance/30</loc></url>
-<url><loc>https://thenewsroomdaily.com/tech-how-to/34</loc></url>
-<url><loc>https://thenewsroomdaily.com/money-finance/35</loc></url>
-<url><loc>https://thenewsroomdaily.com/tech-how-to/36</loc></url>
-<url><loc>https://thenewsroomdaily.com/everyday-guides/37</loc></url>
-<url><loc>https://thenewsroomdaily.com/tech-how-to/38</loc></url>
-<url><loc>https://thenewsroomdaily.com/everyday-guides/39</loc></url>
+  <url>
+    <loc>https://thenewsroomdaily.com/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/category/gaming</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/category/tech-how-to</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/category/money-finance</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/category/career-work</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/category/everyday-guides</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/about</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/contact</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/privacy</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/everyday-guides/50</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/everyday-guides/49</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/money-finance/48</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/money-finance/45</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/money-finance/46</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/everyday-guides/47</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/money-finance/42</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/money-finance/43</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/money-finance/44</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/everyday-guides/41</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/everyday-guides/40</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/everyday-guides/37</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/everyday-guides/39</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/tech-how-to/38</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/money-finance/35</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/tech-how-to/36</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/tech-how-to/34</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/gaming/29</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/money-finance/30</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/career-work/28</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/career-work/26</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/gaming/25</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/career-work/24</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/tech-how-to/27</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/tech-how-to/23</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/gaming/18</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/money-finance/17</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/money-finance/19</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/money-finance/15</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/money-finance/11</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/tech-how-to/14</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/career-work/16</loc>
+    <lastmod>2026-11-26</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/career-work/12</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/tech-how-to/10</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/gaming/9</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/gaming/13</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/gaming/1</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/tech-how-to/2</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thenewsroomdaily.com/money-finance/3</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
