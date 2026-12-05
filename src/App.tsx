@@ -46,6 +46,7 @@ export interface SeoBreadcrumbItem {
 
 export interface SeoOptions {
   canonical?: string
+  noindex?: boolean
   ogType?: string
   ogUrl?: string
   ogImage?: string
@@ -126,6 +127,7 @@ export function useSeo(title: string, description: string, options: SeoOptions =
     setMetaName('twitter:title', options.twitterTitle)
     setMetaName('twitter:description', options.twitterDescription)
     setMetaName('twitter:image', options.twitterImage)
+    setMetaName('robots', options.noindex ? 'noindex, nofollow' : undefined)
     setCanonical(options.canonical)
     const article = options.article
     setJsonLd('seo-article', article ? {
@@ -298,7 +300,7 @@ function Home() {
     fetchHomepageCategories().then((list) => { if (live) setHomeCategories(list) }).catch(() => {})
     return () => { live = false }
   }, [])
-  useSeo('Home', 'The Newsroom Daily brings clear, practical guides on gaming, tech how-to, money and finance, career and work, and everyday life.')
+  useSeo('Home', 'The Newsroom Daily brings clear, practical guides on gaming, tech how-to, money and finance, career and work, and everyday life.', { canonical: SITE_URL + '/', ogUrl: SITE_URL + '/', ogType: 'website' })
   const featured = articles.find((a) => a.is_featured)
   const latest = featured ?? articles[0]
   const visible = articles.filter((a) => isDuePublished(a.status, a.scheduled_at)); const featureExclusions = visible.filter((a) => a.slug !== latest?.slug).slice(0, 2); const feature = visible.find((a) => a.slug !== latest?.slug && a.cover && !featureExclusions.some((n) => n.slug === a.slug))
@@ -350,7 +352,7 @@ function CategoryPage() {
   const { slug } = useParams()
   const cat = slug ? categoryBySlug(slug) : undefined
   const { articles, loading } = useArticles()
-  useSeo(cat ? cat.name : 'Category', cat ? cat.description : 'Browse articles by category on The Newsroom Daily.')
+  useSeo(cat ? cat.name : 'Category', cat ? cat.description : 'Browse articles by category on The Newsroom Daily.', cat ? { canonical: SITE_URL + '/category/' + cat.slug, ogUrl: SITE_URL + '/category/' + cat.slug, ogType: 'website' } : { noindex: true })
   const list = articles.filter((a) => a.category === slug && isDuePublished(a.status, a.scheduled_at))
   if (!cat) return <p>Category not found. <Link to="/" className="text-[#C8102E] underline">Go home</Link></p>
   return (
@@ -371,7 +373,7 @@ function SearchPage() {
   const [params] = useSearchParams()
   const q = params.get('q') || ''
   const { articles, loading } = useArticles()
-  useSeo('Search: ' + q, 'Search results for "' + q + '" on The Newsroom Daily.')
+  useSeo('Search: ' + q, 'Search results for "' + q + '" on The Newsroom Daily.', { noindex: true })
   const results = searchArticles(articles, q)
   return (
     <div>
@@ -389,7 +391,7 @@ function SearchPage() {
 function SavedPage() {
   const { articles, loading } = useArticles()
   const { savedIds } = useBookmarks()
-  useSeo('Saved', 'Your saved articles on The Newsroom Daily.')
+  useSeo('Saved', 'Your saved articles on The Newsroom Daily.', { noindex: true })
   const list = articles.filter((a) => a.id != null && savedIds.includes(a.id))
   return (
     <div>
@@ -509,7 +511,7 @@ function ArticlePage() {
 }
 
 function AboutPage() {
-  useSeo('About', 'The Newsroom Daily is a clean, fast news site with clear, practical guides on gaming, tech, money, career and everyday life.')
+  useSeo('About', 'The Newsroom Daily is a clean, fast news site with clear, practical guides on gaming, tech, money, career and everyday life.', { canonical: SITE_URL + '/about', ogUrl: SITE_URL + '/about', ogType: 'website' })
   return (
     <div>
       <h1 className="text-3xl font-black">About The Newsroom Daily</h1>
@@ -522,7 +524,7 @@ function AboutPage() {
 }
 
 function ContactPage() {
-  useSeo('Contact', 'Contact The Newsroom Daily with a question, a correction, or a story idea.')
+  useSeo('Contact', 'Contact The Newsroom Daily with a question, a correction, or a story idea.', { canonical: SITE_URL + '/contact', ogUrl: SITE_URL + '/contact', ogType: 'website' })
   return (
     <div>
       <h1 className="text-3xl font-black">Contact</h1>
@@ -535,7 +537,7 @@ function ContactPage() {
 }
 
 function PrivacyPage() {
-  useSeo('Privacy Policy', 'How The Newsroom Daily handles reader data: bookmarks stay in your browser, and the newsletter only stores the email you choose to share.')
+  useSeo('Privacy Policy', 'How The Newsroom Daily handles reader data: bookmarks stay in your browser, and the newsletter only stores the email you choose to share.', { canonical: SITE_URL + '/privacy', ogUrl: SITE_URL + '/privacy', ogType: 'website' })
   return (
     <div>
       <h1 className="text-3xl font-black">Privacy Policy</h1>
@@ -549,6 +551,16 @@ function PrivacyPage() {
       </div>
     </div>
   )
+}
+
+// Admin must never be indexed. The wrapper sets robots noindex for the
+// /admin route only; useSeo on reader pages clears it again on navigation.
+function AdminNoIndex() {
+  useEffect(() => {
+    setMetaName('robots', 'noindex, nofollow')
+    setCanonical(undefined)
+  }, [])
+  return <Admin />
 }
 
 export default function App() {
@@ -566,7 +578,7 @@ export default function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
-            <Route path="/admin" element={<Admin />} />
+            <Route path="/admin" element={<AdminNoIndex />} />
           </Routes>
         </Layout>
       </Suspense>
