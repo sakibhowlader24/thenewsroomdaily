@@ -751,7 +751,7 @@ function MortgageCalculatorPage() {
                     <td className="px-4 py-2 font-bold">{row.year}</td>
                     <td className="px-4 py-2 text-right">{usd(row.interest)}</td>
                     <td className="px-4 py-2 text-right">{usd(row.principal)}</td>
-                    <td className="px-4 py-2 text-right">{usd(row.balance)}</td                                                                           >
+                    <td className="px-4 py-2 text-right">{usd(row.balance)}</td>
                   </tr>
                 ))}
               </tbody>
