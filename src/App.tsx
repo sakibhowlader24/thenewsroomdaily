@@ -774,6 +774,7 @@ export default function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
+<Route path="/tools/mortgage-calculator" element={<MortgageCalculatorPage />} />
             <Route path="/admin" element={<AdminNoIndex />} />
           </Routes>
         </Layout>
