@@ -41,6 +41,7 @@ const MAIN_PAGES = [
   { path: '/about', changefreq: 'monthly', priority: '0.5' },
   { path: '/contact', changefreq: 'monthly', priority: '0.5' },
   { path: '/privacy', changefreq: 'monthly', priority: '0.5' },
+  { path: '/tools/student-loan-payoff-calculator', changefreq: 'monthly', priority: '0.5' },
 ];
 
 function today() {
