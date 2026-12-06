@@ -566,6 +566,202 @@ function AdminNoIndex() {
   return <Admin />
 }
 
+function MoneyField({ label, value, onChange, hint }: { label: string; value: string; onChange: (v: string) => void; hint?: string }) {
+  return (
+    <label className="block">
+      <span className="block text-sm font-bold text-[#0F2A44] dark:text-slate-100">{label}</span>
+      <span className="mt-1 flex items-center rounded border border-gray-300 bg-white px-3 dark:border-[#24405E] dark:bg-[#0B1E33]">
+        <span className="text-[#6B7280]" aria-hidden="true">$</span>
+        <input type="number" min="0" inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-transparent px-2 py-2 outline-none dark:text-slate-100" />
+      </span>
+      {hint && <span className="mt-1 block text-xs text-[#6B7280] dark:text-slate-400">{hint}</span>}
+    </label>
+  )
+}
+
+function MortgageCalculatorPage() {
+  useSeo('Mortgage Calculator', 'Free mortgage calculator: estimate your monthly payment with principal, interest, taxes, insurance, HOA and PMI, plus total interest and payoff date.', {
+    canonical: SITE_URL + '/tools/mortgage-calculator',
+    ogUrl: SITE_URL + '/tools/mortgage-calculator',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Home', url: SITE_URL + '/' },
+      { name: 'Mortgage Calculator', url: SITE_URL + '/tools/mortgage-calculator' },
+    ],
+  })
+  const [homePrice, setHomePrice] = useState('400000')
+  const [downPayment, setDownPayment] = useState('80000')
+  const [downMode, setDownMode] = useState<'amount' | 'percent'>('amount')
+  const [rate, setRate] = useState('6.5')
+  const [term, setTerm] = useState('30')
+  const [tax, setTax] = useState('4800')
+  const [insurance, setInsurance] = useState('1800')
+  const [hoa, setHoa] = useState('0')
+  const [pmi, setPmi] = useState('0')
+
+  const price = Math.max(0, parseFloat(homePrice) || 0)
+  const downRaw = Math.max(0, parseFloat(downPayment) || 0)
+  const down = downMode === 'percent' ? (price * downRaw) / 100 : downRaw
+  const downPct = price > 0 ? (down / price) * 100 : 0
+  const apr = Math.max(0, parseFloat(rate) || 0)
+  const years = Math.max(0, parseInt(term, 10) || 0)
+  const months = years * 12
+  const annualTax = Math.max(0, parseFloat(tax) || 0)
+  const annualInsurance = Math.max(0, parseFloat(insurance) || 0)
+  const monthlyHoa = Math.max(0, parseFloat(hoa) || 0)
+  const annualPmi = Math.max(0, parseFloat(pmi) || 0)
+
+  const loan = Math.max(0, price - down)
+  const monthlyRate = apr / 100 / 12
+  const principalInterest = loan > 0 && months > 0
+    ? monthlyRate === 0 ? loan / months : (loan * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months))
+    : 0
+  const monthlyTax = annualTax / 12
+  const monthlyInsurance = annualInsurance / 12
+  const monthlyPmi = annualPmi / 12
+  const totalMonthly = principalInterest + monthlyTax + monthlyInsurance + monthlyHoa + monthlyPmi
+  const totalInterest = principalInterest * months - loan
+  const totalPaid = totalMonthly * months
+  const valid = price > 0 && down < price && months > 0
+  const payoff = new Date()
+  payoff.setMonth(payoff.getMonth() + months)
+  const payoffLabel = payoff.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+
+  const schedule: { year: number; interest: number; principal: number; balance: number }[] = []
+  if (valid && loan > 0) {
+    let balance = loan
+    for (let y = 1; y <= years; y++) {
+      let yInterest = 0
+      let yPrincipal = 0
+      for (let m = 0; m < 12; m++) {
+        const interest = balance * monthlyRate
+        const principal = Math.min(balance, principalInterest - interest)
+        yInterest += interest
+        yPrincipal += principal
+        balance -= principal
+      }
+      schedule.push({ year: y, interest: yInterest, principal: yPrincipal, balance: Math.max(0, balance) })
+    }
+  }
+
+  const usd = (n: number, digits = 0) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits })
+  const parts = [
+    { label: 'Principal and interest', amount: principalInterest, color: '#0F2A44' },
+    { label: 'Property tax', amount: monthlyTax, color: '#C8102E' },
+    { label: 'Homeowners insurance', amount: monthlyInsurance, color: '#6B7280' },
+    { label: 'HOA dues', amount: monthlyHoa, color: '#9CA3AF' },
+    { label: 'PMI', amount: monthlyPmi, color: '#D97706' },
+  ]
+
+  return (
+    <div>
+      <h1 className="text-3xl font-black">Mortgage Calculator</h1>
+      <p className="text-[#6B7280] mt-2">Work out your monthly mortgage payment, total interest, and payoff date. Enter your numbers below and the results update instantly. Everything runs in your browser, nothing is sent anywhere.</p>
+      <div className="grid gap-6 md:grid-cols-2 mt-6">
+        <div className="space-y-4 bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
+          <MoneyField label="Home price" value={homePrice} onChange={setHomePrice} />
+          <div>
+            <span className="block text-sm font-bold text-[#0F2A44] dark:text-slate-100">Down payment</span>
+            <span className="mt-1 flex items-center gap-2">
+              <span className="flex flex-1 items-center rounded border border-gray-300 bg-white px-3 dark:border-[#24405E] dark:bg-[#0B1E33]">
+                <span className="text-[#6B7280]" aria-hidden="true">{downMode === 'percent' ? '%' : '$'}</span>
+                <input type="number" min="0" inputMode="decimal" value={downPayment} onChange={(e) => setDownPayment(e.target.value)} className="w-full bg-transparent px-2 py-2 outline-none dark:text-slate-100" />
+              </span>
+              <span className="flex rounded border border-gray-300 overflow-hidden dark:border-[#24405E]" role="group" aria-label="Down payment type">
+                <button type="button" aria-pressed={downMode === 'amount'} onClick={() => { if (downMode === 'percent') { setDownPayment(String(Math.round(down))); setDownMode('amount') } }} className={downMode === 'amount' ? 'bg-[#0F2A44] px-3 py-2 text-sm font-bold text-white' : 'px-3 py-2 text-sm font-bold text-[#0F2A44] dark:text-slate-100'}>$</button>
+                <button type="button" aria-pressed={downMode === 'percent'} onClick={() => { if (downMode === 'amount') { setDownPayment(downPct > 0 ? String(Math.round(downPct * 10) / 10) : '20'); setDownMode('percent') } }} className={downMode === 'percent' ? 'bg-[#0F2A44] px-3 py-2 text-sm font-bold text-white' : 'px-3 py-2 text-sm font-bold text-[#0F2A44] dark:text-slate-100'}>%</button>
+              </span>
+            </span>
+            <span className="mt-1 block text-xs text-[#6B7280] dark:text-slate-400">Down payment: {usd(down)} ({downPct.toFixed(1)}% of the home price). Loan amount: {usd(loan)}.</span>
+          </div>
+          <label className="block">
+            <span className="block text-sm font-bold text-[#0F2A44] dark:text-slate-100">Interest rate (APR %)</span>
+            <span className="mt-1 flex items-center rounded border border-gray-300 bg-white px-3 dark:border-[#24405E] dark:bg-[#0B1E33]">
+              <input type="number" min="0" step="0.01" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} className="w-full bg-transparent px-2 py-2 outline-none dark:text-slate-100" />
+              <span className="text-[#6B7280]" aria-hidden="true">%</span>
+            </span>
+          </label>
+          <label className="block">
+            <span className="block text-sm font-bold text-[#0F2A44] dark:text-slate-100">Loan term</span>
+            <select value={term} onChange={(e) => setTerm(e.target.value)} className="mt-1 w-full rounded border border-gray-300 bg-white px-3 py-2 outline-none dark:border-[#24405E] dark:bg-[#0B1E33] dark:text-slate-100">
+              <option value="30">30 years</option>
+              <option value="20">20 years</option>
+              <option value="15">15 years</option>
+            </select>
+          </label>
+          <MoneyField label="Property tax (per year)" value={tax} onChange={setTax} />
+          <MoneyField label="Homeowners insurance (per year)" value={insurance} onChange={setInsurance} />
+          <MoneyField label="HOA dues (per month)" value={hoa} onChange={setHoa} />
+          <MoneyField label="PMI (per year)" value={pmi} onChange={setPmi} hint={downPct > 0 && downPct < 20 ? 'Your down payment is under 20%, so most lenders require PMI. It is often 0.5% to 1% of the loan amount per year.' : 'PMI is usually only required when the down payment is under 20%. Enter 0 if it does not apply.'} />
+        </div>
+        <div>
+          {!valid ? (
+            <div className="bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
+              <p className="font-bold text-[#C8102E]">Check your numbers</p>
+              <p className="text-[#6B7280] mt-2">Enter a home price above zero, a down payment smaller than the home price, and a loan term.</p>
+            </div>
+          ) : (
+            <div className="bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
+              <p className="text-sm font-bold tracking-wide text-[#C8102E]">MONTHLY PAYMENT</p>
+              <p className="font-serif text-4xl font-black mt-1">{usd(totalMonthly, 2)}<span className="text-lg font-bold text-[#6B7280]"> /mo</span></p>
+              <div className="mt-4 flex h-3 w-full overflow-hidden rounded-full" aria-hidden="true">
+                {parts.filter((p) => p.amount > 0).map((p) => (
+                  <span key={p.label} style={{ width: (p.amount / totalMonthly) * 100 + '%', backgroundColor: p.color }} />
+                ))}
+              </div>
+              <ul className="mt-4 space-y-2">
+                {parts.map((p) => (
+                  <li key={p.label} className="flex items-center justify-between gap-3 text-sm">
+                    <span className="flex items-center gap-2"><span className="inline-block h-3 w-3 rounded-sm" style={{ backgroundColor: p.color }} aria-hidden="true" />{p.label}</span>
+                    <span className="font-bold">{usd(p.amount, 2)}</span>
+                  </li>
+                ))}
+              </ul>
+              <dl className="mt-6 space-y-2 border-t border-gray-200 pt-4 text-sm dark:border-[#24405E]">
+                <div className="flex justify-between gap-3"><dt className="text-[#6B7280]">Loan amount</dt><dd className="font-bold">{usd(loan)}</dd></div>
+                <div className="flex justify-between gap-3"><dt className="text-[#6B7280]">Total interest paid</dt><dd className="font-bold">{usd(totalInterest)}</dd></div>
+                <div className="flex justify-between gap-3"><dt className="text-[#6B7280]">Total of all payments</dt><dd className="font-bold">{usd(totalPaid)}</dd></div>
+                <div className="flex justify-between gap-3"><dt className="text-[#6B7280]">Payoff date</dt><dd className="font-bold">{payoffLabel}</dd></div>
+              </dl>
+              <p className="mt-4 text-xs text-[#6B7280] dark:text-slate-400">This is an estimate, not financial advice. Property tax, insurance, HOA dues and PMI can change over time, and your lender&rsquo;s actual payment may differ.</p>
+            </div>
+          )}
+        </div>
+      </div>
+      {valid && schedule.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-2xl font-bold">Year-by-year breakdown</h2>
+          <p className="text-[#6B7280] mt-2">How much of each year&rsquo;s payments goes to interest and how much pays down the loan.</p>
+          <div className="mt-4 overflow-x-auto bg-white border rounded-lg shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
+            <table className="w-full min-w-[520px] text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left dark:border-[#24405E]">
+                  <th className="px-4 py-3">Year</th>
+                  <th className="px-4 py-3 text-right">Interest paid</th>
+                  <th className="px-4 py-3 text-right">Principal paid</th>
+                  <th className="px-4 py-3 text-right">Remaining balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                {schedule.map((row) => (
+                  <tr key={row.year} className="border-b border-gray-100 dark:border-[#24405E]/50">
+                    <td className="px-4 py-2 font-bold">{row.year}</td>
+                    <td className="px-4 py-2 text-right">{usd(row.interest)}</td>
+                    <td className="px-4 py-2 text-right">{usd(row.principal)}</td>
+                    <td className="px-4 py-2 text-right">{usd(row.balance)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+      <p className="mt-8"><Link to="/" className="text-[#C8102E] underline">&larr; Back to home</Link></p>
+    </div>
+  )
+}
+
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -582,6 +778,7 @@ export default function App() {
             <Route path="/tools/image-compressor" element={<ImageCompressor />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
+<Route path="/tools/mortgage-calculator" element={<MortgageCalculatorPage />} />
             <Route path="/tools/student-loan-payoff-calculator" element={<StudentLoanCalculator />} />
             <Route path="/admin" element={<AdminNoIndex />} />
           </Routes>
