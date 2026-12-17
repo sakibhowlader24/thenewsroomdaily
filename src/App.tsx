@@ -767,6 +767,22 @@ function MortgageCalculatorPage() {
 }
 
 
+function NotFoundPage() {
+  useSeo('Page Not Found', 'The page you are looking for could not be found on The Newsroom Daily.', { noindex: true })
+  return (
+    <div>
+      <h1 className="text-3xl font-black">404: Page Not Found</h1>
+      <p className="mt-4 leading-relaxed">Sorry, the page you are looking for does not exist or may have moved.</p>
+      <p className="mt-4"><Link to="/" className="text-[#C8102E] underline">Back to home</Link></p>
+      <ul className="mt-4 space-y-2">
+        {CATEGORIES.map((c) => (
+          <li key={c.slug}><Link to={'/category/' + c.slug} className="text-[#C8102E] underline">{c.name}</Link></li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -786,6 +802,7 @@ export default function App() {
 <Route path="/tools/mortgage-calculator" element={<MortgageCalculatorPage />} />
             <Route path="/tools/student-loan-payoff-calculator" element={<StudentLoanCalculator />} />
             <Route path="/admin" element={<AdminNoIndex />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Layout>
       </Suspense>
