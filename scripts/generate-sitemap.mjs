@@ -31,25 +31,24 @@ const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outputPath = join(rootDir, 'public', 'sitemap.xml');
 const seedPath = join(rootDir, 'src', 'data', 'articles.ts');
 
+// lastmod is only emitted when it is accurate: the homepage uses the newest
+// article date, a category page uses the newest article date in that
+// category, and static pages omit lastmod instead of claiming today.
 const MAIN_PAGES = [
-  { path: '/', changefreq: 'daily', priority: '1.0' },
-  { path: '/category/gaming', changefreq: 'weekly', priority: '0.8' },
-  { path: '/category/tech-how-to', changefreq: 'weekly', priority: '0.8' },
-  { path: '/category/money-finance', changefreq: 'weekly', priority: '0.8' },
-  { path: '/category/career-work', changefreq: 'weekly', priority: '0.8' },
-  { path: '/category/everyday-guides', changefreq: 'weekly', priority: '0.8' },
-  
-{ path: '/about', changefreq: 'monthly', priority: '0.5' }, { path: '/tools', changefreq: 'monthly', priority: '0.6' },
+  { path: '/', changefreq: 'daily', priority: '1.0', lastmodFrom: 'latest' },
+  { path: '/category/gaming', changefreq: 'weekly', priority: '0.8', lastmodFrom: 'gaming' },
+  { path: '/category/tech-how-to', changefreq: 'weekly', priority: '0.8', lastmodFrom: 'tech-how-to' },
+  { path: '/category/money-finance', changefreq: 'weekly', priority: '0.8', lastmodFrom: 'money-finance' },
+  { path: '/category/career-work', changefreq: 'weekly', priority: '0.8', lastmodFrom: 'career-work' },
+  { path: '/category/everyday-guides', changefreq: 'weekly', priority: '0.8', lastmodFrom: 'everyday-guides' },
+  { path: '/about', changefreq: 'monthly', priority: '0.5' },
+  { path: '/tools', changefreq: 'monthly', priority: '0.6' },
   { path: '/tools/image-compressor', changefreq: 'monthly', priority: '0.5' },
   { path: '/contact', changefreq: 'monthly', priority: '0.5' },
   { path: '/privacy', changefreq: 'monthly', priority: '0.5' },
   { path: '/tools/mortgage-calculator', changefreq: 'monthly', priority: '0.7' },
   { path: '/tools/student-loan-payoff-calculator', changefreq: 'monthly', priority: '0.5' },
 ];
-
-function today() {
-  return new Date().toISOString().slice(0, 10);
-}
 
 function toDate(value, fallback) {
   if (!value) return fallback;
@@ -108,7 +107,7 @@ async function fetchFromSupabase() {
     .map((row) => ({
       id: Number(row.id),
       category: String(row.category),
-      date: toDate(row.published_at || row.scheduled_at || row.corrected_at, today()),
+      date: toDate(row.corrected_at || row.published_at || row.scheduled_at, null),
     }))
     .filter((article) => Number.isFinite(article.id) && article.category);
 }
@@ -135,7 +134,7 @@ function readSeedArticles() {
       articles.push({
         id: starts[i].id,
         category: category[1],
-        date: toDate(date?.[1], today()),
+        date: toDate(date?.[1], null),
       });
     }
   }
@@ -150,10 +149,17 @@ function buildSitemap(articles) {
     seen.add(key);
     return true;
   });
+  const latestDate = (list) =>
+    list.reduce((max, article) => (article.date && article.date > (max || '') ? article.date : max), null);
   const urls = [
     ...MAIN_PAGES.map((page) => ({
       loc: `${BASE_URL}${page.path}`,
-      lastmod: today(),
+      lastmod:
+        page.lastmodFrom === 'latest'
+          ? latestDate(unique)
+          : page.lastmodFrom
+            ? latestDate(unique.filter((article) => article.category === page.lastmodFrom))
+            : null,
       changefreq: page.changefreq,
       priority: page.priority,
     })),
@@ -169,10 +175,9 @@ function buildSitemap(articles) {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ];
   for (const entry of urls) {
+    lines.push('  <url>', `    <loc>${escapeXml(entry.loc)}</loc>`);
+    if (entry.lastmod) lines.push(`    <lastmod>${entry.lastmod}</lastmod>`);
     lines.push(
-      '  <url>',
-      `    <loc>${escapeXml(entry.loc)}</loc>`,
-      `    <lastmod>${entry.lastmod}</lastmod>`,
       `    <changefreq>${entry.changefreq}</changefreq>`,
       `    <priority>${entry.priority}</priority>`,
       '  </url>',

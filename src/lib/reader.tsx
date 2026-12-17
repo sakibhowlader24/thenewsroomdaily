@@ -259,7 +259,7 @@ export function ReaderArticleCard({ a }: { a: PublicArticle }) {
   const saved = articleId != null && isSaved(articleId)
   return (
     <article className="border rounded-lg p-5 bg-white shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
-      {a.cover && (<img src={a.cover} alt={a.cover_alt || a.title} className="w-full h-40 object-cover rounded mb-4" loading="lazy" />)}
+      {a.cover && (<img src={a.cover} alt={a.cover_alt || a.title} className="w-full h-40 object-cover rounded mb-4" loading="lazy" decoding="async" width={640} height={360} />)}
       <p className="text-xs font-bold uppercase tracking-wide text-[#C8102E]">
         {cat ? cat.name : a.category}
         {a.is_featured && (<span className="ml-2 bg-[#C8102E] text-white px-2 py-0.5 rounded normal-case tracking-normal">Featured</span>)}

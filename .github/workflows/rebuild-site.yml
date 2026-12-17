@@ -1,0 +1,48 @@
+name: Rebuild site (prerender fresh articles)
+
+# Prerendered article pages are generated at build time, so a new, edited or
+# deleted article only appears in the static HTML after a rebuild. This
+# workflow asks Vercel to rebuild by calling a deploy hook.
+#
+# Owner setup (one time, free):
+#   1. Vercel project > Settings > Git > Deploy Hooks: create a hook named
+#      "rebuild-main" for the main branch and copy its URL.
+#   2. GitHub repo > Settings > Secrets and variables > Actions: add a
+#      repository secret named VERCEL_DEPLOY_HOOK_URL with that URL.
+# Until the secret exists this workflow runs and does nothing, with a clear
+# message in the log. The hook URL is a secret: never commit it.
+#
+# Schedule: every 6 hours (4 rebuilds a day). That keeps scheduled articles
+# appearing in static HTML within 6 hours of their publish time while staying
+# far inside Vercel Hobby deployment limits. After a daily publishing batch,
+# run this workflow manually (Actions tab > Run workflow) or call the hook
+# once at the end of the batch instead of once per article.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK_URL" ]; then
+            echo "VERCEL_DEPLOY_HOOK_URL secret is not set, so no rebuild was triggered."
+            echo "Create a Vercel deploy hook for the main branch and add it as a GitHub Actions secret. See docs/zero-cost-optimization-report.md."
+            exit 0
+          fi
+          response=$(curl -sS -o /tmp/hook-response.txt -w "%{http_code}" -X POST "$HOOK_URL")
+          echo "Deploy hook responded with HTTP $response"
+          if [ "$response" -lt 200 ] || [ "$response" -ge 300 ]; then
+            echo "Deploy hook call failed. Check the hook still exists in Vercel project settings."
+            exit 1
+          fi
+          echo "Rebuild triggered. Vercel will prerender the current published articles."
