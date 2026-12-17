@@ -15,10 +15,9 @@ import {
 import { SearchBox, ShareButtons, ReadingProgressBar, BookmarkButton, useBookmarks, buildToc, blockAnchorId, searchArticles, renderRichText } from './lib/reader'
 import { FontSizeControl, ListenControl, PrintButton, ArticleFeedback, ReportCorrectionForm, NewsletterForm, MostReadList, getSavedFontSize, ARTICLE_FONT_SIZE_PX, FONT_SIZE_KEY, type ArticleFontSize } from './lib/reader-features'
 const Admin = lazy(() => import('./pages/Admin'))
-
-import ImageCompressor from './pages/ImageCompressor'
-import StudentLoanCalculator from './pages/StudentLoanCalculator'
-import Tools from './pages/Tools'
+const ImageCompressor = lazy(() => import('./pages/ImageCompressor'))
+const StudentLoanCalculator = lazy(() => import('./pages/StudentLoanCalculator'))
+const Tools = lazy(() => import('./pages/Tools'))
 const THEME_KEY = 'newsroom-theme'
 type Theme = 'light' | 'dark'
 
@@ -140,7 +139,9 @@ export function useSeo(title: string, description: string, options: SeoOptions =
       headline: article.headline,
       description: article.description,
       ...(article.image ? { image: article.image } : {}),
-      author: { '@type': 'Person', name: article.author },
+      author: article.author === SITE_NAME
+        ? { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME, url: SITE_URL }
+        : { '@type': 'Person', name: article.author },
       ...(article.datePublished ? { datePublished: article.datePublished } : {}),
       ...(article.dateModified ? { dateModified: article.dateModified } : {}),
       mainEntityOfPage: { '@type': 'WebPage', '@id': article.url },
@@ -192,7 +193,7 @@ const relativeDay = (s: string): string => { const d = new Date(s); if (Number.i
     <article className="pb-6 border-b border-gray-200 dark:border-[#24405E]">
       {a.cover && (
         <Link to={articleUrl(a)} aria-label={a.title}>
-          <img src={a.cover} alt={a.cover_alt || a.title} loading="lazy" className="w-full aspect-video object-cover" />
+          <img src={a.cover} alt={a.cover_alt || a.title} loading="lazy" decoding="async" width={768} height={432} className="w-full aspect-video object-cover" />
         </Link>
   )}
       <div className="pt-4">
@@ -317,7 +318,7 @@ function Home() {
       {loading && <p className="text-[#6B7280]">Loading articles...</p>}
       {latest && (
         <section className="bbc-mobile-hero mb-12 md:mb-16 pb-8 md:pb-10 border-b border-gray-200 dark:border-[#24405E]">
-          <div className="grid gap-8 md:grid-cols-5 md:gap-6"><div className="home-hero-feature md:col-span-3">{latest.cover && (<img src={latest.cover} alt={latest.cover_alt || latest.title} className="hero-cover w-full aspect-video md:aspect-auto md:h-[440px] object-cover" />)}
+          <div className="grid gap-8 md:grid-cols-5 md:gap-6"><div className="home-hero-feature md:col-span-3">{latest.cover && (<img src={latest.cover} alt={latest.cover_alt || latest.title} fetchPriority="high" decoding="async" width={1200} height={675} className="hero-cover w-full aspect-video md:aspect-auto md:h-[440px] object-cover" />)}
           <div className="pt-5">
             <p className="text-xs font-bold tracking-widest text-[#C8102E]">LATEST ARTICLE</p>
             <h1 className="text-4xl md:text-[40px] font-black mt-2 leading-tight"><Link to={articleUrl(latest)} className="hover:text-[#C8102E] hover:underline">{latest.title}</Link></h1>
@@ -329,7 +330,7 @@ function Home() {
       <section className="home-latest"><div className="mb-4"><h2 className="text-lg font-bold uppercase tracking-wide text-[#0F2A44] dark:text-slate-100">Latest articles</h2><div className="mt-2 h-[3px] w-10 bg-[#C8102E]" /></div>
       <div className="bbc-mobile-rows grid gap-6 md:grid-cols-3 mb-12 md:mb-16">
         {visible.slice(0, 6).map((a) => (<ArticleCard key={a.slug} a={a} />))}
-      </div></section>{feature && (<section className="bbc-mobile-feature mb-12 md:mb-16 pb-8 md:pb-10 border-b border-gray-200 dark:border-[#24405E]"><div className="grid gap-6 md:grid-cols-3 md:gap-8 items-center"><div className="order-2 md:order-1 md:col-span-1"><p className="text-xs font-bold tracking-widest text-[#C8102E]">FEATURED GUIDE</p><h2 className="feature-headline font-serif text-3xl md:text-4xl font-black leading-tight mt-2"><Link to={articleUrl(feature)} className="hover:underline">{feature.title}</Link></h2><p className="text-[#6B7280] mt-3 line-clamp-3">{feature.excerpt}</p><p className="mt-4"><span className="rounded-full border border-[#C8102E] text-[#C8102E] text-xs font-bold px-3 py-1">{(categoryBySlug(feature.category)?.name ?? feature.category).toUpperCase()}</span></p><Link to={articleUrl(feature)} className="inline-block mt-4 text-sm font-bold uppercase tracking-wide text-[#C8102E] hover:underline">Read more &rarr;</Link></div><div className="order-1 md:order-2 md:col-span-2">{feature.cover && (<Link to={articleUrl(feature)}><img src={feature.cover} alt={feature.cover_alt || feature.title} className="w-full aspect-video object-cover" /></Link>)}</div></div></section>)}<section className="home-newsletter mb-12 md:mb-16 bg-[#0F2A44] dark:bg-[#081524] text-white px-6 py-8 md:px-10 md:py-10"><h2 className="newsletter-title font-serif text-2xl md:text-3xl font-black">Get one useful guide a week</h2><p className="mt-2 text-slate-300">One clear, practical guide in your inbox every week. No spam.</p><NewsletterForm tone="light" /></section>{shownCategories.map((c) => {
+      </div></section>{feature && (<section className="bbc-mobile-feature mb-12 md:mb-16 pb-8 md:pb-10 border-b border-gray-200 dark:border-[#24405E]"><div className="grid gap-6 md:grid-cols-3 md:gap-8 items-center"><div className="order-2 md:order-1 md:col-span-1"><p className="text-xs font-bold tracking-widest text-[#C8102E]">FEATURED GUIDE</p><h2 className="feature-headline font-serif text-3xl md:text-4xl font-black leading-tight mt-2"><Link to={articleUrl(feature)} className="hover:underline">{feature.title}</Link></h2><p className="text-[#6B7280] mt-3 line-clamp-3">{feature.excerpt}</p><p className="mt-4"><span className="rounded-full border border-[#C8102E] text-[#C8102E] text-xs font-bold px-3 py-1">{(categoryBySlug(feature.category)?.name ?? feature.category).toUpperCase()}</span></p><Link to={articleUrl(feature)} className="inline-block mt-4 text-sm font-bold uppercase tracking-wide text-[#C8102E] hover:underline">Read more &rarr;</Link></div><div className="order-1 md:order-2 md:col-span-2">{feature.cover && (<Link to={articleUrl(feature)}><img src={feature.cover} alt={feature.cover_alt || feature.title} loading="lazy" decoding="async" width={1200} height={675} className="w-full aspect-video object-cover" /></Link>)}</div></div></section>)}<section className="home-newsletter mb-12 md:mb-16 bg-[#0F2A44] dark:bg-[#081524] text-white px-6 py-8 md:px-10 md:py-10"><h2 className="newsletter-title font-serif text-2xl md:text-3xl font-black">Get one useful guide a week</h2><p className="mt-2 text-slate-300">One clear, practical guide in your inbox every week. No spam.</p><NewsletterForm tone="light" /></section>{shownCategories.map((c) => {
         const list = visible.filter((a) => a.category === c.slug)
         if (list.length === 0) {
           return (
@@ -498,7 +499,7 @@ function ArticlePage() {
           )}
         </nav>
       )}
-      </header>{a.cover && (<figure className="bbc-article-hero mx-auto mt-8 w-full max-w-[930px]"><img src={a.cover} alt={a.cover_alt || a.title} className="w-full rounded-lg print:hidden" /><figcaption className="mt-2 text-sm text-[#6B7280] dark:text-slate-400">Cover image &middot; {SITE_NAME}</figcaption></figure>)}
+      </header>{a.cover && (<figure className="bbc-article-hero mx-auto mt-8 w-full max-w-[930px]"><img src={a.cover} alt={a.cover_alt || a.title} fetchPriority="high" decoding="async" width={1200} height={675} className="w-full rounded-lg print:hidden" /><figcaption className="mt-2 text-sm text-[#6B7280] dark:text-slate-400">Cover image &middot; {SITE_NAME}</figcaption></figure>)}
       <div className="bbc-article-body mx-auto w-full max-w-[728px]"><div data-testid="article-body" data-font-size={fontSize} style={{ fontSize: ARTICLE_FONT_SIZE_PX[fontSize] }} className="bbc-article-body-text mt-6 space-y-4 leading-relaxed bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E] lg:space-y-0 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:dark:bg-transparent">
         {a.content.map((block, i) => {
           if (block.startsWith('## ')) return <h2 key={i} id={blockAnchorId(a.content, i)} className="text-2xl font-bold mt-2 scroll-mt-24">{block.slice(3)}</h2>
