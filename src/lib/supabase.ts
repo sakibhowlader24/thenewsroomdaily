@@ -142,6 +142,7 @@ export async function fetchPublishedArticles(): Promise<PublicArticle[]> {
     .select('id, slug, title, excerpt, meta_description, cover_image, cover_alt, category, published_at, scheduled_at, status, is_featured, views')
     .is('deleted_at', null)
     .order('published_at', { ascending: false })
+    .limit(200)
   if (error || !data) return ARTICLES as PublicArticle[]
   const visible = (data as ArticleRow[]).filter((r) => isDuePublished(r.status, r.scheduled_at))
   visible.sort(
@@ -154,13 +155,13 @@ export async function fetchPublishedArticles(): Promise<PublicArticle[]> {
 
 export async function fetchArticleBySlug(slug: string): Promise<PublicArticle | null> {
   if (!supabase) return (ARTICLES.find((a) => a.slug === slug) as PublicArticle | undefined) ?? null
-  const { data, error } = await supabase.from('articles').select('*').eq('slug', slug).is('deleted_at', null).maybeSingle()
+  const { data, error } = await supabase.from('articles').select('id, slug, title, category, excerpt, content, meta_description, published_at, cover_image, status, is_featured, views, deleted_at, scheduled_at, cover_alt, corrected_at').eq('slug', slug).is('deleted_at', null).maybeSingle()
   if (error || !data) return null
   return rowToArticle(data as ArticleRow)
 }
 export async function fetchArticleById(id: number): Promise<PublicArticle | null> {
   if (!supabase) return (ARTICLES.find((a) => a.id === id) as PublicArticle | undefined) ?? null
-  const { data, error } = await supabase.from('articles').select('*').eq('id', id).is('deleted_at', null).maybeSingle()
+  const { data, error } = await supabase.from('articles').select('id, slug, title, category, excerpt, content, meta_description, published_at, cover_image, status, is_featured, views, deleted_at, scheduled_at, cover_alt, corrected_at').eq('id', id).is('deleted_at', null).maybeSingle()
   if (error || !data) return null
   return rowToArticle(data as ArticleRow)
 }
