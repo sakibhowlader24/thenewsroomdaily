@@ -3,7 +3,7 @@
 # 404.html makes Pages return a genuine 404 for unknown paths, so there is
 # deliberately NO catch-all SPA fallback here.
 # Legacy slug URLs render in the app shell, same as the Vercel rewrite.
-/article/*  /index.html  200
+/article/*  /  200
 # Canonical URLs have no trailing slash. Verify on staging that these do
 # not loop with Pages directory-index handling before production cutover.
 /about/  /about  308
