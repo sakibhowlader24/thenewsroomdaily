@@ -2,21 +2,27 @@ name: Rebuild site (prerender fresh articles)
 
 # Prerendered article pages are generated at build time, so a new, edited or
 # deleted article only appears in the static HTML after a rebuild. This
-# workflow asks Vercel to rebuild by calling a deploy hook.
+# workflow asks the host to rebuild by calling a deploy hook. During the
+# Cloudflare Pages migration both hooks are supported: Vercel stays live
+# until cutover is tested, Cloudflare builds staging in parallel. After
+# cutover and a stable period, remove the Vercel secret to stop its builds.
 #
 # Owner setup (one time, free):
-#   1. Vercel project > Settings > Git > Deploy Hooks: create a hook named
-#      "rebuild-main" for the main branch and copy its URL.
-#   2. GitHub repo > Settings > Secrets and variables > Actions: add a
-#      repository secret named VERCEL_DEPLOY_HOOK_URL with that URL.
-# Until the secret exists this workflow runs and does nothing, with a clear
-# message in the log. The hook URL is a secret: never commit it.
+#   Vercel: project > Settings > Git > Deploy Hooks: create a hook named
+#     "rebuild-main" for the main branch, add it as GitHub Actions secret
+#     VERCEL_DEPLOY_HOOK_URL.
+#   Cloudflare: Workers and Pages > thenewsroomdaily > Settings > Builds >
+#     Deploy hooks: create a hook for the production branch, add it as
+#     GitHub Actions secret CLOUDFLARE_DEPLOY_HOOK_URL.
+# Until a secret exists that step runs and does nothing, with a clear
+# message in the log. Hook URLs are secrets: never commit them.
 #
-# Schedule: every 6 hours (4 rebuilds a day). That keeps scheduled articles
-# appearing in static HTML within 6 hours of their publish time while staying
-# far inside Vercel Hobby deployment limits. After a daily publishing batch,
-# run this workflow manually (Actions tab > Run workflow) or call the hook
-# once at the end of the batch instead of once per article.
+# Schedule: every 6 hours (4 rebuilds a day, about 120 a month). That keeps
+# scheduled articles appearing in static HTML within 6 hours of their
+# publish time. Cloudflare Pages Free allows 500 builds a month, so the
+# schedule plus one manual run per daily publishing batch (about 150 a
+# month total) stays well inside the limit. Run once per batch, never once
+# per article.
 
 on:
   workflow_dispatch:
@@ -35,14 +41,28 @@ jobs:
           HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
         run: |
           if [ -z "$HOOK_URL" ]; then
-            echo "VERCEL_DEPLOY_HOOK_URL secret is not set, so no rebuild was triggered."
-            echo "Create a Vercel deploy hook for the main branch and add it as a GitHub Actions secret. See docs/zero-cost-optimization-report.md."
+            echo "VERCEL_DEPLOY_HOOK_URL secret is not set, so no Vercel rebuild was triggered."
             exit 0
           fi
           response=$(curl -sS -o /tmp/hook-response.txt -w "%{http_code}" -X POST "$HOOK_URL")
-          echo "Deploy hook responded with HTTP $response"
+          echo "Vercel deploy hook responded with HTTP $response"
           if [ "$response" -lt 200 ] || [ "$response" -ge 300 ]; then
-            echo "Deploy hook call failed. Check the hook still exists in Vercel project settings."
+            echo "Vercel deploy hook call failed. Check the hook still exists in Vercel project settings."
             exit 1
           fi
-          echo "Rebuild triggered. Vercel will prerender the current published articles."
+          echo "Vercel rebuild triggered."
+      - name: Trigger Cloudflare Pages deploy hook
+        env:
+          HOOK_URL: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK_URL" ]; then
+            echo "CLOUDFLARE_DEPLOY_HOOK_URL secret is not set, so no Cloudflare rebuild was triggered."
+            exit 0
+          fi
+          response=$(curl -sS -o /tmp/hook-response.txt -w "%{http_code}" -X POST "$HOOK_URL")
+          echo "Cloudflare deploy hook responded with HTTP $response"
+          if [ "$response" -lt 200 ] || [ "$response" -ge 300 ]; then
+            echo "Cloudflare deploy hook call failed. Check the hook still exists in Pages project settings."
+            exit 1
+          fi
+          echo "Cloudflare rebuild triggered."
