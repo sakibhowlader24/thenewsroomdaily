@@ -1,7 +1,0 @@
-# Cloudflare Pages project settings for local wrangler use.
-# Dashboard Git integration settings must match: build command
-# "npm run build", build output directory "dist", root directory "/".
-# No account id or secrets belong in this file.
-name = "thenewsroomdaily"
-compatibility_date = "2026-12-18"
-pages_build_output_dir = "dist"
