@@ -1,0 +1,75 @@
+# Cloudflare Pages headers. Mirrors vercel.json so behaviour is identical
+# on either host during migration and rollback. Keep both files in sync.
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://adservice.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.googlesyndication.com https://*.doubleclick.net; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com; media-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/gaming/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/tech-how-to/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/money-finance/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/career-work/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/everyday-guides/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/category/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/about
+  Cache-Control: public, max-age=0, must-revalidate
+
+/contact
+  Cache-Control: public, max-age=0, must-revalidate
+
+/privacy
+  Cache-Control: public, max-age=0, must-revalidate
+
+/editorial-policy
+  Cache-Control: public, max-age=0, must-revalidate
+
+/corrections-policy
+  Cache-Control: public, max-age=0, must-revalidate
+
+/advertising-policy
+  Cache-Control: public, max-age=0, must-revalidate
+
+/tools
+  Cache-Control: public, max-age=0, must-revalidate
+
+/tools/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/search
+  Cache-Control: public, max-age=0, must-revalidate
+
+/saved
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sitemap.xml
+  Cache-Control: public, max-age=0, must-revalidate
+
+/robots.txt
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ads.txt
+  Cache-Control: public, max-age=0, must-revalidate
+
+/admin
+  Cache-Control: no-store
