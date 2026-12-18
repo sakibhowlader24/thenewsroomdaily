@@ -21,7 +21,7 @@
  *   /                         homepage with latest article links
  *   /<category>/<id>          every published article, full text
  *   /category/<slug>          category pages
- *   /about /contact /privacy  static pages, text mirrored from src/App.tsx
+ *   policy pages              about/contact/privacy/editorial/corrections/advertising
  *   /tools and the 3 tools    title/meta/h1 mirrored from their useSeo calls
  *   /search /saved /admin     app shells with robots noindex, nofollow
  *   /404.html                 genuine 404 page (no catch-all rewrite)
@@ -544,42 +544,25 @@ function buildCategory(cat, articles) {
   });
 }
 
-// Static page text mirrors src/App.tsx exactly. Do not edit the wording here
-// without editing the React page too.
-const STATIC_PAGES = [
-  {
-    route: '/about',
-    title: 'About',
-    description:
-      'The Newsroom Daily is a clean, fast news site with clear, practical guides on gaming, tech, money, career and everyday life.',
-    main:
-      '<h1>About The Newsroom Daily</h1>' +
-      '<p>The Newsroom Daily is a clean, fast news site. It covers GTA 6 gaming, tech how-to, money and finance, career and work, and everyday guides.</p>' +
-      '<p>Every guide is written in plain US English, so you can follow it in a few minutes and get the answer you need.</p>',
-  },
-  {
-    route: '/contact',
-    title: 'Contact',
-    description: 'Contact The Newsroom Daily with a question, a correction, or a story idea.',
-    main:
-      '<h1>Contact</h1>' +
-      '<p>Questions, corrections, or story ideas? Write to us and we will get back to you.</p>' +
-      '<p>Email: <a href="mailto:rtvsakib@gmail.com">rtvsakib@gmail.com</a></p>',
-  },
-  {
-    route: '/privacy',
-    title: 'Privacy Policy',
-    description:
-      'How The Newsroom Daily handles reader data: bookmarks stay in your browser, and the newsletter only stores the email you choose to share.',
-    main:
-      '<h1>Privacy Policy</h1><p>Last updated: November 25, 2026</p>' +
-      '<p>The Newsroom Daily collects as little as possible. Bookmarks are stored only in your browser, and reading progress is not sent to us.</p>' +
-      '<p>If you subscribe to the newsletter, we store only the email address you enter, and only to send you our guides. We do not sell or share it.</p>' +
-      '<p>If you vote on whether an article was helpful, we store only your answer and the article, with no name or email attached.</p>' +
-      '<p>If you report a correction, we store the wrong line, the suggested correction, the source link, and the name and email you choose to share, only so we can review the report.</p>' +
-      '<p>Contact us at <a href="mailto:rtvsakib@gmail.com">rtvsakib@gmail.com</a> with any privacy question.</p>',
-  },
-];
+// Policy and trust pages share one content source with the React app
+// (src/data/policy-pages.json) so static HTML and app text cannot drift.
+const STATIC_PAGES = JSON.parse(
+  readFileSync(join(rootDir, 'src', 'data', 'policy-pages.json'), 'utf8'),
+).map((page) => ({
+  route: page.route,
+  title: page.title,
+  description: page.description,
+  main:
+    '<h1>' + esc(page.heading) + '</h1><p>Last updated: ' + esc(page.updated) + '</p>' +
+    page.sections
+      .map(
+        (section) =>
+          '<section><h2>' + esc(section.h) + '</h2>' +
+          section.p.map((paragraph) => '<p>' + esc(paragraph) + '</p>').join('') +
+          '</section>',
+      )
+      .join(''),
+}));
 
 // Tool titles and descriptions mirror the useSeo calls in src/pages/Tools.tsx,
 // src/pages/ImageCompressor.tsx, src/pages/StudentLoanCalculator.tsx and the
