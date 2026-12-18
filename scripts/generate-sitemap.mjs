@@ -26,6 +26,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { fetchWithRetry, isProductionBuild, requireLiveData } from './live-data.mjs';
 const BASE_URL = 'https://thenewsroomdaily.com';
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outputPath = join(rootDir, 'public', 'sitemap.xml');
@@ -91,14 +92,14 @@ async function fetchFromSupabase() {
     `${url.replace(/\/+$/, '')}/rest/v1/articles` +
     '?select=id,category,published_at,scheduled_at,status,corrected_at,deleted_at' +
     '&deleted_at=is.null&order=published_at.desc&limit=1000';
-  const response = await fetch(endpoint, {
+  const response = await fetchWithRetry(endpoint, {
     headers: {
       apikey: key,
       Authorization: `Bearer ${key}`,
       Accept: 'application/json',
     },
     signal: AbortSignal.timeout(10000),
-  });
+  }, 'sitemap');
   if (!response.ok) {
     throw new Error(`Supabase request failed: ${response.status} ${response.statusText}`);
   }
@@ -202,18 +203,18 @@ try {
     articles = await fetchFromSupabase();
     if (articles) source = 'Supabase';
   } catch (error) {
-    console.warn(
-      `[sitemap] Supabase unavailable (${error.message}); falling back to seed articles.`,
-    );
+    requireLiveData('sitemap', error);
     articles = null;
   }
+  if (!articles && isProductionBuild()) requireLiveData('sitemap', new Error('env vars missing'));
   if (!articles) articles = readSeedArticles();
   writeSitemap(articles);
   console.log(
     `[sitemap] Wrote ${outputPath} with ${articles.length} article URLs from ${source} (${articles.length + MAIN_PAGES.length} URLs total).`,
   );
 } catch (error) {
-  // Never fail the build: fall back to a main-pages-only sitemap.
+  if (isProductionBuild()) { console.error('[sitemap] PRODUCTION BUILD ABORTED: ' + error.message); process.exit(1); }
+  // Non-production only: fall back to a main-pages-only sitemap.
   console.warn(
     `[sitemap] Could not generate the article sitemap (${error.message}); writing main pages only so the build can continue.`,
   );
