@@ -17,7 +17,7 @@
  * unreachable, it falls back to the seed articles in src/data/articles.ts and
  * warns loudly. A network problem never fails the build.
  *
- * Routes written (directory index.html files, served extensionless):
+ * Routes written (flat .html files, served extensionless; directory index files would loop on Cloudflare Pages trailing-slash handling):
  *   /                         homepage with latest article links
  *   /<category>/<id>          every published article, full text
  *   /category/<slug>          category pages
@@ -388,7 +388,7 @@ function articleListItem(article) {
 
 function writeRoute(route, html) {
   const filePath =
-    route === '/' ? join(distDir, 'index.html') : join(distDir, route.replace(/^\//, ''), 'index.html');
+    route === '/' ? join(distDir, 'index.html') : join(distDir, route.replace(/^\//, '') + '.html');
   mkdirSync(dirname(filePath), { recursive: true });
   writeFileSync(filePath, html, 'utf8');
 }
