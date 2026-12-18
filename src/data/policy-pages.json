@@ -1,0 +1,219 @@
+[
+  {
+    "route": "/about",
+    "title": "About",
+    "heading": "About The Newsroom Daily",
+    "description": "The Newsroom Daily is a clean, fast publication with clear, practical guides on gaming, tech, money, career and everyday life.",
+    "updated": "December 18, 2026",
+    "sections": [
+      {
+        "h": "What we publish",
+        "p": [
+          "The Newsroom Daily publishes clear, practical guides on gaming, tech how-to, money and finance, career and work, and everyday life.",
+          "Every guide is written in plain US English, so you can follow it in a few minutes and get the answer you need."
+        ]
+      },
+      {
+        "h": "How we work",
+        "p": [
+          "We research topics against primary or authoritative sources where they exist, explain the steps in our own words, and update guides when facts, prices, dates, or rules change.",
+          "Our standards are set out in our Editorial Policy, and mistakes are handled openly under our Corrections Policy."
+        ]
+      },
+      {
+        "h": "Free tools",
+        "p": [
+          "Alongside our guides we publish free browser-based tools, including loan and mortgage calculators and an image compressor. Tool inputs stay in your browser."
+        ]
+      }
+    ]
+  },
+  {
+    "route": "/contact",
+    "title": "Contact",
+    "heading": "Contact The Newsroom Daily",
+    "description": "Contact The Newsroom Daily with a question, a correction, or a story idea.",
+    "updated": "December 18, 2026",
+    "sections": [
+      {
+        "h": "Corrections",
+        "p": [
+          "Spotted an error in an article? Use the Report an error form at the bottom of that article. Tell us the wrong line, the correction, and a source we can check. Every report is reviewed before anything changes."
+        ]
+      },
+      {
+        "h": "Questions and story ideas",
+        "p": [
+          "For general questions and story ideas, message The Newsroom Daily through our Facebook Page, linked in the footer of every page.",
+          "We read reader messages, but we cannot reply to every one. We never ask readers for passwords, payment details, or identity documents."
+        ]
+      },
+      {
+        "h": "Privacy questions",
+        "p": [
+          "Questions about your data are covered in our Privacy Policy. Newsletter subscribers can ask for their email address to be removed through the same channels above."
+        ]
+      }
+    ]
+  },
+  {
+    "route": "/privacy",
+    "title": "Privacy Policy",
+    "heading": "Privacy Policy",
+    "description": "How The Newsroom Daily handles reader data: bookmarks stay in your browser, and the newsletter only stores the email you choose to share.",
+    "updated": "December 18, 2026",
+    "sections": [
+      {
+        "h": "What stays in your browser",
+        "p": [
+          "Bookmarks, your light or dark theme choice, your font size choice, helpful votes you have already cast, and a cached copy of the article list are stored only in your browser local storage. Reading progress is not sent to us. Clearing your browser site data removes them."
+        ]
+      },
+      {
+        "h": "What you choose to send us",
+        "p": [
+          "If you subscribe to the newsletter, we store only the email address you enter, and only to send you our guides. We do not sell or share it.",
+          "If you vote on whether an article was helpful, we store only your answer and the article, with no name or email attached.",
+          "If you report a correction, we store the wrong line, the suggested correction, the source link, and the name and email you choose to share, only so we can review the report."
+        ]
+      },
+      {
+        "h": "Services that process data for us",
+        "p": [
+          "Our article database, newsletter list, feedback, and correction reports are stored with Supabase, our database provider. The site is delivered through a content delivery network, which processes standard technical data such as IP address and browser type to serve pages securely. Fonts are loaded from Google Fonts.",
+          "We do not run our own analytics or advertising scripts on the site at this time."
+        ]
+      },
+      {
+        "h": "Advertising and cookies",
+        "p": [
+          "Advertising is not currently active on The Newsroom Daily. If advertising is enabled in the future, ads may be served by Google, including Google AdSense. Google and its partners may use cookies or similar technologies to serve and measure ads, including ads based on your visits to this and other websites.",
+          "You can control ad personalization in your Google Ads Settings, and you can block or delete cookies in your browser settings. If advertising is enabled, this policy will be updated and a cookie consent choice will be offered where required."
+        ]
+      },
+      {
+        "h": "Your choices",
+        "p": [
+          "You can unsubscribe from the newsletter at any time, ask for your stored email address or correction report to be deleted through our Contact page, and clear local storage in your browser at any time."
+        ]
+      },
+      {
+        "h": "Changes to this policy",
+        "p": [
+          "If this policy changes, the updated date at the top of this page changes with it. Material changes will be noted on this page before they take effect."
+        ]
+      }
+    ]
+  },
+  {
+    "route": "/editorial-policy",
+    "title": "Editorial Policy",
+    "heading": "Editorial Policy",
+    "description": "How The Newsroom Daily researches, writes, reviews, and updates its practical guides.",
+    "updated": "December 18, 2026",
+    "sections": [
+      {
+        "h": "Accuracy and sources",
+        "p": [
+          "We research each guide against primary or authoritative sources where they exist, such as official product documentation, US government agencies, and recognized institutions. Material facts, prices, dates, and rules are checked before publication. If we cannot verify a claim, we qualify it or leave it out."
+        ]
+      },
+      {
+        "h": "Originality",
+        "p": [
+          "Our guides are written in our own words for our readers. We do not copy, scrape, or lightly rewrite other websites. We do not claim to have tested a product, played a game, or interviewed a person unless we actually did."
+        ]
+      },
+      {
+        "h": "Money, health, and safety topics",
+        "p": [
+          "Finance and health articles are general education, not personal financial or medical advice. We cite authoritative sources where relevant and flag limits and risks. For decisions about your own money or health, consult a qualified professional."
+        ]
+      },
+      {
+        "h": "Images",
+        "p": [
+          "Cover images are stock photography, original images, or clearly identified illustrations. We do not present illustrations as documentary photographs."
+        ]
+      },
+      {
+        "h": "Independence",
+        "p": [
+          "Advertising does not influence our editorial content. Sponsored or affiliate content, if ever published, will be clearly labeled. See our Advertising Policy."
+        ]
+      },
+      {
+        "h": "Updates and corrections",
+        "p": [
+          "Guides are updated when facts change, and the updated date is shown where it applies. Mistakes are corrected openly under our Corrections Policy."
+        ]
+      }
+    ]
+  },
+  {
+    "route": "/corrections-policy",
+    "title": "Corrections Policy",
+    "heading": "Corrections Policy",
+    "description": "How The Newsroom Daily reviews, corrects, and notes errors in published guides.",
+    "updated": "December 18, 2026",
+    "sections": [
+      {
+        "h": "How to report an error",
+        "p": [
+          "Use the Report an error form at the bottom of the article. Include the wrong line, the correct information, and a source we can check. Reports without a checkable source may not be acted on."
+        ]
+      },
+      {
+        "h": "How we review reports",
+        "p": [
+          "Every report is reviewed by the publication before anything changes. Reader reports never edit an article directly. If the report is right, we fix the article. If it is wrong or unverifiable, the article stays as published."
+        ]
+      },
+      {
+        "h": "How corrections are shown",
+        "p": [
+          "When a material error is corrected, the article shows a corrected date so readers can see that it changed. Small spelling or formatting fixes that do not change meaning may be made without a note."
+        ]
+      },
+      {
+        "h": "Outdated information",
+        "p": [
+          "Prices, dates, rules, and product details change. If a guide is out of date rather than wrong, we update it and refresh its date instead of issuing a correction."
+        ]
+      }
+    ]
+  },
+  {
+    "route": "/advertising-policy",
+    "title": "Advertising Policy",
+    "heading": "Advertising Policy",
+    "description": "How advertising works on The Newsroom Daily, and how it is kept separate from editorial content.",
+    "updated": "December 18, 2026",
+    "sections": [
+      {
+        "h": "Current status",
+        "p": [
+          "Advertising is not currently active on The Newsroom Daily. This page explains the rules that will apply if and when advertising is enabled."
+        ]
+      },
+      {
+        "h": "How ads may be served",
+        "p": [
+          "If advertising is enabled, ads may be served by Google, including Google AdSense, and labeled as advertising. Our ads.txt file lists the sellers authorized to sell advertising on this site."
+        ]
+      },
+      {
+        "h": "Editorial independence",
+        "p": [
+          "Advertisers do not choose, review, or approve our guides, and advertising revenue does not change what we publish or recommend. Sponsored or affiliate content, if ever published, will be clearly labeled at the top of the page."
+        ]
+      },
+      {
+        "h": "Cookies and ad choices",
+        "p": [
+          "Google and its partners may use cookies or similar technologies to serve and measure ads. See our Privacy Policy for how this works and how to control ad personalization."
+        ]
+      }
+    ]
+  }
+]
