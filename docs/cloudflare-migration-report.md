@@ -252,5 +252,19 @@ TESTED; test it by rehearsing record values, not by flipping production.
 - Publication contact email pending owner approval.
 - Cookie consent intentionally not added until ads or analytics exist.
 
-Staging project thenewsroomdaily-staging created on Cloudflare Pages Free; production branch set to cloudflare-pages-migration for staging tests. DNS unchanged.
+## Staging test results (2026-12-18)
 
+Staging: https://thenewsroomdaily-staging.pages.dev (Cloudflare Pages Free, $0/month confirmed, production branch cloudflare-pages-migration, env vars in Production and Preview, deploy hook "staging-manual" created, URL kept private). DNS and custom domains untouched; production remains on Vercel.
+
+Build: 97 HTML pages, 77 articles from Supabase, sitemap 93 URLs.
+
+Issues found and fixed on the branch during staging:
+1. wrangler.toml overrode dashboard env vars, build fell back to 3 seed articles. File removed; dashboard vars now apply.
+2. Directory-index prerender looped with trailing-slash rules on Pages (308 both ways). Prerender now writes flat .html files; extensionless URLs serve 200, trailing slash 308s once to canonical.
+3. Legacy /article/:slug rewrite to /index.html returned 404 on Pages; rewriting to / returns the app shell 200.
+
+Verified on staging: homepage, categories, all 93 sitemap URLs 200, article full HTML with unique title, canonical to thenewsroomdaily.com, OG/Twitter, 4 JSON-LD blocks, genuine 404, search noindex, policy pages (About, Contact, Privacy, Editorial, Corrections, Advertising) 200, tools pages 200, admin shell 200 with Cache-Control no-store, security headers and AdSense CSP live, sitemap/robots/ads.txt correct, privacy grep clean across key pages and JS bundle (no personal name, email, phone, employer), legacy slug route 200. Sample response times for one article: staging 420-519 ms vs production 355-1290 ms (small sample, not a benchmark).
+
+Not tested: admin publish/edit/delete/image upload (shared production Supabase, no test writes without owner approval), Lighthouse/Core Web Vitals, mobile visual check, automatic rebuild hook end-to-end (hook exists, GitHub secret not yet added), www-to-apex Redirect Rule (dashboard step at cutover), full DNS zone export.
+
+Recommendation: GO for production cutover once owner approves, after DNS zone export and www redirect rule setup. Until then NO-GO: do not merge PR #26 or change DNS without final approval. Rollback: restore Vercel DNS records; Vercel project kept operational.
