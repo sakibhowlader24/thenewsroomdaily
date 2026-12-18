@@ -73,3 +73,10 @@
 
 /admin
   Cache-Control: no-store
+
+# Prevent indexing of the staging domain only. Production
+# thenewsroomdaily.com does not match this rule and stays indexable.
+https://thenewsroomdaily-staging.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.thenewsroomdaily-staging.pages.dev/*
+  X-Robots-Tag: noindex
