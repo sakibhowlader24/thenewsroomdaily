@@ -251,3 +251,6 @@ TESTED; test it by rehearsing record values, not by flipping production.
 - RLS audit not yet run by owner.
 - Publication contact email pending owner approval.
 - Cookie consent intentionally not added until ads or analytics exist.
+
+Staging project thenewsroomdaily-staging created on Cloudflare Pages Free; production branch set to cloudflare-pages-migration for staging tests. DNS unchanged.
+
