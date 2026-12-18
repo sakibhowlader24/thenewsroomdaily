@@ -1,0 +1,25 @@
+# Cloudflare Pages redirects and rewrites.
+# Prerendered pages are real files in dist and need no rule. The top-level
+# 404.html makes Pages return a genuine 404 for unknown paths, so there is
+# deliberately NO catch-all SPA fallback here.
+# Legacy slug URLs render in the app shell, same as the Vercel rewrite.
+/article/*  /  200
+# Canonical URLs have no trailing slash. Verify on staging that these do
+# not loop with Pages directory-index handling before production cutover.
+/about/  /about  308
+/contact/  /contact  308
+/privacy/  /privacy  308
+/editorial-policy/  /editorial-policy  308
+/corrections-policy/  /corrections-policy  308
+/advertising-policy/  /advertising-policy  308
+/tools/  /tools  308
+/search/  /search  308
+/saved/  /saved  308
+/admin/  /admin  308
+/category/:slug/  /category/:slug  308
+/tools/:slug/  /tools/:slug  308
+/gaming/:id/  /gaming/:id  308
+/tech-how-to/:id/  /tech-how-to/:id  308
+/money-finance/:id/  /money-finance/:id  308
+/career-work/:id/  /career-work/:id  308
+/everyday-guides/:id/  /everyday-guides/:id  308

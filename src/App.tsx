@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { BrowserRouter, Routes, Route, Link, useParams, Navigate, useSearchParams, useLocation } from 'react-router-dom'
 import { ARTICLES } from './data/articles'
+import policyPages from './data/policy-pages.json'
 import { CATEGORIES, SITE_LOGO_URL, SITE_NAME, SITE_URL, categoryBySlug } from './data/site'
 import {
   fetchPublishedArticles, loadCachedPublishedArticles, saveCachedPublishedArticles, fetchArticleBySlug, fetchRelatedArticles, isDuePublished,
@@ -294,7 +295,7 @@ function Layout({ children }: { children: ReactNode }) {
       </header>
       <div className="border-t-2 border-[#C8102E]" />
       <main className="max-w-5xl mx-auto px-4 py-6 md:py-8">{children}</main>
-      <footer className="bg-[#0F2A44] text-gray-300 dark:bg-[#081524] dark:text-slate-300 print:hidden"><div className="max-w-5xl mx-auto px-4 py-6 md:py-8"><div className="grid gap-6 md:grid-cols-3"><div><p className="font-serif text-lg font-bold text-white">Categories</p><ul className="mt-2 space-y-1 text-sm">{CATEGORIES.map((c) => (<li key={c.slug}><Link to={'/category/' + c.slug} className="hover:text-white">{c.name}</Link></li>))}</ul></div><div><p className="font-serif text-lg font-bold text-white">About</p><ul className="mt-2 space-y-1 text-sm"><li><Link to="/about" className="hover:text-white">About</Link></li><li><Link to="/contact" className="hover:text-white">Contact</Link></li><li><Link to="/privacy" className="hover:text-white">Privacy</Link></li>
+      <footer className="bg-[#0F2A44] text-gray-300 dark:bg-[#081524] dark:text-slate-300 print:hidden"><div className="max-w-5xl mx-auto px-4 py-6 md:py-8"><div className="grid gap-6 md:grid-cols-3"><div><p className="font-serif text-lg font-bold text-white">Categories</p><ul className="mt-2 space-y-1 text-sm">{CATEGORIES.map((c) => (<li key={c.slug}><Link to={'/category/' + c.slug} className="hover:text-white">{c.name}</Link></li>))}</ul></div><div><p className="font-serif text-lg font-bold text-white">About</p><ul className="mt-2 space-y-1 text-sm"><li><Link to="/about" className="hover:text-white">About</Link></li><li><Link to="/contact" className="hover:text-white">Contact</Link></li><li><Link to="/privacy" className="hover:text-white">Privacy</Link></li><li><Link to="/editorial-policy" className="hover:text-white">Editorial Policy</Link></li><li><Link to="/corrections-policy" className="hover:text-white">Corrections Policy</Link></li><li><Link to="/advertising-policy" className="hover:text-white">Advertising Policy</Link></li>
         <li><Link to="/tools/image-compressor" className="hover:text-white">Image Compressor</Link></li><li><Link to="/tools/student-loan-payoff-calculator" className="hover:text-white">Student Loan Payoff Calculator</Link></li><li><Link to="/tools/mortgage-calculator" className="hover:text-white">Mortgage Calculator</Link></li></ul></div><div><p className="font-serif text-lg font-bold text-white">Follow</p><p className="mt-3 flex gap-3"><span title="Coming soon" aria-label="X (coming soon)" className="w-9 h-9 flex items-center justify-center rounded-full border border-white/40 text-white"><svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg></span><a href="https://www.facebook.com/profile.php?id=61596209297932" target="_blank" rel="noopener noreferrer" title="The Newsroom on Facebook" aria-label="The Newsroom on Facebook" className="w-9 h-9 flex items-center justify-center rounded-full border border-white/40 text-white"><svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg></a><span title="Coming soon" aria-label="YouTube (coming soon)" className="w-9 h-9 flex items-center justify-center rounded-full border border-white/40 text-white"><svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg></span></p></div></div><p className="mt-6 pt-4 border-t border-white/15 text-xs text-slate-400">© {new Date().getFullYear()} {SITE_NAME} | Clear, practical guides for everyday readers.</p></div></footer>
     </div>
   )
@@ -518,44 +519,35 @@ function ArticlePage() {
   )
 }
 
-function AboutPage() {
-  useSeo('About', 'The Newsroom Daily is a clean, fast news site with clear, practical guides on gaming, tech, money, career and everyday life.', { canonical: SITE_URL + '/about', ogUrl: SITE_URL + '/about', ogType: 'website' })
-  return (
-    <div>
-      <h1 className="text-3xl font-black">About The Newsroom Daily</h1>
-      <div className="mt-4 space-y-4 leading-relaxed bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
-        <p>The Newsroom Daily is a clean, fast news site. It covers GTA 6 gaming, tech how-to, money and finance, career and work, and everyday guides.</p>
-        <p>Every guide is written in plain US English, so you can follow it in a few minutes and get the answer you need.</p>
-      </div>
-    </div>
-  )
+// Policy and trust pages share one content source with the prerender
+// script (src/data/policy-pages.json) so the static HTML and the app
+// can never drift apart. Publication identity only, no personal details.
+interface PolicyPageData {
+  route: string
+  title: string
+  heading: string
+  description: string
+  updated: string
+  sections: { h: string; p: string[] }[]
 }
 
-function ContactPage() {
-  useSeo('Contact', 'Contact The Newsroom Daily with a question, a correction, or a story idea.', { canonical: SITE_URL + '/contact', ogUrl: SITE_URL + '/contact', ogType: 'website' })
+function PolicyPage({ route }: { route: string }) {
+  const page = (policyPages as PolicyPageData[]).find((entry) => entry.route === route)
+  useSeo(page ? page.title : 'Page', page ? page.description : '', page ? { canonical: SITE_URL + page.route, ogUrl: SITE_URL + page.route, ogType: 'website' } : { noindex: true })
+  if (!page) return null
   return (
     <div>
-      <h1 className="text-3xl font-black">Contact</h1>
+      <h1 className="text-3xl font-black">{page.heading}</h1>
+      <p className="text-sm text-[#6B7280] mt-2">Last updated: {page.updated}</p>
       <div className="mt-4 space-y-4 leading-relaxed bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
-        <p>Questions, corrections, or story ideas? Write to us and we will get back to you.</p>
-        <p>Email: <a href="mailto:rtvsakib@gmail.com" className="text-[#C8102E] underline">rtvsakib@gmail.com</a></p>
-      </div>
-    </div>
-  )
-}
-
-function PrivacyPage() {
-  useSeo('Privacy Policy', 'How The Newsroom Daily handles reader data: bookmarks stay in your browser, and the newsletter only stores the email you choose to share.', { canonical: SITE_URL + '/privacy', ogUrl: SITE_URL + '/privacy', ogType: 'website' })
-  return (
-    <div>
-      <h1 className="text-3xl font-black">Privacy Policy</h1>
-      <p className="text-sm text-[#6B7280] mt-2">Last updated: November 25, 2026</p>
-      <div className="mt-4 space-y-4 leading-relaxed bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
-        <p>The Newsroom Daily collects as little as possible. Bookmarks are stored only in your browser, and reading progress is not sent to us.</p>
-        <p>If you subscribe to the newsletter, we store only the email address you enter, and only to send you our guides. We do not sell or share it.</p>
-        <p>If you vote on whether an article was helpful, we store only your answer and the article, with no name or email attached.</p>
-        <p>If you report a correction, we store the wrong line, the suggested correction, the source link, and the name and email you choose to share, only so we can review the report.</p>
-        <p>Contact us at <a href="mailto:rtvsakib@gmail.com" className="text-[#C8102E] underline">rtvsakib@gmail.com</a> with any privacy question.</p>
+        {page.sections.map((section) => (
+          <section key={section.h}>
+            <h2 className="text-xl font-black">{section.h}</h2>
+            {section.p.map((paragraph) => (
+              <p key={paragraph} className="mt-2">{paragraph}</p>
+            ))}
+          </section>
+        ))}
       </div>
     </div>
   )
@@ -795,10 +787,13 @@ export default function App() {
             <Route path="/category/:slug" element={<CategoryPage />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/saved" element={<SavedPage />} />
-            <Route path="/about" element={<AboutPage />} />
+            <Route path="/about" element={<PolicyPage route="/about" />} />
             <Route path="/tools" element={<Tools />} /> <Route path="/tools/image-compressor" element={<ImageCompressor />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/contact" element={<PolicyPage route="/contact" />} />
+            <Route path="/privacy" element={<PolicyPage route="/privacy" />} />
+            <Route path="/editorial-policy" element={<PolicyPage route="/editorial-policy" />} />
+            <Route path="/corrections-policy" element={<PolicyPage route="/corrections-policy" />} />
+            <Route path="/advertising-policy" element={<PolicyPage route="/advertising-policy" />} />
 <Route path="/tools/mortgage-calculator" element={<MortgageCalculatorPage />} />
             <Route path="/tools/student-loan-payoff-calculator" element={<StudentLoanCalculator />} />
             <Route path="/admin" element={<AdminNoIndex />} />

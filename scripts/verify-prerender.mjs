@@ -30,7 +30,7 @@ function readDist(rel) {
   return existsSync(path) ? readFileSync(path, 'utf8') : null;
 }
 function routeFile(route) {
-  return route === '/' ? 'index.html' : route.replace(/^\//, '') + '/index.html';
+  return route === '/' ? 'index.html' : route.replace(/^\//, '') + '.html';
 }
 
 // Homepage

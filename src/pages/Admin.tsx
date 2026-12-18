@@ -179,9 +179,11 @@ export default function Admin() {
     setResetError('')
     setResetSent('')
     if (!supabase) { setResetError('Supabase is not configured.'); return }
-    const { error } = await supabase.auth.resetPasswordForEmail('rtvsakib@gmail.com', { redirectTo: 'https://thenewsroomdaily.com/admin' })
+    const targetEmail = email.trim()
+    if (!targetEmail) { setResetError('আগে উপরে আপনার অ্যাডমিন ইমেইল লিখুন, তারপর রিসেট লিঙ্ক পাঠান।'); return }
+    const { error } = await supabase.auth.resetPasswordForEmail(targetEmail, { redirectTo: 'https://thenewsroomdaily.com/admin' })
     if (error) setResetError(error.message)
-    else setResetSent('পাসওয়ার্ড রিসেটের লিঙ্ক rtvsakib@gmail.com-এ পাঠানো হয়েছে। ইনবক্স (এবং স্প্যাম ফোল্ডার) চেক করুন।')
+    else setResetSent('পাসওয়ার্ড রিসেটের লিঙ্ক আপনার দেওয়া ইমেইলে পাঠানো হয়েছে। ইনবক্স (এবং স্প্যাম ফোল্ডার) চেক করুন।')
   }
 
   const setNewPasswordSubmit = async (e: FormEvent) => {
