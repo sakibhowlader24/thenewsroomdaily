@@ -30,6 +30,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { fetchWithRetry, isProductionBuild, requireLiveData } from './live-data.mjs';
 const BASE_URL = 'https://thenewsroomdaily.com';
 const SITE_NAME = 'The Newsroom Daily';
 const LOGO_URL = BASE_URL + '/favicon.svg';
@@ -120,10 +121,10 @@ async function fetchFromSupabase() {
     '/rest/v1/articles?select=' +
     ARTICLE_COLUMNS +
     '&deleted_at=is.null&order=published_at.desc&limit=1000';
-  const response = await fetch(endpoint, {
+  const response = await fetchWithRetry(endpoint, {
     headers: { apikey: key, Authorization: 'Bearer ' + key, Accept: 'application/json' },
     signal: AbortSignal.timeout(15000),
-  });
+  }, 'prerender');
   if (!response.ok) {
     throw new Error('Supabase request failed: ' + response.status + ' ' + response.statusText);
   }
@@ -714,12 +715,10 @@ async function main() {
   try {
     articles = await fetchFromSupabase();
   } catch (error) {
-    console.warn(
-      '[prerender] WARNING: Supabase unavailable (' + error.message + '). ' +
-        'Falling back to seed articles so the build can continue.',
-    );
+    requireLiveData('prerender', error);
     articles = null;
   }
+  if (!articles && isProductionBuild()) requireLiveData('prerender', new Error('env vars missing'));
   if (!articles) {
     articles = readSeedArticles();
     source = 'seed articles (src/data/articles.ts)';
@@ -750,6 +749,20 @@ async function main() {
   writeRoute('/admin', buildShell('/admin', 'Admin', 'Admin', 'The Newsroom Daily admin sign in.'));
   writeFileSync(join(distDir, '404.html'), build404(), 'utf8');
 
+  // Validate counts/routes/sitemap consistency. No hardcoded article count:
+  // legitimate additions/removals pass as long as outputs agree.
+  if (articles.length === 0) { console.error('[prerender] ABORT: zero articles'); process.exit(1); }
+  for (const a of articles) {
+    const f = join(distDir, a.category, a.id + '.html');
+    if (!existsSync(f)) { console.error('[prerender] ABORT: missing route file ' + f); process.exit(1); }
+  }
+  const sitemapPath = join(distDir, 'sitemap.xml');
+  if (existsSync(sitemapPath)) {
+    const locs = (readFileSync(sitemapPath, 'utf8').match(/<loc>/g) || []).length;
+    const expected = articles.length + 16;
+    if (locs !== expected) { console.error('[prerender] ABORT: sitemap has ' + locs + ' URLs, expected ' + expected + ' (' + articles.length + ' articles + 16 main pages)'); process.exit(1); }
+    console.log('[prerender] Validation passed: ' + articles.length + ' articles, routes present, sitemap ' + locs + ' URLs consistent.');
+  }
   const total = 1 + articles.length + CATEGORIES.length + STATIC_PAGES.length + 1 + TOOL_PAGES.length + 3 + 1;
   console.log(
     '[prerender] Wrote ' + total + ' HTML pages (' + articles.length + ' articles from ' + source + ').',
