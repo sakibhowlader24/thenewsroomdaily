@@ -81,7 +81,7 @@
         "h": "Services that process data for us",
         "p": [
           "Our article database, newsletter list, feedback, and correction reports are stored with Supabase, our database provider. The site is delivered through a content delivery network, which processes standard technical data such as IP address and browser type to serve pages securely. Fonts are loaded from Google Fonts.",
-          "We do not run our own analytics or advertising scripts on the site at this time."
+          "We use Google Analytics 4 (GA4) to understand, in aggregate, which articles readers find useful and how the site is used. GA4 uses cookies and similar identifiers to collect usage data such as pages viewed, approximate location, device and browser type, and referring site. We do not send personal information such as your name or email address to Google Analytics, and analytics reports are aggregate and do not identify you personally. Google Analytics only loads after you accept cookies in our cookie banner; if you decline, it does not run. You can opt out at any time by declining or clearing cookies in your browser, using your browser privacy controls, or installing the Google Analytics opt-out browser add-on."
         ]
       },
       {
