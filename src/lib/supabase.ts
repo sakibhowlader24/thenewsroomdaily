@@ -153,18 +153,43 @@ export async function fetchPublishedArticles(): Promise<PublicArticle[]> {
   return visible.map(rowToArticle)
 }
 
+// Session cache for full articles: a hover/touch prefetch and the click that
+// follows share one request, and re-opening an article in the same visit is
+// instant. Failed or empty results are evicted so a later click can retry.
+const articleCache = new Map<string, Promise<PublicArticle | null>>()
+function cachedArticle(key: string, load: () => Promise<PublicArticle | null>): Promise<PublicArticle | null> {
+  const hit = articleCache.get(key)
+  if (hit) return hit
+  const pending = load().then((article) => {
+    if (!article) articleCache.delete(key)
+    else {
+      if (article.id != null) articleCache.set('id:' + article.id, Promise.resolve(article))
+      if (article.slug) articleCache.set('slug:' + article.slug, Promise.resolve(article))
+    }
+    return article
+  }).catch(() => { articleCache.delete(key); return null })
+  articleCache.set(key, pending)
+  return pending
+}
 export async function fetchArticleBySlug(slug: string): Promise<PublicArticle | null> {
-  if (!supabase) return (ARTICLES.find((a) => a.slug === slug) as PublicArticle | undefined) ?? null
-  const { data, error } = await supabase.from('articles').select('id, slug, title, category, excerpt, content, meta_description, published_at, cover_image, status, is_featured, views, deleted_at, scheduled_at, cover_alt, corrected_at').eq('slug', slug).is('deleted_at', null).maybeSingle()
-  if (error || !data) return null
-  return rowToArticle(data as ArticleRow)
+  return cachedArticle('slug:' + slug, async () => {
+    if (!supabase) return (ARTICLES.find((a) => a.slug === slug) as PublicArticle | undefined) ?? null
+    const { data, error } = await supabase.from('articles').select('id, slug, title, category, excerpt, content, meta_description, published_at, cover_image, status, is_featured, views, deleted_at, scheduled_at, cover_alt, corrected_at').eq('slug', slug).is('deleted_at', null).maybeSingle()
+    if (error || !data) return null
+    return rowToArticle(data as ArticleRow)
+  })
 }
 export async function fetchArticleById(id: number): Promise<PublicArticle | null> {
-  if (!supabase) return (ARTICLES.find((a) => a.id === id) as PublicArticle | undefined) ?? null
-  const { data, error } = await supabase.from('articles').select('id, slug, title, category, excerpt, content, meta_description, published_at, cover_image, status, is_featured, views, deleted_at, scheduled_at, cover_alt, corrected_at').eq('id', id).is('deleted_at', null).maybeSingle()
-  if (error || !data) return null
-  return rowToArticle(data as ArticleRow)
+  return cachedArticle('id:' + id, async () => {
+    if (!supabase) return (ARTICLES.find((a) => a.id === id) as PublicArticle | undefined) ?? null
+    const { data, error } = await supabase.from('articles').select('id, slug, title, category, excerpt, content, meta_description, published_at, cover_image, status, is_featured, views, deleted_at, scheduled_at, cover_alt, corrected_at').eq('id', id).is('deleted_at', null).maybeSingle()
+    if (error || !data) return null
+    return rowToArticle(data as ArticleRow)
+  })
 }
+// Warm the cache before the click lands. Fire and forget by design.
+export function prefetchArticleById(id: number): void { void fetchArticleById(id) }
+export function prefetchArticleBySlug(slug: string): void { void fetchArticleBySlug(slug) }
 
 // Related articles for an article page: only the light fields ArticleCard needs, at most 4.
 export async function fetchRelatedArticles(category: string, excludeSlug: string): Promise<PublicArticle[]> { const seed = (ARTICLES as PublicArticle[]).filter((a) => a.category === category && a.slug !== excludeSlug).slice(0, 4); if (!supabase) return seed; const { data, error } = await supabase.from('articles').select('id, slug, title, cover_image, category, published_at').eq('category', category).neq('slug', excludeSlug).eq('status', 'published').is('deleted_at', null).order('published_at', { ascending: false }).limit(4); if (error || !data) return seed; return (data as { id: number; slug: string; title: string; cover_image: string | null; category: string; published_at: string | null }[]).map((r) => ({ id: r.id, slug: r.slug, title: r.title, description: '', category: r.category, date: formatUsDate(r.published_at), author: SITE_NAME, excerpt: '', content: [], cover: r.cover_image || undefined, status: 'published', is_featured: false, views: 0 })) } // Admin read: every article row (including Drafts, Scheduled and trashed ones).

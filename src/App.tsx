@@ -5,7 +5,7 @@ import policyPages from './data/policy-pages.json'
 import { CATEGORIES, SITE_LOGO_URL, SITE_NAME, SITE_URL, categoryBySlug } from './data/site'
 import {
   fetchPublishedArticles, loadCachedPublishedArticles, saveCachedPublishedArticles, fetchArticleBySlug, fetchRelatedArticles, isDuePublished,
-  fetchArticleById, articleUrl,
+  fetchArticleById, articleUrl, prefetchArticleById, prefetchArticleBySlug,
   incrementArticleViews,
   fetchHomepageCategories,
   formatUsDate,
@@ -775,7 +775,34 @@ function NotFoundPage() {
   )
 }
 
+// Article links fetch the full article from Supabase on click, which readers
+// feel as a slow load. Prefetch on hover, keyboard focus, or first touch so
+// the article is already in cache when the click lands. One delegated
+// listener covers every article link (cards, hero, most-read, related)
+// without changing any markup or design.
+function useArticlePrefetch() {
+  useEffect(() => {
+    const onIntent = (e: Event) => {
+      const anchor = (e.target as HTMLElement | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      if (!anchor || anchor.origin !== window.location.origin) return
+      const parts = anchor.pathname.split('/').filter(Boolean)
+      if (parts.length !== 2) return
+      if (parts[0] === 'article') { prefetchArticleBySlug(decodeURIComponent(parts[1])); return }
+      if (ALL_CATEGORY_SLUGS.includes(parts[0]) && /^\d+$/.test(parts[1])) prefetchArticleById(Number(parts[1]))
+    }
+    document.addEventListener('pointerover', onIntent, { passive: true })
+    document.addEventListener('focusin', onIntent)
+    document.addEventListener('touchstart', onIntent, { passive: true })
+    return () => {
+      document.removeEventListener('pointerover', onIntent)
+      document.removeEventListener('focusin', onIntent)
+      document.removeEventListener('touchstart', onIntent)
+    }
+  }, [])
+}
+
 export default function App() {
+  useArticlePrefetch()
   return (
     <BrowserRouter>
       <Suspense fallback={<p className="p-6 text-[#6B7280]">Loading...</p>}>
