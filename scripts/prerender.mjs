@@ -292,7 +292,7 @@ const ORGANIZATION_LD = {
   name: SITE_NAME,
   url: BASE_URL,
   logo: LOGO_URL,
-  sameAs: ['https://www.facebook.com/profile.php?id=61596209297932'],
+  sameAs: ['https://www.facebook.com/profile.php?id=61596209297932', 'https://www.youtube.com/@TheNewsroomDailyUS'],
 };
 const WEBSITE_LD = {
   '@context': 'https://schema.org',
