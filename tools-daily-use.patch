@@ -1,0 +1,3418 @@
+diff --git a/package-lock.json b/package-lock.json
+index 2c3b92f..288ff10 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -9,6 +9,8 @@
+       "version": "0.0.0",
+       "dependencies": {
+         "@supabase/supabase-js": "^2.119.2",
++        "heic2any": "^0.0.4",
++        "qrcode-generator": "^2.0.4",
+         "react": "^19.3.1",
+         "react-dom": "^19.3.1",
+         "react-router-dom": "^7.18.7"
+@@ -1754,6 +1756,12 @@
+       "dev": true,
+       "license": "BlueOak-1.0.0"
+     },
++    "node_modules/heic2any": {
++      "version": "0.0.4",
++      "resolved": "https://registry.npmjs.org/heic2any/-/heic2any-0.0.4.tgz",
++      "integrity": "sha512-3lLnZiDELfabVH87htnRolZ2iehX9zwpRyGNz22GKXIu0fznlblf0/ftppXKNqS26dqFSeqfIBhAmAj/uSp0cA==",
++      "license": "MIT"
++    },
+     "node_modules/iceberg-js": {
+       "version": "0.8.1",
+       "resolved": "https://registry.npmjs.org/iceberg-js/-/iceberg-js-0.8.1.tgz",
+@@ -2173,6 +2181,12 @@
+         "node": "^10 || ^12 || >=14"
+       }
+     },
++    "node_modules/qrcode-generator": {
++      "version": "2.0.4",
++      "resolved": "https://registry.npmjs.org/qrcode-generator/-/qrcode-generator-2.0.4.tgz",
++      "integrity": "sha512-mZSiP6RnbHl4xL2Ap5HfkjLnmxfKcPWpWe/c+5XxCuetEenqmNFf1FH/ftXPCtFG5/TDobjsjz6sSNL0Sr8Z9g==",
++      "license": "MIT"
++    },
+     "node_modules/react": {
+       "version": "19.3.1",
+       "resolved": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+diff --git a/package.json b/package.json
+index 0171893..586d80e 100644
+--- a/package.json
++++ b/package.json
+@@ -13,6 +13,8 @@
+   },
+   "dependencies": {
+     "@supabase/supabase-js": "^2.119.2",
++    "heic2any": "^0.0.4",
++    "qrcode-generator": "^2.0.4",
+     "react": "^19.3.1",
+     "react-dom": "^19.3.1",
+     "react-router-dom": "^7.18.7"
+diff --git a/scripts/generate-sitemap.mjs b/scripts/generate-sitemap.mjs
+index 5ce47ff..cd5da36 100644
+--- a/scripts/generate-sitemap.mjs
++++ b/scripts/generate-sitemap.mjs
+@@ -52,6 +52,18 @@ const MAIN_PAGES = [
+   { path: '/advertising-policy', changefreq: 'monthly', priority: '0.5' },
+   { path: '/tools/mortgage-calculator', changefreq: 'monthly', priority: '0.7' },
+   { path: '/tools/student-loan-payoff-calculator', changefreq: 'monthly', priority: '0.5' },
++  { path: '/tools/paycheck-calculator', changefreq: 'monthly', priority: '0.6' },
++  { path: '/tools/tip-calculator', changefreq: 'monthly', priority: '0.6' },
++  { path: '/tools/compound-interest-calculator', changefreq: 'monthly', priority: '0.6' },
++  { path: '/tools/car-loan-calculator', changefreq: 'monthly', priority: '0.6' },
++  { path: '/tools/bmi-calculator', changefreq: 'monthly', priority: '0.6' },
++  { path: '/tools/word-counter', changefreq: 'monthly', priority: '0.6' },
++  { path: '/tools/age-calculator', changefreq: 'monthly', priority: '0.6' },
++  { path: '/tools/unit-converter', changefreq: 'monthly', priority: '0.6' },
++  { path: '/tools/password-generator', changefreq: 'monthly', priority: '0.6' },
++  { path: '/tools/qr-code-generator', changefreq: 'monthly', priority: '0.6' },
++  { path: '/tools/image-resizer', changefreq: 'monthly', priority: '0.6' },
++  { path: '/tools/heic-to-jpg-converter', changefreq: 'monthly', priority: '0.6' },
+ ];
+ 
+ function toDate(value, fallback) {
+diff --git a/scripts/prerender.mjs b/scripts/prerender.mjs
+index 4de3d2b..57ec309 100644
+--- a/scripts/prerender.mjs
++++ b/scripts/prerender.mjs
+@@ -596,6 +596,114 @@ const TOOL_PAGES = [
+       'Shrink your JPG, PNG, and WebP images to smaller files without uploading them anywhere. Pick a quality, set a maximum size, and download the result.',
+     category: 'UtilitiesApplication',
+   },
++  {
++    route: '/tools/paycheck-calculator',
++    name: "Paycheck Calculator",
++    description:
++      "Free paycheck calculator: estimate your take-home pay after federal tax, state tax, 401(k) and other deductions, per paycheck and per year.",
++    intro:
++      "See how much of your salary actually lands in your bank account. Enter your pay and deduction percentages and the estimate updates instantly in your browser.",
++    category: 'FinanceApplication',
++  },
++  {
++    route: '/tools/tip-calculator',
++    name: "Tip Calculator",
++    description:
++      "Free tip calculator: work out the tip, the total bill and each person's share in seconds, with 15, 18, 20 and 25 percent presets.",
++    intro:
++      "No more guessing at the table. Enter the bill, pick a tip percentage and split the total fairly between everyone.",
++    category: 'FinanceApplication',
++  },
++  {
++    route: '/tools/compound-interest-calculator',
++    name: "Compound Interest Calculator",
++    description:
++      "Free compound interest calculator: see how savings grow with monthly contributions, total interest earned and a year-by-year breakdown.",
++    intro:
++      "Watch small monthly savings turn into real money. See your final balance, what you put in and what interest added.",
++    category: 'FinanceApplication',
++  },
++  {
++    route: '/tools/car-loan-calculator',
++    name: "Car Loan Calculator",
++    description:
++      "Free car loan calculator: estimate your monthly car payment with down payment, trade-in, sales tax, APR and loan term.",
++    intro:
++      "Know your real monthly car payment before you visit the dealer, including sales tax, trade-in and total interest.",
++    category: 'FinanceApplication',
++  },
++  {
++    route: '/tools/bmi-calculator',
++    name: "BMI Calculator",
++    description:
++      "Free BMI calculator in pounds and inches or kilograms and centimeters: your body mass index, category and healthy weight range.",
++    intro:
++      "Check your body mass index in seconds, in imperial or metric units, with the healthy weight range for your height.",
++    category: 'HealthApplication',
++  },
++  {
++    route: '/tools/word-counter',
++    name: "Word Counter",
++    description:
++      "Free word counter: count words, characters, sentences and paragraphs, plus reading and speaking time, instantly in your browser.",
++    intro:
++      "Paste your text and get word count, character count, sentences, paragraphs and reading time right away. Nothing is uploaded.",
++    category: 'UtilitiesApplication',
++  },
++  {
++    route: '/tools/age-calculator',
++    name: "Age Calculator",
++    description:
++      "Free age calculator: your exact age in years, months and days, total days lived and the countdown to your next birthday.",
++    intro:
++      "Find your exact age, how many days you have lived and how long until your next birthday.",
++    category: 'UtilitiesApplication',
++  },
++  {
++    route: '/tools/unit-converter',
++    name: "Unit Converter",
++    description:
++      "Free unit converter for length, temperature, weight and volume: inches to centimeters, Fahrenheit to Celsius, miles to kilometers and more.",
++    intro:
++      "Convert inches, miles, Fahrenheit, pounds, gallons and more, instantly, with a handy table of common conversions.",
++    category: 'UtilitiesApplication',
++  },
++  {
++    route: '/tools/password-generator',
++    name: "Password Generator",
++    description:
++      "Free strong password generator that runs in your browser: choose length and characters, check strength and copy. Passwords are never sent anywhere.",
++    intro:
++      "Create a strong, random password on your own device. It is generated in your browser and never sent to any server.",
++    category: 'UtilitiesApplication',
++  },
++  {
++    route: '/tools/qr-code-generator',
++    name: "QR Code Generator",
++    description:
++      "Free QR code generator: turn any link or text into a downloadable QR code PNG, created in your browser with no sign-up.",
++    intro:
++      "Turn a link or text into a QR code you can download and print, made entirely in your browser.",
++    category: 'UtilitiesApplication',
++  },
++  {
++    route: '/tools/image-resizer',
++    name: "Image Resizer",
++    description:
++      "Free image resizer: change photo dimensions in pixels or percent and download JPG, PNG or WebP. Files never leave your device.",
++    intro:
++      "Resize a photo to the exact pixels you need, or shrink it by percentage, without uploading it anywhere.",
++    category: 'UtilitiesApplication',
++  },
++  {
++    route: '/tools/heic-to-jpg-converter',
++    name: "HEIC to JPG Converter",
++    description:
++      "Free HEIC to JPG converter: convert iPhone HEIC photos to JPG in your browser. No uploads, your photos never leave your device.",
++    intro:
++      "iPhone photo will not open? Convert HEIC to JPG right in your browser, with no upload and no sign-up.",
++    category: 'UtilitiesApplication',
++  },
+ ];
+ 
+ function buildToolsIndex() {
+@@ -604,13 +712,25 @@ function buildToolsIndex() {
+     ['Student Loan Payoff Calculator', '/tools/student-loan-payoff-calculator', 'See your debt-free date and total interest, and how much extra monthly payments can save you.'],
+     ['Mortgage Calculator', '/tools/mortgage-calculator', 'Estimate your monthly payment with taxes, insurance, HOA and PMI, plus total interest and payoff date.'],
+     ['Image Compressor', '/tools/image-compressor', 'Shrink JPG, PNG and WebP images right in your browser. Your files never leave your device.'],
++    ["Paycheck Calculator", '/tools/paycheck-calculator', "Convert iPhone HEIC photos to JPG in your browser."],
++    ["Tip Calculator", '/tools/tip-calculator', "Convert iPhone HEIC photos to JPG in your browser."],
++    ["Compound Interest Calculator", '/tools/compound-interest-calculator', "Convert iPhone HEIC photos to JPG in your browser."],
++    ["Car Loan Calculator", '/tools/car-loan-calculator', "Convert iPhone HEIC photos to JPG in your browser."],
++    ["BMI Calculator", '/tools/bmi-calculator', "Convert iPhone HEIC photos to JPG in your browser."],
++    ["Word Counter", '/tools/word-counter', "Convert iPhone HEIC photos to JPG in your browser."],
++    ["Age Calculator", '/tools/age-calculator', "Convert iPhone HEIC photos to JPG in your browser."],
++    ["Unit Converter", '/tools/unit-converter', "Convert iPhone HEIC photos to JPG in your browser."],
++    ["Password Generator", '/tools/password-generator', "Convert iPhone HEIC photos to JPG in your browser."],
++    ["QR Code Generator", '/tools/qr-code-generator', "Convert iPhone HEIC photos to JPG in your browser."],
++    ["Image Resizer", '/tools/image-resizer', "Convert iPhone HEIC photos to JPG in your browser."],
++    ["HEIC to JPG Converter", '/tools/heic-to-jpg-converter', "Convert iPhone HEIC photos to JPG in your browser."],
+   ]
+     .map(([name, path, text]) => '<section><h2><a href="' + path + '">' + name + '</a></h2><p>' + text + '</p><p><a href="' + path + '">Use the tool</a></p></section>')
+     .join('\n');
+   return renderPage({
+     title: 'Free Tools | ' + SITE_NAME,
+     description:
+-      'Free tools from The Newsroom Daily: pay off student loans faster, estimate a mortgage payment, and compress images in your browser.',
++      'Free tools from The Newsroom Daily: paycheck, tip, mortgage, car loan and BMI calculators, a word counter, unit converter, password and QR code generators, and image tools, all in your browser.',
+     canonical: url,
+     ogType: 'website',
+     extraLd: [
+@@ -759,8 +879,8 @@ async function main() {
+   const sitemapPath = join(distDir, 'sitemap.xml');
+   if (existsSync(sitemapPath)) {
+     const locs = (readFileSync(sitemapPath, 'utf8').match(/<loc>/g) || []).length;
+-    const expected = articles.length + 16;
+-    if (locs !== expected) { console.error('[prerender] ABORT: sitemap has ' + locs + ' URLs, expected ' + expected + ' (' + articles.length + ' articles + 16 main pages)'); process.exit(1); }
++    const expected = articles.length + 13 + TOOL_PAGES.length; // home, 5 categories, about, /tools, 5 policy pages, plus each tool
++    if (locs !== expected) { console.error('[prerender] ABORT: sitemap has ' + locs + ' URLs, expected ' + expected + ' (' + articles.length + ' articles + main and tool pages)'); process.exit(1); }
+     console.log('[prerender] Validation passed: ' + articles.length + ' articles, routes present, sitemap ' + locs + ' URLs consistent.');
+   }
+   const total = 1 + articles.length + CATEGORIES.length + STATIC_PAGES.length + 1 + TOOL_PAGES.length + 3 + 1;
+diff --git a/scripts/verify-prerender.mjs b/scripts/verify-prerender.mjs
+index 8013d83..876b20d 100644
+--- a/scripts/verify-prerender.mjs
++++ b/scripts/verify-prerender.mjs
+@@ -102,7 +102,7 @@ for (const route of ['/about', '/contact', '/privacy', '/tools']) {
+     check(html.includes('<h1>') || html.includes('<h1 '), route + ' h1 missing');
+   }
+ }
+-for (const route of ['/tools/mortgage-calculator', '/tools/student-loan-payoff-calculator', '/tools/image-compressor']) {
++for (const route of ['/tools/mortgage-calculator', '/tools/student-loan-payoff-calculator', '/tools/image-compressor', '/tools/paycheck-calculator', '/tools/tip-calculator', '/tools/compound-interest-calculator', '/tools/car-loan-calculator', '/tools/bmi-calculator', '/tools/word-counter', '/tools/age-calculator', '/tools/unit-converter', '/tools/password-generator', '/tools/qr-code-generator', '/tools/image-resizer', '/tools/heic-to-jpg-converter']) {
+   const html = readDist(routeFile(route));
+   check(html !== null, route + ' not prerendered');
+   if (html) {
+diff --git a/src/App.tsx b/src/App.tsx
+index a6c5e8a..5764bc3 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -13,12 +13,25 @@ import {
+   ALL_CATEGORY_SLUGS,
+   type PublicArticle,
+ } from './lib/supabase'; import { CookieConsent } from './lib/CookieConsent.tsx'
++import { AppIcon, toolMetaByName } from './pages/toolIcons'
+ import { SearchBox, ShareButtons, ReadingProgressBar, BookmarkButton, useBookmarks, buildToc, blockAnchorId, searchArticles, renderRichText } from './lib/reader'
+ import { FontSizeControl, ListenControl, PrintButton, ArticleFeedback, ReportCorrectionForm, NewsletterForm, MostReadList, getSavedFontSize, ARTICLE_FONT_SIZE_PX, FONT_SIZE_KEY, type ArticleFontSize } from './lib/reader-features'
+ const Admin = lazy(() => import('./pages/Admin'))
+ const ImageCompressor = lazy(() => import('./pages/ImageCompressor'))
+ const StudentLoanCalculator = lazy(() => import('./pages/StudentLoanCalculator'))
+ const Tools = lazy(() => import('./pages/Tools'))
++const PaycheckCalculator = lazy(() => import('./pages/MoneyTools').then((m) => ({ default: m.PaycheckCalculator })))
++const TipCalculator = lazy(() => import('./pages/MoneyTools').then((m) => ({ default: m.TipCalculator })))
++const CompoundInterestCalculator = lazy(() => import('./pages/MoneyTools').then((m) => ({ default: m.CompoundInterestCalculator })))
++const CarLoanCalculator = lazy(() => import('./pages/MoneyTools').then((m) => ({ default: m.CarLoanCalculator })))
++const BmiCalculator = lazy(() => import('./pages/MoneyTools').then((m) => ({ default: m.BmiCalculator })))
++const WordCounter = lazy(() => import('./pages/EverydayTools').then((m) => ({ default: m.WordCounter })))
++const AgeCalculator = lazy(() => import('./pages/EverydayTools').then((m) => ({ default: m.AgeCalculator })))
++const UnitConverter = lazy(() => import('./pages/EverydayTools').then((m) => ({ default: m.UnitConverter })))
++const PasswordGenerator = lazy(() => import('./pages/EverydayTools').then((m) => ({ default: m.PasswordGenerator })))
++const QrCodeGenerator = lazy(() => import('./pages/EverydayTools').then((m) => ({ default: m.QrCodeGenerator })))
++const ImageResizer = lazy(() => import('./pages/EverydayTools').then((m) => ({ default: m.ImageResizer })))
++const HeicToJpgConverter = lazy(() => import('./pages/EverydayTools').then((m) => ({ default: m.HeicToJpgConverter })))
+ const THEME_KEY = 'newsroom-theme'
+ type Theme = 'light' | 'dark'
+ 
+@@ -652,7 +665,7 @@ function MortgageCalculatorPage() {
+ 
+   return (
+     <div>
+-      <h1 className="text-3xl font-black">Mortgage Calculator</h1>
++      <div className="flex items-center gap-4">{toolMetaByName('Mortgage Calculator') && <AppIcon tool={toolMetaByName('Mortgage Calculator')!} size={56} />}<h1 className="text-3xl font-black">Mortgage Calculator</h1></div>
+       <p className="text-[#6B7280] mt-2">Work out your monthly mortgage payment, total interest, and payoff date. Enter your numbers below and the results update instantly. Everything runs in your browser, nothing is sent anywhere.</p>
+       <div className="grid gap-6 md:grid-cols-2 mt-6">
+         <div className="space-y-4 bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
+@@ -823,6 +836,18 @@ export default function App() {
+             <Route path="/advertising-policy" element={<PolicyPage route="/advertising-policy" />} />
+ <Route path="/tools/mortgage-calculator" element={<MortgageCalculatorPage />} />
+             <Route path="/tools/student-loan-payoff-calculator" element={<StudentLoanCalculator />} />
++            <Route path="/tools/paycheck-calculator" element={<PaycheckCalculator />} />
++            <Route path="/tools/tip-calculator" element={<TipCalculator />} />
++            <Route path="/tools/compound-interest-calculator" element={<CompoundInterestCalculator />} />
++            <Route path="/tools/car-loan-calculator" element={<CarLoanCalculator />} />
++            <Route path="/tools/bmi-calculator" element={<BmiCalculator />} />
++            <Route path="/tools/word-counter" element={<WordCounter />} />
++            <Route path="/tools/age-calculator" element={<AgeCalculator />} />
++            <Route path="/tools/unit-converter" element={<UnitConverter />} />
++            <Route path="/tools/password-generator" element={<PasswordGenerator />} />
++            <Route path="/tools/qr-code-generator" element={<QrCodeGenerator />} />
++            <Route path="/tools/image-resizer" element={<ImageResizer />} />
++            <Route path="/tools/heic-to-jpg-converter" element={<HeicToJpgConverter />} />
+             <Route path="/admin" element={<AdminNoIndex />} />
+             <Route path="*" element={<NotFoundPage />} />
+           </Routes>
+diff --git a/src/pages/EverydayTools.tsx b/src/pages/EverydayTools.tsx
+new file mode 100644
+index 0000000..bca6e9f
+--- /dev/null
++++ b/src/pages/EverydayTools.tsx
+@@ -0,0 +1,1638 @@
++import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
++import type { ReactNode } from 'react'
++import { Link } from 'react-router-dom'
++import qrcode from 'qrcode-generator'
++import { SITE_URL } from '../data/site'
++import { useSeo } from '../App'
++import { AppIcon, toolMetaByName } from './toolIcons'
++
++// Everyday tools for The Newsroom Daily. Every tool on this page runs
++// entirely in the reader's browser: nothing typed, generated, or selected
++// here is uploaded anywhere.
++
++const CARD = 'bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]'
++const INPUT =
++  'w-full border rounded px-3 py-2 bg-white dark:bg-[#0F2A44] dark:border-[#24405E] focus:outline-none focus:border-[#C8102E]'
++const LABEL = 'block font-bold text-sm mb-1'
++const BTN_RED = 'inline-block bg-[#C8102E] text-white font-bold px-5 py-2 rounded hover:bg-[#A50D26] disabled:opacity-50'
++const BTN_NAVY =
++  'inline-block bg-[#0F2A44] text-white font-bold px-4 py-2 rounded hover:bg-[#1a3a5c] dark:bg-[#24405E] disabled:opacity-50'
++const MUTED = 'text-sm text-[#6B7280] dark:text-slate-400'
++
++interface ToolInfo {
++  name: string
++  slug: string
++  blurb: string
++}
++
++const ALL_TOOLS: ToolInfo[] = [
++  { name: 'Word Counter', slug: 'word-counter', blurb: 'Count words, characters, sentences, and reading time.' },
++  { name: 'Age Calculator', slug: 'age-calculator', blurb: 'Find an exact age in years, months, and days.' },
++  { name: 'Unit Converter', slug: 'unit-converter', blurb: 'Convert length, temperature, weight, and volume.' },
++  { name: 'Password Generator', slug: 'password-generator', blurb: 'Create a strong random password in your browser.' },
++  { name: 'QR Code Generator', slug: 'qr-code-generator', blurb: 'Turn a link or text into a downloadable QR code.' },
++  { name: 'Image Resizer', slug: 'image-resizer', blurb: 'Resize a photo to exact pixels, right on your device.' },
++  { name: 'HEIC to JPG Converter', slug: 'heic-to-jpg-converter', blurb: 'Convert iPhone HEIC photos to JPG files.' },
++  { name: 'Image Compressor', slug: 'image-compressor', blurb: 'Shrink JPG, PNG, and WebP images to smaller files.' },
++]
++
++function seoOptions(slug: string, name: string) {
++  const url = SITE_URL + '/tools/' + slug
++  return {
++    canonical: url,
++    ogUrl: url,
++    ogType: 'website',
++    breadcrumbs: [
++      { name: 'Home', url: SITE_URL + '/' },
++      { name: 'Tools', url: SITE_URL + '/tools' },
++      { name, url },
++    ],
++  }
++}
++
++function formatBytes(bytes: number): string {
++  if (bytes < 1024) return bytes + ' B'
++  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB'
++  return (bytes / (1024 * 1024)).toFixed(2) + ' MB'
++}
++
++function downloadBlob(blob: Blob, name: string) {
++  const url = URL.createObjectURL(blob)
++  const a = document.createElement('a')
++  a.href = url
++  a.download = name
++  document.body.appendChild(a)
++  a.click()
++  a.remove()
++  setTimeout(() => URL.revokeObjectURL(url), 1000)
++}
++
++function loadImage(url: string): Promise<HTMLImageElement> {
++  return new Promise((resolve, reject) => {
++    const img = new Image()
++    img.onload = () => resolve(img)
++    img.onerror = () => reject(new Error('Could not read this image.'))
++    img.src = url
++  })
++}
++
++function newId(): string {
++  return Math.random().toString(36).slice(2) + Date.now().toString(36)
++}
++
++interface ToolPageProps {
++  name: string
++  intro: string
++  privacy: string
++  howTo: string[]
++  faqs: [string, string][]
++  related: string[]
++  children: ReactNode
++}
++
++function ToolPage({ name, intro, privacy, howTo, faqs, related, children }: ToolPageProps) {
++  const relatedTools = related
++    .map((slug) => ALL_TOOLS.find((t) => t.slug === slug))
++    .filter((t): t is ToolInfo => t !== undefined)
++  return (
++    <div>
++      <div className="flex items-center gap-4">
++        {toolMetaByName(name) && <AppIcon tool={toolMetaByName(name)!} size={56} />}
++        <div>
++          <p className="text-xs font-bold tracking-wide text-[#C8102E]">FREE TOOL</p>
++          <h1 className="text-3xl md:text-4xl font-black mt-1 leading-tight">{name}</h1>
++        </div>
++      </div>
++      <p className="text-[#4B5563] dark:text-slate-300 mt-3 leading-relaxed">{intro}</p>
++
++      {children}
++
++      <p className={'mt-4 ' + MUTED}>
++        <strong className="text-[#0F2A44] dark:text-slate-200">Your privacy:</strong> {privacy}
++      </p>
++
++      <section className={'mt-8 ' + CARD}>
++        <h2 className="text-xl font-bold">How to use</h2>
++        <ol className="mt-3 space-y-2 leading-relaxed list-decimal pl-5">
++          {howTo.map((step) => (
++            <li key={step}>{step}</li>
++          ))}
++        </ol>
++      </section>
++
++      <section className={'mt-6 ' + CARD}>
++        <h2 className="text-xl font-bold">Frequently asked questions</h2>
++        <div className="mt-3 divide-y divide-gray-200 dark:divide-[#24405E]">
++          {faqs.map(([question, answer]) => (
++            <details key={question} className="py-3">
++              <summary className="font-bold cursor-pointer hover:text-[#C8102E]">{question}</summary>
++              <p className="mt-2 leading-relaxed text-[#4B5563] dark:text-slate-300">{answer}</p>
++            </details>
++          ))}
++        </div>
++      </section>
++
++      <section className="mt-8">
++        <h2 className="text-xl font-bold">Related tools</h2>
++        <div className="mt-4 grid gap-4 sm:grid-cols-2">
++          {relatedTools.map((tool) => (
++            <Link
++              key={tool.slug}
++              to={'/tools/' + tool.slug}
++              className="block bg-white border rounded-lg p-5 shadow-sm hover:border-[#C8102E] dark:bg-[#122840] dark:border-[#24405E] dark:hover:border-[#C8102E]"
++            >
++              <span className="font-bold">{tool.name}</span>
++              <span className="block mt-1 text-sm text-[#4B5563] dark:text-slate-300">{tool.blurb}</span>
++              <span className="block mt-3 text-sm font-bold text-[#C8102E]">Use the tool &rarr;</span>
++            </Link>
++          ))}
++        </div>
++        <p className="mt-6">
++          <Link to="/tools" className="text-[#C8102E] underline">
++            &larr; All free tools
++          </Link>
++        </p>
++      </section>
++    </div>
++  )
++}
++
++// ---------------------------------------------------------------------------
++// 1. Word Counter
++// ---------------------------------------------------------------------------
++
++function formatDuration(totalMinutes: number): string {
++  const totalSeconds = Math.round(totalMinutes * 60)
++  if (totalSeconds < 60) return totalSeconds + (totalSeconds === 1 ? ' second' : ' seconds')
++  const hours = Math.floor(totalSeconds / 3600)
++  const minutes = Math.floor((totalSeconds % 3600) / 60)
++  const seconds = totalSeconds % 60
++  const parts: string[] = []
++  if (hours > 0) parts.push(hours + (hours === 1 ? ' hour' : ' hours'))
++  if (minutes > 0) parts.push(minutes + (minutes === 1 ? ' minute' : ' minutes'))
++  if (seconds > 0 && hours === 0) parts.push(seconds + (seconds === 1 ? ' second' : ' seconds'))
++  return parts.join(' ')
++}
++
++export function WordCounter() {
++  useSeo(
++    'Word Counter',
++    'Free online word counter: count words, characters, sentences, and paragraphs, and estimate reading and speaking time. Works in your browser, nothing is uploaded.',
++    seoOptions('word-counter', 'Word Counter'),
++  )
++  const [text, setText] = useState('')
++
++  const stats = useMemo(() => {
++    const trimmed = text.trim()
++    const words = trimmed === '' ? 0 : trimmed.split(/\s+/).length
++    const characters = text.length
++    const charactersNoSpaces = text.replace(/\s/g, '').length
++    const sentenceEnds = trimmed.match(/[.!?]+(?=\s|$)/g)
++    const sentences = words === 0 ? 0 : Math.max(1, sentenceEnds ? sentenceEnds.length : 0)
++    const paragraphs = trimmed === '' ? 0 : trimmed.split(/\n\s*\n/).filter((p) => p.trim() !== '').length
++    return {
++      words,
++      characters,
++      charactersNoSpaces,
++      sentences,
++      paragraphs,
++      readingTime: formatDuration(words / 200),
++      speakingTime: formatDuration(words / 130),
++    }
++  }, [text])
++
++  const statCards: [string, string][] = [
++    ['Words', stats.words.toLocaleString('en-US')],
++    ['Characters', stats.characters.toLocaleString('en-US')],
++    ['Characters (no spaces)', stats.charactersNoSpaces.toLocaleString('en-US')],
++    ['Sentences', stats.sentences.toLocaleString('en-US')],
++    ['Paragraphs', stats.paragraphs.toLocaleString('en-US')],
++    ['Reading time', stats.words === 0 ? '0 seconds' : stats.readingTime],
++    ['Speaking time', stats.words === 0 ? '0 seconds' : stats.speakingTime],
++  ]
++
++  return (
++    <ToolPage
++      name="Word Counter"
++      intro="Paste or type your text and get an instant count of words, characters, sentences, and paragraphs, plus how long it takes to read or say out loud. Handy for essays, articles, speeches, and social media posts with character limits."
++      privacy="your text never leaves your device. The counting happens in your browser as you type, and nothing is uploaded or saved."
++      howTo={[
++        'Paste or type your text into the box below.',
++        'Read the counts, which update instantly as you type.',
++        'Use the reading time (200 words per minute) for articles and the speaking time (130 words per minute) for speeches and presentations.',
++        'Press Clear when you want to start over with new text.',
++      ]}
++      faqs={[
++        [
++          'How are words counted?',
++          'Words are separated by spaces and line breaks, the same way most word processors count. Hyphenated words count as one word, and numbers count as words too.',
++        ],
++        [
++          'What reading speed is used for the time estimates?',
++          'Reading time assumes an average adult reading speed of 200 words per minute. Speaking time assumes 130 words per minute, a comfortable pace for a speech or presentation. Your own pace may be a little faster or slower.',
++        ],
++        [
++          'Is there a limit on how much text I can paste?',
++          'No practical limit. The tool runs on your own device, so even a full book chapter counts instantly. Very long documents may slow down older phones slightly.',
++        ],
++      ]}
++      related={['age-calculator', 'unit-converter', 'password-generator', 'qr-code-generator']}
++    >
++      <section className={'mt-6 ' + CARD}>
++        <label htmlFor="word-counter-text" className={LABEL}>
++          Your text
++        </label>
++        <textarea
++          id="word-counter-text"
++          value={text}
++          onChange={(e) => setText(e.target.value)}
++          rows={10}
++          placeholder="Paste or type your text here..."
++          className={INPUT + ' leading-relaxed'}
++        />
++        <div className="mt-3 flex items-center justify-between gap-3">
++          <p className={MUTED}>Counts update as you type.</p>
++          <button type="button" onClick={() => setText('')} disabled={text === ''} className={BTN_NAVY}>
++            Clear
++          </button>
++        </div>
++        <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
++          {statCards.map(([label, value]) => (
++            <div key={label} className="rounded-lg bg-gray-50 dark:bg-[#0F2A44] p-4 text-center">
++              <p className="text-2xl font-black text-[#0F2A44] dark:text-white">{value}</p>
++              <p className={'mt-1 ' + MUTED}>{label}</p>
++            </div>
++          ))}
++        </div>
++      </section>
++    </ToolPage>
++  )
++}
++
++// ---------------------------------------------------------------------------
++// 2. Age Calculator
++// ---------------------------------------------------------------------------
++
++function parseDateInput(value: string): Date | null {
++  const parts = value.split('-').map(Number)
++  if (parts.length !== 3 || parts.some((n) => Number.isNaN(n))) return null
++  const [year, month, day] = parts
++  const date = new Date(year, month - 1, day)
++  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null
++  return date
++}
++
++function todayInputValue(): string {
++  const now = new Date()
++  const pad = (n: number) => String(n).padStart(2, '0')
++  return now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate())
++}
++
++function formatDateLong(date: Date): string {
++  return date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
++}
++
++type AgeResult =
++  | { error: string }
++  | {
++      error: null
++      years: number
++      months: number
++      days: number
++      totalDays: number
++      totalWeeks: number
++      nextBirthday: Date
++      daysUntilBirthday: number
++      turningAge: number
++      bornWeekday: string
++    }
++
++export function AgeCalculator() {
++  useSeo(
++    'Age Calculator',
++    'Free age calculator: enter a date of birth to find the exact age in years, months, and days, total days lived, the next birthday, and the day of the week born.',
++    seoOptions('age-calculator', 'Age Calculator'),
++  )
++  const [dob, setDob] = useState('')
++  const [asOf, setAsOf] = useState(todayInputValue)
++
++  const result = useMemo<AgeResult | null>(() => {
++    const birth = parseDateInput(dob)
++    const on = parseDateInput(asOf)
++    if (!birth || !on) return null
++    if (birth.getTime() > on.getTime()) return { error: 'The date of birth is after the "as of" date. Please check both dates.' }
++
++    let years = on.getFullYear() - birth.getFullYear()
++    let months = on.getMonth() - birth.getMonth()
++    let days = on.getDate() - birth.getDate()
++    if (days < 0) {
++      months -= 1
++      const daysInPrevMonth = new Date(on.getFullYear(), on.getMonth(), 0).getDate()
++      days += daysInPrevMonth
++    }
++    if (months < 0) {
++      years -= 1
++      months += 12
++    }
++
++    const totalDays = Math.round((on.getTime() - birth.getTime()) / 86400000)
++
++    let nextBirthday = new Date(on.getFullYear(), birth.getMonth(), birth.getDate())
++    if (nextBirthday.getTime() < on.getTime()) {
++      nextBirthday = new Date(on.getFullYear() + 1, birth.getMonth(), birth.getDate())
++    }
++    const daysUntilBirthday = Math.round((nextBirthday.getTime() - on.getTime()) / 86400000)
++    const turningAge = nextBirthday.getFullYear() - birth.getFullYear()
++
++    return {
++      error: null,
++      years,
++      months,
++      days,
++      totalDays,
++      totalWeeks: Math.floor(totalDays / 7),
++      nextBirthday,
++      daysUntilBirthday,
++      turningAge,
++      bornWeekday: birth.toLocaleDateString('en-US', { weekday: 'long' }),
++    }
++  }, [dob, asOf])
++
++  return (
++    <ToolPage
++      name="Age Calculator"
++      intro="Enter a date of birth to find the exact age in years, months, and days, the total number of days lived, when the next birthday falls, and which day of the week the person was born on."
++      privacy="the dates you enter stay in your browser. Nothing is uploaded, saved, or shared."
++      howTo={[
++        'Pick the date of birth.',
++        'Leave the "as of" date as today, or change it to see the age on a past or future date, such as a school cutoff or an event date.',
++        'Read the exact age, total days lived, and next birthday below.',
++      ]}
++      faqs={[
++        [
++          'How is the exact age calculated?',
++          'The calculator counts full years first, then full months, then the remaining days, the same way people normally state an age. Leap years are handled automatically.',
++        ],
++        [
++          'What if someone was born on February 29?',
++          'In years without a February 29, the next birthday is shown on March 1, which is how the calendar rolls over. Some families celebrate on February 28 instead, but legally it varies by state.',
++        ],
++        [
++          'Can I calculate an age on a future date?',
++          'Yes. Change the "as of" date to any future date, for example to check how old a child will be when school starts or when someone reaches retirement age.',
++        ],
++      ]}
++      related={['word-counter', 'unit-converter', 'password-generator', 'qr-code-generator']}
++    >
++      <section className={'mt-6 ' + CARD}>
++        <div className="grid gap-4 sm:grid-cols-2">
++          <div>
++            <label htmlFor="age-dob" className={LABEL}>
++              Date of birth
++            </label>
++            <input id="age-dob" type="date" value={dob} max={asOf} onChange={(e) => setDob(e.target.value)} className={INPUT} />
++          </div>
++          <div>
++            <label htmlFor="age-asof" className={LABEL}>
++              Age as of
++            </label>
++            <input id="age-asof" type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} className={INPUT} />
++          </div>
++        </div>
++
++        {result === null && <p className={'mt-5 ' + MUTED}>Choose a date of birth to see the age.</p>}
++        {result !== null && result.error !== null && (
++          <p className="mt-5 font-bold text-[#C8102E]">{result.error}</p>
++        )}
++        {result !== null && result.error === null && (
++          <div className="mt-6">
++            <p className="text-center text-lg">
++              Age: <strong className="text-[#C8102E]">{result.years} years</strong>, {result.months} months, and {result.days} days
++            </p>
++            <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
++              <div className="rounded-lg bg-gray-50 dark:bg-[#0F2A44] p-4 text-center">
++                <p className="text-2xl font-black text-[#0F2A44] dark:text-white">{result.totalDays.toLocaleString('en-US')}</p>
++                <p className={'mt-1 ' + MUTED}>Total days lived</p>
++              </div>
++              <div className="rounded-lg bg-gray-50 dark:bg-[#0F2A44] p-4 text-center">
++                <p className="text-2xl font-black text-[#0F2A44] dark:text-white">{result.totalWeeks.toLocaleString('en-US')}</p>
++                <p className={'mt-1 ' + MUTED}>Total weeks</p>
++              </div>
++              <div className="rounded-lg bg-gray-50 dark:bg-[#0F2A44] p-4 text-center">
++                <p className="text-2xl font-black text-[#0F2A44] dark:text-white">{result.bornWeekday}</p>
++                <p className={'mt-1 ' + MUTED}>Day of week born</p>
++              </div>
++              <div className="rounded-lg bg-gray-50 dark:bg-[#0F2A44] p-4 text-center">
++                <p className="text-2xl font-black text-[#0F2A44] dark:text-white">
++                  {result.daysUntilBirthday === 0 ? 'Today' : result.daysUntilBirthday.toLocaleString('en-US')}
++                </p>
++                <p className={'mt-1 ' + MUTED}>{result.daysUntilBirthday === 0 ? 'Happy birthday' : 'Days until next birthday'}</p>
++              </div>
++            </div>
++            <p className="mt-5 text-center leading-relaxed">
++              {result.daysUntilBirthday === 0 ? (
++                <>
++                  The next birthday is <strong>today</strong>, turning {result.turningAge}.
++                </>
++              ) : (
++                <>
++                  Next birthday: <strong>{formatDateLong(result.nextBirthday)}</strong>, turning {result.turningAge}.
++                </>
++              )}
++            </p>
++          </div>
++        )}
++      </section>
++    </ToolPage>
++  )
++}
++
++// ---------------------------------------------------------------------------
++// 3. Unit Converter
++// ---------------------------------------------------------------------------
++
++interface UnitDef {
++  id: string
++  label: string
++  symbol: string
++  toBase: number
++}
++
++type CategoryId = 'length' | 'temperature' | 'weight' | 'volume'
++
++const CATEGORIES: { id: CategoryId; label: string; units: UnitDef[] }[] = [
++  {
++    id: 'length',
++    label: 'Length',
++    units: [
++      { id: 'inch', label: 'Inches', symbol: 'in', toBase: 0.0254 },
++      { id: 'foot', label: 'Feet', symbol: 'ft', toBase: 0.3048 },
++      { id: 'yard', label: 'Yards', symbol: 'yd', toBase: 0.9144 },
++      { id: 'mile', label: 'Miles', symbol: 'mi', toBase: 1609.344 },
++      { id: 'centimeter', label: 'Centimeters', symbol: 'cm', toBase: 0.01 },
++      { id: 'meter', label: 'Meters', symbol: 'm', toBase: 1 },
++      { id: 'kilometer', label: 'Kilometers', symbol: 'km', toBase: 1000 },
++    ],
++  },
++  {
++    id: 'temperature',
++    label: 'Temperature',
++    units: [
++      { id: 'fahrenheit', label: 'Fahrenheit', symbol: '°F', toBase: 1 },
++      { id: 'celsius', label: 'Celsius', symbol: '°C', toBase: 1 },
++      { id: 'kelvin', label: 'Kelvin', symbol: 'K', toBase: 1 },
++    ],
++  },
++  {
++    id: 'weight',
++    label: 'Weight',
++    units: [
++      { id: 'ounce', label: 'Ounces', symbol: 'oz', toBase: 28.349523125 },
++      { id: 'pound', label: 'Pounds', symbol: 'lb', toBase: 453.59237 },
++      { id: 'gram', label: 'Grams', symbol: 'g', toBase: 1 },
++      { id: 'kilogram', label: 'Kilograms', symbol: 'kg', toBase: 1000 },
++    ],
++  },
++  {
++    id: 'volume',
++    label: 'Volume',
++    units: [
++      { id: 'fluid-ounce', label: 'Fluid ounces', symbol: 'fl oz', toBase: 29.5735295625 },
++      { id: 'cup', label: 'Cups', symbol: 'cup', toBase: 236.5882365 },
++      { id: 'pint', label: 'Pints', symbol: 'pt', toBase: 473.176473 },
++      { id: 'quart', label: 'Quarts', symbol: 'qt', toBase: 946.352946 },
++      { id: 'gallon', label: 'Gallons', symbol: 'gal', toBase: 3785.411784 },
++      { id: 'milliliter', label: 'Milliliters', symbol: 'mL', toBase: 1 },
++      { id: 'liter', label: 'Liters', symbol: 'L', toBase: 1000 },
++    ],
++  },
++]
++
++const DEFAULT_PAIRS: Record<CategoryId, [string, string, string]> = {
++  length: ['mile', 'kilometer', '1'],
++  temperature: ['fahrenheit', 'celsius', '72'],
++  weight: ['pound', 'kilogram', '1'],
++  volume: ['gallon', 'liter', '1'],
++}
++
++const COMMON_CONVERSIONS: Record<CategoryId, [number, string, string][]> = {
++  length: [
++    [1, 'inch', 'centimeter'],
++    [1, 'foot', 'meter'],
++    [1, 'yard', 'meter'],
++    [1, 'mile', 'kilometer'],
++    [1, 'kilometer', 'mile'],
++    [100, 'meter', 'foot'],
++    [5, 'kilometer', 'mile'],
++    [10, 'mile', 'kilometer'],
++  ],
++  temperature: [
++    [32, 'fahrenheit', 'celsius'],
++    [68, 'fahrenheit', 'celsius'],
++    [98.6, 'fahrenheit', 'celsius'],
++    [212, 'fahrenheit', 'celsius'],
++    [0, 'celsius', 'fahrenheit'],
++    [20, 'celsius', 'fahrenheit'],
++    [37, 'celsius', 'fahrenheit'],
++    [100, 'celsius', 'fahrenheit'],
++  ],
++  weight: [
++    [1, 'ounce', 'gram'],
++    [1, 'pound', 'kilogram'],
++    [1, 'kilogram', 'pound'],
++    [16, 'ounce', 'pound'],
++    [100, 'gram', 'ounce'],
++    [5, 'pound', 'kilogram'],
++    [10, 'kilogram', 'pound'],
++    [150, 'pound', 'kilogram'],
++  ],
++  volume: [
++    [1, 'fluid-ounce', 'milliliter'],
++    [1, 'cup', 'milliliter'],
++    [1, 'pint', 'milliliter'],
++    [1, 'quart', 'liter'],
++    [1, 'gallon', 'liter'],
++    [1, 'liter', 'fluid-ounce'],
++    [500, 'milliliter', 'cup'],
++    [2, 'liter', 'gallon'],
++  ],
++}
++
++function toCelsius(value: number, unitId: string): number {
++  if (unitId === 'fahrenheit') return ((value - 32) * 5) / 9
++  if (unitId === 'kelvin') return value - 273.15
++  return value
++}
++
++function fromCelsius(value: number, unitId: string): number {
++  if (unitId === 'fahrenheit') return (value * 9) / 5 + 32
++  if (unitId === 'kelvin') return value + 273.15
++  return value
++}
++
++function convertValue(category: CategoryId, value: number, from: UnitDef, to: UnitDef): number {
++  if (category === 'temperature') return fromCelsius(toCelsius(value, from.id), to.id)
++  return (value * from.toBase) / to.toBase
++}
++
++function formatNumber(value: number): string {
++  if (!Number.isFinite(value)) return '-'
++  if (value === 0) return '0'
++  const abs = Math.abs(value)
++  if (abs < 0.0001 || abs >= 1e12) return value.toExponential(4).replace(/\.?0+e/, 'e')
++  return value.toLocaleString('en-US', { maximumFractionDigits: 6 })
++}
++
++export function UnitConverter() {
++  useSeo(
++    'Unit Converter',
++    'Free unit converter for length, temperature, weight, and volume. Convert miles to kilometers, Fahrenheit to Celsius, pounds to kilograms, gallons to liters, and more.',
++    seoOptions('unit-converter', 'Unit Converter'),
++  )
++  const [category, setCategory] = useState<CategoryId>('length')
++  const [fromId, setFromId] = useState(DEFAULT_PAIRS.length[0])
++  const [toId, setToId] = useState(DEFAULT_PAIRS.length[1])
++  const [value, setValue] = useState(DEFAULT_PAIRS.length[2])
++
++  const units = CATEGORIES.find((c) => c.id === category)?.units ?? CATEGORIES[0].units
++  const fromUnit = units.find((u) => u.id === fromId) ?? units[0]
++  const toUnit = units.find((u) => u.id === toId) ?? units[1]
++  const numericValue = Number(value)
++  const hasValue = value.trim() !== '' && Number.isFinite(numericValue)
++  const result = hasValue ? convertValue(category, numericValue, fromUnit, toUnit) : null
++  const oneUnit = convertValue(category, 1, fromUnit, toUnit)
++
++  const pickCategory = (id: CategoryId) => {
++    setCategory(id)
++    setFromId(DEFAULT_PAIRS[id][0])
++    setToId(DEFAULT_PAIRS[id][1])
++    setValue(DEFAULT_PAIRS[id][2])
++  }
++
++  const swap = () => {
++    setFromId(toId)
++    setToId(fromId)
++    if (result !== null) setValue(String(Math.round(result * 1e6) / 1e6))
++  }
++
++  const unitOptions = units.map((u) => (
++    <option key={u.id} value={u.id}>
++      {u.label} ({u.symbol})
++    </option>
++  ))
++
++  return (
++    <ToolPage
++      name="Unit Converter"
++      intro="Convert between US and metric units for length, temperature, weight, and volume. Miles to kilometers, Fahrenheit to Celsius, pounds to kilograms, gallons to liters: pick a category, type a value, and the answer updates instantly."
++      privacy="every conversion is calculated in your browser. Nothing you type is uploaded or saved."
++      howTo={[
++        'Choose a category: length, temperature, weight, or volume.',
++        'Type the value you want to convert and pick the units on each side.',
++        'Use the swap button to reverse the conversion.',
++        'Check the common conversions table below for quick reference values.',
++      ]}
++      faqs={[
++        [
++          'Are these US or imperial units?',
++          'US customary units. A US gallon is about 3.785 liters, which is smaller than the imperial gallon used in the UK (about 4.546 liters). US fluid ounces, pints, and quarts are used here too.',
++        ],
++        [
++          'How many kilometers are in a mile?',
++          'One mile is exactly 1.609344 kilometers, so 5 miles is about 8.05 kilometers and a 10K race is about 6.21 miles.',
++        ],
++        [
++          'Why does the temperature conversion look different?',
++          'Temperature scales have different zero points, so converting is not a simple multiplication. The converter uses the standard formulas, for example Celsius = (Fahrenheit - 32) x 5/9.',
++        ],
++      ]}
++      related={['word-counter', 'age-calculator', 'password-generator', 'image-resizer']}
++    >
++      <section className={'mt-6 ' + CARD}>
++        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Conversion category">
++          {CATEGORIES.map((c) => (
++            <button
++              key={c.id}
++              type="button"
++              role="tab"
++              aria-selected={category === c.id}
++              onClick={() => pickCategory(c.id)}
++              className={
++                'border rounded-full px-4 py-1.5 text-sm font-bold ' +
++                (category === c.id
++                  ? 'bg-[#C8102E] text-white border-[#C8102E]'
++                  : 'border-gray-300 hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E]')
++              }
++            >
++              {c.label}
++            </button>
++          ))}
++        </div>
++
++        <div className="mt-5 grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
++          <div>
++            <label htmlFor="unit-value" className={LABEL}>
++              Value
++            </label>
++            <input
++              id="unit-value"
++              type="number"
++              inputMode="decimal"
++              value={value}
++              onChange={(e) => setValue(e.target.value)}
++              className={INPUT}
++            />
++            <label htmlFor="unit-from" className={LABEL + ' mt-3'}>
++              From
++            </label>
++            <select id="unit-from" value={fromId} onChange={(e) => setFromId(e.target.value)} className={INPUT}>
++              {unitOptions}
++            </select>
++          </div>
++          <button type="button" onClick={swap} aria-label="Swap units" className={BTN_NAVY + ' justify-self-center px-3'}>
++            &#8646;
++          </button>
++          <div>
++            <span className={LABEL}>Result</span>
++            <p className="rounded border border-gray-200 dark:border-[#24405E] bg-gray-50 dark:bg-[#0F2A44] px-3 py-2 text-lg font-black text-[#0F2A44] dark:text-white break-all">
++              {result === null ? '-' : formatNumber(result) + ' ' + toUnit.symbol}
++            </p>
++            <label htmlFor="unit-to" className={LABEL + ' mt-3'}>
++              To
++            </label>
++            <select id="unit-to" value={toId} onChange={(e) => setToId(e.target.value)} className={INPUT}>
++              {unitOptions}
++            </select>
++          </div>
++        </div>
++
++        {hasValue && result !== null && (
++          <p className="mt-4 text-center leading-relaxed">
++            {formatNumber(numericValue)} {fromUnit.label.toLowerCase()} ={' '}
++            <strong className="text-[#C8102E]">
++              {formatNumber(result)} {toUnit.label.toLowerCase()}
++            </strong>
++            {category !== 'temperature' && (
++              <span className={MUTED}>
++                {' '}
++                (1 {fromUnit.symbol} = {formatNumber(oneUnit)} {toUnit.symbol})
++              </span>
++            )}
++          </p>
++        )}
++
++        <h2 className="mt-7 text-lg font-bold">Common {CATEGORIES.find((c) => c.id === category)?.label.toLowerCase()} conversions</h2>
++        <div className="mt-3 overflow-x-auto">
++          <table className="w-full text-left text-sm">
++            <tbody>
++              {COMMON_CONVERSIONS[category].map(([amount, from, to]) => {
++                const fromU = units.find((u) => u.id === from)
++                const toU = units.find((u) => u.id === to)
++                if (!fromU || !toU) return null
++                return (
++                  <tr key={amount + from + to} className="border-b border-gray-200 dark:border-[#24405E]">
++                    <td className="py-2 pr-3">
++                      {formatNumber(amount)} {fromU.label.toLowerCase()}
++                    </td>
++                    <td className="py-2 font-bold">
++                      {formatNumber(convertValue(category, amount, fromU, toU))} {toU.label.toLowerCase()}
++                    </td>
++                  </tr>
++                )
++              })}
++            </tbody>
++          </table>
++        </div>
++      </section>
++    </ToolPage>
++  )
++}
++
++// ---------------------------------------------------------------------------
++// 4. Password Generator
++// ---------------------------------------------------------------------------
++
++const PASSWORD_SETS = [
++  { id: 'lowercase', label: 'Lowercase (a-z)', chars: 'abcdefghijklmnopqrstuvwxyz' },
++  { id: 'uppercase', label: 'Uppercase (A-Z)', chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' },
++  { id: 'numbers', label: 'Numbers (0-9)', chars: '0123456789' },
++  { id: 'symbols', label: 'Symbols (!@#$...)', chars: '!@#$%^&*()-_=+[]{};:,.<>?' },
++] as const
++
++type PasswordSetId = (typeof PASSWORD_SETS)[number]['id']
++
++// Unbiased random index in [0, max) using rejection sampling, so no
++// character is more likely than another.
++function randomIndex(max: number): number {
++  const limit = Math.floor(0x100000000 / max) * max
++  const buffer = new Uint32Array(1)
++  let value = 0
++  do {
++    crypto.getRandomValues(buffer)
++    value = buffer[0]
++  } while (value >= limit)
++  return value % max
++}
++
++function generatePassword(length: number, sets: string[]): string {
++  const pool = sets.join('')
++  const chars: string[] = sets.map((set) => set[randomIndex(set.length)])
++  while (chars.length < length) {
++    chars.push(pool[randomIndex(pool.length)])
++  }
++  // Fisher-Yates shuffle so the guaranteed characters are not up front.
++  for (let i = chars.length - 1; i > 0; i--) {
++    const j = randomIndex(i + 1)
++    const temp = chars[i]
++    chars[i] = chars[j]
++    chars[j] = temp
++  }
++  return chars.join('')
++}
++
++export function PasswordGenerator() {
++  useSeo(
++    'Password Generator',
++    'Free strong password generator. Create a random password of 8 to 64 characters with letters, numbers, and symbols. Passwords are created in your browser and never sent anywhere.',
++    seoOptions('password-generator', 'Password Generator'),
++  )
++  const [length, setLength] = useState(16)
++  const [enabled, setEnabled] = useState<Record<PasswordSetId, boolean>>({
++    lowercase: true,
++    uppercase: true,
++    numbers: true,
++    symbols: true,
++  })
++  const [password, setPassword] = useState('')
++  const [copied, setCopied] = useState(false)
++
++  const activeSets = PASSWORD_SETS.filter((s) => enabled[s.id])
++  const poolSize = activeSets.reduce((sum, s) => sum + s.chars.length, 0)
++  const entropy = poolSize > 0 ? Math.round(length * Math.log2(poolSize)) : 0
++  const strength =
++    entropy === 0
++      ? { label: 'Pick at least one character type', color: '#6B7280', width: 0 }
++      : entropy < 40
++        ? { label: 'Weak', color: '#C8102E', width: 20 }
++        : entropy < 60
++          ? { label: 'Fair', color: '#D97706', width: 40 }
++          : entropy < 80
++            ? { label: 'Good', color: '#65A30D', width: 60 }
++            : entropy < 100
++              ? { label: 'Strong', color: '#16A34A', width: 80 }
++              : { label: 'Excellent', color: '#15803D', width: 100 }
++
++  const regenerate = useCallback(() => {
++    const sets = PASSWORD_SETS.filter((s) => enabled[s.id]).map((s) => s.chars)
++    setPassword(sets.length === 0 ? '' : generatePassword(length, sets))
++    setCopied(false)
++  }, [enabled, length])
++
++  useEffect(() => {
++    regenerate()
++  }, [regenerate])
++
++  const copyPassword = async () => {
++    if (password === '') return
++    try {
++      await navigator.clipboard.writeText(password)
++    } catch {
++      const textarea = document.createElement('textarea')
++      textarea.value = password
++      document.body.appendChild(textarea)
++      textarea.select()
++      document.execCommand('copy')
++      textarea.remove()
++    }
++    setCopied(true)
++    setTimeout(() => setCopied(false), 2000)
++  }
++
++  return (
++    <ToolPage
++      name="Password Generator"
++      intro="Create a strong, random password in one click. Choose the length and character types, then copy it into your password manager. A long random password is one of the simplest ways to protect your accounts."
++      privacy="passwords are created in your browser using its built-in secure random generator, and are never sent anywhere, stored, or seen by us. Close the tab and the password is gone, so save it in a password manager."
++      howTo={[
++        'Set the length with the slider. 16 characters or more is a good choice for important accounts.',
++        'Turn character types on or off. Keeping all four on gives the strongest mix.',
++        'Press Regenerate until you get a password you like. A new one is also created whenever you change a setting.',
++        'Press Copy and paste the password into your password manager or the sign-up form.',
++      ]}
++      faqs={[
++        [
++          'Is it safe to generate a password on a website?',
++          'This generator runs entirely in your browser and never sends the password over the internet, which is what makes it safe. Avoid any generator that asks you to create an account or that seems to save your passwords.',
++        ],
++        [
++          'How long should my password be?',
++          'At least 12 characters, and 16 or more for email, banking, and other important accounts. Length matters more than complexity, so a long password beats a short one full of symbols.',
++        ],
++        [
++          'What does the strength meter mean?',
++          'It estimates the password entropy in bits, based on the length and how many possible characters each position can be. Around 80 bits or more is strong enough for everyday accounts, and over 100 bits is excellent.',
++        ],
++      ]}
++      related={['qr-code-generator', 'word-counter', 'unit-converter', 'age-calculator']}
++    >
++      <section className={'mt-6 ' + CARD}>
++        <div className="rounded-lg bg-[#0F2A44] p-4">
++          <p className="break-all font-mono text-lg text-white" aria-live="polite">
++            {password === '' ? 'Turn on at least one character type below.' : password}
++          </p>
++        </div>
++        <div className="mt-3">
++          <div className="h-2.5 rounded-full bg-gray-200 dark:bg-[#0F2A44]" role="img" aria-label={'Password strength: ' + strength.label}>
++            <div className="h-full rounded-full transition-all" style={{ width: strength.width + '%', backgroundColor: strength.color }} />
++          </div>
++          <p className={'mt-2 ' + MUTED}>
++            Strength: <strong style={{ color: strength.color }}>{strength.label}</strong>
++            {entropy > 0 && <> (about {entropy} bits of entropy)</>}
++          </p>
++        </div>
++        <div className="mt-4 flex flex-wrap gap-3">
++          <button type="button" onClick={() => void copyPassword()} disabled={password === ''} className={BTN_RED}>
++            {copied ? 'Copied' : 'Copy password'}
++          </button>
++          <button type="button" onClick={regenerate} disabled={activeSets.length === 0} className={BTN_NAVY}>
++            Regenerate
++          </button>
++        </div>
++
++        <div className="mt-6">
++          <label htmlFor="password-length" className={LABEL}>
++            Length: {length} characters
++          </label>
++          <input
++            id="password-length"
++            type="range"
++            min={8}
++            max={64}
++            value={length}
++            onChange={(e) => setLength(Number(e.target.value))}
++            className="w-full accent-[#C8102E]"
++          />
++          <div className={'flex justify-between ' + MUTED}>
++            <span>8</span>
++            <span>64</span>
++          </div>
++        </div>
++
++        <fieldset className="mt-5">
++          <legend className="font-bold text-sm">Character types</legend>
++          <div className="mt-2 grid gap-2 sm:grid-cols-2">
++            {PASSWORD_SETS.map((set) => (
++              <label key={set.id} className="flex items-center gap-2 rounded border border-gray-200 dark:border-[#24405E] px-3 py-2 cursor-pointer">
++                <input
++                  type="checkbox"
++                  checked={enabled[set.id]}
++                  onChange={(e) => setEnabled({ ...enabled, [set.id]: e.target.checked })}
++                  className="h-4 w-4 accent-[#C8102E]"
++                />
++                <span className="text-sm font-bold">{set.label}</span>
++              </label>
++            ))}
++          </div>
++          <p className={'mt-2 ' + MUTED}>Every password includes at least one character from each type you leave on.</p>
++        </fieldset>
++      </section>
++    </ToolPage>
++  )
++}
++
++// ---------------------------------------------------------------------------
++// 5. QR Code Generator
++// ---------------------------------------------------------------------------
++
++type QrLevel = 'L' | 'M' | 'Q' | 'H'
++
++const QR_LEVELS: { id: QrLevel; label: string }[] = [
++  { id: 'L', label: 'Low (7% damage recovery)' },
++  { id: 'M', label: 'Medium (15%, recommended)' },
++  { id: 'Q', label: 'Quartile (25%)' },
++  { id: 'H', label: 'High (30%, best for print)' },
++]
++
++export function QrCodeGenerator() {
++  useSeo(
++    'QR Code Generator',
++    'Free QR code generator: turn a website link, Wi-Fi details, or any text into a QR code and download it as a PNG. Created in your browser, with no sign-up and no expiry.',
++    seoOptions('qr-code-generator', 'QR Code Generator'),
++  )
++  const [text, setText] = useState('')
++  const [size, setSize] = useState(512)
++  const [level, setLevel] = useState<QrLevel>('M')
++  const [error, setError] = useState('')
++  const [ready, setReady] = useState(false)
++  const canvasRef = useRef<HTMLCanvasElement>(null)
++
++  useEffect(() => {
++    const canvas = canvasRef.current
++    if (!canvas) return
++    const ctx = canvas.getContext('2d')
++    if (!ctx) return
++    if (text.trim() === '') {
++      ctx.clearRect(0, 0, canvas.width, canvas.height)
++      setError('')
++      setReady(false)
++      return
++    }
++    try {
++      // Make sure non-English characters (accents, emoji) encode correctly.
++      const utf8 = qrcode.stringToBytesFuncs['UTF-8']
++      if (utf8) qrcode.stringToBytes = utf8
++      const qr = qrcode(0, level)
++      qr.addData(text)
++      qr.make()
++      const count = qr.getModuleCount()
++      const quiet = 4
++      const cell = size / (count + quiet * 2)
++      canvas.width = size
++      canvas.height = size
++      ctx.fillStyle = '#ffffff'
++      ctx.fillRect(0, 0, size, size)
++      ctx.fillStyle = '#000000'
++      for (let row = 0; row < count; row++) {
++        for (let col = 0; col < count; col++) {
++          if (!qr.isDark(row, col)) continue
++          const x = Math.floor((col + quiet) * cell)
++          const y = Math.floor((row + quiet) * cell)
++          const w = Math.floor((col + quiet + 1) * cell) - x
++          const h = Math.floor((row + quiet + 1) * cell) - y
++          ctx.fillRect(x, y, w, h)
++        }
++      }
++      setError('')
++      setReady(true)
++    } catch {
++      setError('That text is too long for a QR code at this error correction level. Shorten it, or pick a lower level.')
++      setReady(false)
++    }
++  }, [text, size, level])
++
++  const downloadPng = () => {
++    const canvas = canvasRef.current
++    if (!canvas || !ready) return
++    canvas.toBlob((blob) => {
++      if (blob) downloadBlob(blob, 'qr-code.png')
++    }, 'image/png')
++  }
++
++  return (
++    <ToolPage
++      name="QR Code Generator"
++      intro="Turn a website link, a phone number, Wi-Fi details, or any short text into a QR code you can download as a PNG and print or share. The code never expires, because the text is stored inside the code itself."
++      privacy="the QR code is drawn in your browser. The link or text you enter is never uploaded or saved."
++      howTo={[
++        'Type or paste a link or text. For a website, include the full address starting with https://',
++        'Pick a size. 512 pixels suits most uses; choose 1024 for print.',
++        'Leave error correction on Medium, or choose High if the code will be printed small or may get scuffed.',
++        'Press Download PNG, then test the code with your phone camera before you share it.',
++      ]}
++      faqs={[
++        [
++          'Do these QR codes expire?',
++          'No. This is a static QR code, so the text or link is built into the pattern itself. It will keep working as long as the destination link works, with no account and no tracking.',
++        ],
++        [
++          'How much text fits in a QR code?',
++          'A short link works best. QR codes can hold a few hundred characters, but the more text you add, the denser the pattern gets and the harder it is for phones to scan, especially in print.',
++        ],
++        [
++          'What is error correction?',
++          'It lets a QR code still scan when part of it is damaged, dirty, or covered. Higher levels survive more damage but make the pattern denser, so Medium is a good balance for most uses.',
++        ],
++      ]}
++      related={['password-generator', 'image-resizer', 'heic-to-jpg-converter', 'word-counter']}
++    >
++      <section className={'mt-6 ' + CARD}>
++        <div className="grid gap-6 md:grid-cols-2">
++          <div>
++            <label htmlFor="qr-text" className={LABEL}>
++              Link or text
++            </label>
++            <textarea
++              id="qr-text"
++              value={text}
++              onChange={(e) => setText(e.target.value)}
++              rows={4}
++              placeholder="https://example.com"
++              className={INPUT + ' leading-relaxed'}
++            />
++            <p className={'mt-1 ' + MUTED}>{text.length} characters</p>
++            <div className="mt-4 grid gap-4 sm:grid-cols-2">
++              <div>
++                <label htmlFor="qr-size" className={LABEL}>
++                  Size
++                </label>
++                <select id="qr-size" value={size} onChange={(e) => setSize(Number(e.target.value))} className={INPUT}>
++                  <option value={256}>256 x 256 px</option>
++                  <option value={512}>512 x 512 px</option>
++                  <option value={1024}>1024 x 1024 px</option>
++                </select>
++              </div>
++              <div>
++                <label htmlFor="qr-level" className={LABEL}>
++                  Error correction
++                </label>
++                <select id="qr-level" value={level} onChange={(e) => setLevel(e.target.value as QrLevel)} className={INPUT}>
++                  {QR_LEVELS.map((l) => (
++                    <option key={l.id} value={l.id}>
++                      {l.label}
++                    </option>
++                  ))}
++                </select>
++              </div>
++            </div>
++            {error !== '' && <p className="mt-4 font-bold text-[#C8102E]">{error}</p>}
++            <button type="button" onClick={downloadPng} disabled={!ready} className={BTN_RED + ' mt-5'}>
++              Download PNG
++            </button>
++          </div>
++          <div className="flex items-start justify-center">
++            <div className="rounded-lg border border-gray-200 dark:border-[#24405E] bg-white p-3">
++              <canvas ref={canvasRef} width={512} height={512} className="block h-auto w-full max-w-[320px]" aria-label="QR code preview" />
++              {!ready && error === '' && <p className={'py-16 text-center ' + MUTED}>Your QR code will appear here.</p>}
++            </div>
++          </div>
++        </div>
++      </section>
++    </ToolPage>
++  )
++}
++
++// ---------------------------------------------------------------------------
++// 6. Image Resizer
++// ---------------------------------------------------------------------------
++
++type ResizeFormat = 'image/jpeg' | 'image/png' | 'image/webp'
++
++interface ResizeSource {
++  name: string
++  size: number
++  url: string
++  width: number
++  height: number
++}
++
++export function ImageResizer() {
++  useSeo(
++    'Image Resizer',
++    'Free image resizer: resize a photo to exact pixel dimensions or a percentage, and download it as JPG, PNG, or WebP. Works in your browser, your files never leave your device.',
++    seoOptions('image-resizer', 'Image Resizer'),
++  )
++  const [source, setSource] = useState<ResizeSource | null>(null)
++  const [width, setWidth] = useState('')
++  const [height, setHeight] = useState('')
++  const [lockAspect, setLockAspect] = useState(true)
++  const [format, setFormat] = useState<ResizeFormat>('image/jpeg')
++  const [quality, setQuality] = useState(90)
++  const [dragOver, setDragOver] = useState(false)
++  const [notice, setNotice] = useState('')
++  const [lastOutput, setLastOutput] = useState('')
++  const inputRef = useRef<HTMLInputElement>(null)
++  const sourceRef = useRef<ResizeSource | null>(null)
++  sourceRef.current = source
++
++  useEffect(() => {
++    return () => {
++      if (sourceRef.current) URL.revokeObjectURL(sourceRef.current.url)
++    }
++  }, [])
++
++  const addFile = useCallback(async (file: File) => {
++    if (!file.type.startsWith('image/')) {
++      setNotice('Please choose an image file, such as a JPG, PNG, or WebP photo.')
++      return
++    }
++    const url = URL.createObjectURL(file)
++    try {
++      const img = await loadImage(url)
++      if (sourceRef.current) URL.revokeObjectURL(sourceRef.current.url)
++      setSource({ name: file.name, size: file.size, url, width: img.naturalWidth, height: img.naturalHeight })
++      setWidth(String(img.naturalWidth))
++      setHeight(String(img.naturalHeight))
++      setNotice('')
++      setLastOutput('')
++    } catch {
++      URL.revokeObjectURL(url)
++      setNotice('Your browser could not open that image. If it is an iPhone HEIC photo, convert it to JPG first with our HEIC to JPG tool.')
++    }
++  }, [])
++
++  const changeWidth = (value: string) => {
++    setWidth(value)
++    if (lockAspect && source && Number(value) > 0) {
++      setHeight(String(Math.max(1, Math.round((Number(value) * source.height) / source.width))))
++    }
++  }
++
++  const changeHeight = (value: string) => {
++    setHeight(value)
++    if (lockAspect && source && Number(value) > 0) {
++      setWidth(String(Math.max(1, Math.round((Number(value) * source.width) / source.height))))
++    }
++  }
++
++  const applyPreset = (percent: number) => {
++    if (!source) return
++    setWidth(String(Math.max(1, Math.round((source.width * percent) / 100))))
++    setHeight(String(Math.max(1, Math.round((source.height * percent) / 100))))
++  }
++
++  const targetWidth = Math.round(Number(width))
++  const targetHeight = Math.round(Number(height))
++  const targetValid = targetWidth > 0 && targetHeight > 0 && targetWidth <= 20000 && targetHeight <= 20000
++
++  const downloadResized = async () => {
++    if (!source || !targetValid) return
++    try {
++      const img = await loadImage(source.url)
++      const canvas = document.createElement('canvas')
++      canvas.width = targetWidth
++      canvas.height = targetHeight
++      const ctx = canvas.getContext('2d')
++      if (!ctx) throw new Error('no context')
++      if (format === 'image/jpeg') {
++        ctx.fillStyle = '#ffffff'
++        ctx.fillRect(0, 0, targetWidth, targetHeight)
++      }
++      ctx.imageSmoothingEnabled = true
++      ctx.imageSmoothingQuality = 'high'
++      ctx.drawImage(img, 0, 0, targetWidth, targetHeight)
++      const blob = await new Promise<Blob | null>((resolve) =>
++        canvas.toBlob(resolve, format, format === 'image/png' ? undefined : quality / 100),
++      )
++      if (!blob) throw new Error('no blob')
++      const ext = format === 'image/jpeg' ? 'jpg' : format === 'image/png' ? 'png' : 'webp'
++      const base = source.name.replace(/\.[^.]+$/, '') || 'image'
++      downloadBlob(blob, base + '-' + targetWidth + 'x' + targetHeight + '.' + ext)
++      setLastOutput('Downloaded ' + targetWidth + ' x ' + targetHeight + ' px, ' + formatBytes(blob.size) + '.')
++      setNotice('')
++    } catch {
++      setNotice('Resizing failed for this image. Try a smaller size or a different format.')
++    }
++  }
++
++  return (
++    <ToolPage
++      name="Image Resizer"
++      intro="Resize a photo to the exact pixel dimensions a form, website, or profile picture asks for, or shrink it to 25, 50, or 75 percent of its original size. Download the result as JPG, PNG, or WebP."
++      privacy="your photo never leaves your device. Resizing happens in your browser, and nothing is uploaded to our servers."
++      howTo={[
++        'Drag a photo into the box, or press Choose image.',
++        'Type the new width or height in pixels. With "Lock aspect ratio" on, the other side updates to keep the photo from stretching.',
++        'Or use a percentage preset for a quick shrink.',
++        'Pick JPG for photos, PNG for graphics with transparency, or WebP for the smallest file, then press Download resized image.',
++      ]}
++      faqs={[
++        [
++          'Will resizing make my photo blurry?',
++          'Making a photo smaller usually stays sharp, because detail is being removed. Making it larger than the original will look soft, since the browser has to invent pixels that were never there.',
++        ],
++        [
++          'What size should I use for a profile picture?',
++          'Most sites display profile pictures at 400 x 400 pixels or smaller, so uploading 800 x 800 gives a crisp result on high-resolution screens. Check the site requirements if it asks for an exact size.',
++        ],
++        [
++          'What is the difference between resizing and compressing?',
++          'Resizing changes the pixel dimensions, while compressing reduces the file size at the same dimensions. If your photo is the right size but the file is too large, use our Image Compressor instead.',
++        ],
++      ]}
++      related={['image-compressor', 'heic-to-jpg-converter', 'qr-code-generator', 'unit-converter']}
++    >
++      <div
++        className={
++          'mt-6 border-2 border-dashed rounded-lg p-8 text-center ' +
++          (dragOver ? 'border-[#C8102E] bg-red-50 dark:bg-[#1a2f47]' : 'border-gray-300 dark:border-[#24405E]')
++        }
++        onDragOver={(e) => {
++          e.preventDefault()
++          setDragOver(true)
++        }}
++        onDragLeave={() => setDragOver(false)}
++        onDrop={(e) => {
++          e.preventDefault()
++          setDragOver(false)
++          const file = e.dataTransfer.files[0]
++          if (file) void addFile(file)
++        }}
++      >
++        <p className="font-bold text-lg">Drag an image here, or</p>
++        <button type="button" onClick={() => inputRef.current?.click()} className={BTN_RED + ' mt-3'}>
++          Choose image
++        </button>
++        <input
++          ref={inputRef}
++          type="file"
++          accept="image/*"
++          className="hidden"
++          onChange={(e) => {
++            const file = e.target.files?.[0]
++            if (file) void addFile(file)
++            e.target.value = ''
++          }}
++        />
++        <p className={'mt-3 ' + MUTED}>JPG, PNG, WebP, and most other image types your browser can open.</p>
++      </div>
++
++      {notice !== '' && <p className="mt-4 font-bold text-[#C8102E]">{notice}</p>}
++
++      {source && (
++        <section className={'mt-6 ' + CARD}>
++          <div className="grid gap-6 md:grid-cols-2">
++            <div>
++              <img src={source.url} alt={source.name} className="w-full max-h-72 object-contain bg-gray-100 dark:bg-[#0F2A44] rounded" />
++              <p className={'mt-3 break-all ' + MUTED}>
++                {source.name}
++                <br />
++                Original: {source.width} x {source.height} px, {formatBytes(source.size)}
++              </p>
++            </div>
++            <div>
++              <div className="grid grid-cols-2 gap-4">
++                <div>
++                  <label htmlFor="resize-width" className={LABEL}>
++                    Width (px)
++                  </label>
++                  <input
++                    id="resize-width"
++                    type="number"
++                    min={1}
++                    max={20000}
++                    value={width}
++                    onChange={(e) => changeWidth(e.target.value)}
++                    className={INPUT}
++                  />
++                </div>
++                <div>
++                  <label htmlFor="resize-height" className={LABEL}>
++                    Height (px)
++                  </label>
++                  <input
++                    id="resize-height"
++                    type="number"
++                    min={1}
++                    max={20000}
++                    value={height}
++                    onChange={(e) => changeHeight(e.target.value)}
++                    className={INPUT}
++                  />
++                </div>
++              </div>
++              <label className="mt-3 flex items-center gap-2 cursor-pointer">
++                <input
++                  type="checkbox"
++                  checked={lockAspect}
++                  onChange={(e) => setLockAspect(e.target.checked)}
++                  className="h-4 w-4 accent-[#C8102E]"
++                />
++                <span className="text-sm font-bold">Lock aspect ratio</span>
++              </label>
++
++              <span className={LABEL + ' mt-5'}>Quick presets</span>
++              <div className="flex flex-wrap gap-2">
++                {[25, 50, 75, 100].map((percent) => (
++                  <button
++                    key={percent}
++                    type="button"
++                    onClick={() => applyPreset(percent)}
++                    className="border rounded-full px-4 py-1.5 text-sm font-bold border-gray-300 hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E]"
++                  >
++                    {percent}%
++                  </button>
++                ))}
++              </div>
++
++              <span className={LABEL + ' mt-5'}>Output format</span>
++              <div className="flex flex-wrap gap-2">
++                {(
++                  [
++                    ['image/jpeg', 'JPG'],
++                    ['image/png', 'PNG'],
++                    ['image/webp', 'WebP'],
++                  ] as [ResizeFormat, string][]
++                ).map(([value, label]) => (
++                  <button
++                    key={value}
++                    type="button"
++                    onClick={() => setFormat(value)}
++                    aria-pressed={format === value}
++                    className={
++                      'border rounded-full px-4 py-1.5 text-sm font-bold ' +
++                      (format === value
++                        ? 'bg-[#C8102E] text-white border-[#C8102E]'
++                        : 'border-gray-300 hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E]')
++                    }
++                  >
++                    {label}
++                  </button>
++                ))}
++              </div>
++
++              {format !== 'image/png' && (
++                <div className="mt-5">
++                  <label htmlFor="resize-quality" className={LABEL}>
++                    Quality: {quality}%
++                  </label>
++                  <input
++                    id="resize-quality"
++                    type="range"
++                    min={10}
++                    max={100}
++                    value={quality}
++                    onChange={(e) => setQuality(Number(e.target.value))}
++                    className="w-full accent-[#C8102E]"
++                  />
++                  <p className={MUTED}>Lower quality means a smaller file. 90% keeps photos looking sharp.</p>
++                </div>
++              )}
++
++              {!targetValid && <p className="mt-4 font-bold text-[#C8102E]">Enter a width and height between 1 and 20,000 pixels.</p>}
++              <button type="button" onClick={() => void downloadResized()} disabled={!targetValid} className={BTN_RED + ' mt-5'}>
++                Download resized image
++              </button>
++              {lastOutput !== '' && <p className={'mt-3 ' + MUTED}>{lastOutput}</p>}
++            </div>
++          </div>
++        </section>
++      )}
++    </ToolPage>
++  )
++}
++
++// ---------------------------------------------------------------------------
++// 7. HEIC to JPG Converter
++// ---------------------------------------------------------------------------
++
++interface HeicItem {
++  id: string
++  name: string
++  originalSize: number
++  status: 'waiting' | 'converting' | 'done' | 'error'
++  url: string | null
++  convertedSize: number | null
++  error: string | null
++}
++
++function isHeicFile(file: File): boolean {
++  return /\.(heic|heif)$/i.test(file.name) || file.type === 'image/heic' || file.type === 'image/heif'
++}
++
++export function HeicToJpgConverter() {
++  useSeo(
++    'HEIC to JPG Converter',
++    'Free HEIC to JPG converter: turn iPhone HEIC photos into JPG files that open anywhere. Convert several photos at once, right in your browser. Nothing is uploaded.',
++    seoOptions('heic-to-jpg-converter', 'HEIC to JPG Converter'),
++  )
++  const [items, setItems] = useState<HeicItem[]>([])
++  const [dragOver, setDragOver] = useState(false)
++  const [notice, setNotice] = useState('')
++  const [busy, setBusy] = useState(false)
++  const inputRef = useRef<HTMLInputElement>(null)
++  const itemsRef = useRef<HeicItem[]>([])
++  itemsRef.current = items
++
++  useEffect(() => {
++    return () => {
++      for (const item of itemsRef.current) {
++        if (item.url) URL.revokeObjectURL(item.url)
++      }
++    }
++  }, [])
++
++  const updateItem = useCallback((id: string, patch: Partial<HeicItem>) => {
++    setItems((prev) => prev.map((item) => (item.id === id ? { ...item, ...patch } : item)))
++  }, [])
++
++  const addFiles = useCallback(
++    async (files: FileList | File[]) => {
++      const picked = Array.from(files)
++      const heicFiles = picked.filter(isHeicFile)
++      if (heicFiles.length === 0) {
++        setNotice('Please choose HEIC or HEIF photos, the format iPhones save by default.')
++        return
++      }
++      setNotice(
++        heicFiles.length < picked.length ? 'Some files were skipped: only HEIC and HEIF photos can be converted here.' : '',
++      )
++      const fresh: HeicItem[] = heicFiles.map((file) => ({
++        id: newId(),
++        name: file.name,
++        originalSize: file.size,
++        status: 'waiting',
++        url: null,
++        convertedSize: null,
++        error: null,
++      }))
++      setItems((prev) => [...prev, ...fresh])
++      setBusy(true)
++      try {
++        // Loaded on demand so the converter code only downloads when needed.
++        const heic2any = (await import('heic2any')).default
++        for (let i = 0; i < heicFiles.length; i++) {
++          const file = heicFiles[i]
++          const item = fresh[i]
++          updateItem(item.id, { status: 'converting' })
++          try {
++            const converted = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.9 })
++            const blob = Array.isArray(converted) ? converted[0] : converted
++            if (!blob) throw new Error('empty result')
++            updateItem(item.id, {
++              status: 'done',
++              url: URL.createObjectURL(blob),
++              convertedSize: blob.size,
++              error: null,
++            })
++          } catch {
++            updateItem(item.id, {
++              status: 'error',
++              error: 'This photo could not be converted. It may be damaged, or saved in a newer HEIC variant. Try exporting it as JPG from the Photos app instead.',
++            })
++          }
++        }
++      } catch {
++        for (const item of fresh) {
++          updateItem(item.id, { status: 'error', error: 'The converter failed to load. Check your connection and try again.' })
++        }
++      } finally {
++        setBusy(false)
++      }
++    },
++    [updateItem],
++  )
++
++  const removeItem = (id: string) => {
++    const item = itemsRef.current.find((i) => i.id === id)
++    if (item?.url) URL.revokeObjectURL(item.url)
++    setItems(itemsRef.current.filter((i) => i.id !== id))
++  }
++
++  const downloadItem = async (item: HeicItem) => {
++    if (!item.url) return
++    const res = await fetch(item.url)
++    const blob = await res.blob()
++    const base = item.name.replace(/\.[^.]+$/, '') || 'photo'
++    downloadBlob(blob, base + '.jpg')
++  }
++
++  const readyItems = items.filter((i) => i.status === 'done' && i.url)
++  const downloadAll = () => {
++    readyItems.forEach((item, index) => {
++      setTimeout(() => void downloadItem(item), index * 400)
++    })
++  }
++
++  return (
++    <ToolPage
++      name="HEIC to JPG Converter"
++      intro="iPhones save photos in HEIC format, which many Windows PCs, websites, and older apps cannot open. Convert your HEIC photos to standard JPG files here, several at a time, without installing anything."
++      privacy="conversion happens in your browser, on your own device. Your photos are never uploaded to our servers, which matters for personal pictures."
++      howTo={[
++        'Drag your HEIC photos into the box, or press Choose HEIC photos. You can select several at once.',
++        'Wait while each photo converts. Large photos may take a few seconds each, especially on a phone.',
++        'Press Download JPG under each converted photo, or Download all to save them one after another.',
++      ]}
++      faqs={[
++        [
++          'Why can I not open HEIC photos on my computer?',
++          'HEIC is Apple\'s photo format. It saves space on iPhones, but Windows and many websites need extra software to open it. JPG opens everywhere, which is why converting is the simplest fix.',
++        ],
++        [
++          'Will the JPG look as good as the original?',
++          'Yes, for everyday use. Photos are converted at 90% JPG quality, which looks the same as the original to the eye. The JPG file is usually larger than the HEIC original, because HEIC compresses more efficiently.',
++        ],
++        [
++          'How do I stop my iPhone from saving HEIC photos?',
++          'Open Settings, then Camera, then Formats, and choose "Most Compatible". New photos will be saved as JPG. This uses a little more storage, and it does not change photos you already took.',
++        ],
++      ]}
++      related={['image-compressor', 'image-resizer', 'qr-code-generator', 'password-generator']}
++    >
++      <div
++        className={
++          'mt-6 border-2 border-dashed rounded-lg p-8 text-center ' +
++          (dragOver ? 'border-[#C8102E] bg-red-50 dark:bg-[#1a2f47]' : 'border-gray-300 dark:border-[#24405E]')
++        }
++        onDragOver={(e) => {
++          e.preventDefault()
++          setDragOver(true)
++        }}
++        onDragLeave={() => setDragOver(false)}
++        onDrop={(e) => {
++          e.preventDefault()
++          setDragOver(false)
++          if (e.dataTransfer.files.length > 0) void addFiles(e.dataTransfer.files)
++        }}
++      >
++        <p className="font-bold text-lg">Drag HEIC photos here, or</p>
++        <button type="button" onClick={() => inputRef.current?.click()} disabled={busy} className={BTN_RED + ' mt-3'}>
++          {busy ? 'Converting...' : 'Choose HEIC photos'}
++        </button>
++        <input
++          ref={inputRef}
++          type="file"
++          accept=".heic,.heif,image/heic,image/heif"
++          multiple
++          className="hidden"
++          onChange={(e) => {
++            if (e.target.files) void addFiles(e.target.files)
++            e.target.value = ''
++          }}
++        />
++        <p className={'mt-3 ' + MUTED}>
++          HEIC or HEIF, several at a time. Conversion happens in your browser and may take a few seconds per large photo.
++        </p>
++      </div>
++
++      {notice !== '' && <p className="mt-4 font-bold text-[#C8102E]">{notice}</p>}
++
++      {items.length > 0 && (
++        <section className="mt-6">
++          <div className="flex flex-wrap items-center justify-between gap-3">
++            <h2 className="text-xl font-bold">Your photos ({items.length})</h2>
++            {readyItems.length > 1 && (
++              <button type="button" onClick={downloadAll} className={BTN_NAVY}>
++                Download all ({readyItems.length})
++              </button>
++            )}
++          </div>
++          <div className="grid gap-4 md:grid-cols-2 mt-4">
++            {items.map((item) => (
++              <article key={item.id} className="bg-white border rounded-lg p-4 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
++                <div className="flex items-start justify-between gap-2">
++                  <p className="font-bold break-all">{item.name}</p>
++                  <button
++                    type="button"
++                    onClick={() => removeItem(item.id)}
++                    aria-label={'Remove ' + item.name}
++                    className="shrink-0 text-sm font-bold text-[#6B7280] hover:text-[#C8102E]"
++                  >
++                    Remove
++                  </button>
++                </div>
++                {item.url && (
++                  <img src={item.url} alt={item.name} className="mt-3 w-full max-h-56 object-contain bg-gray-100 dark:bg-[#0F2A44] rounded" />
++                )}
++                <p className={'mt-3 ' + MUTED}>Original HEIC: {formatBytes(item.originalSize)}</p>
++                {item.status === 'waiting' && <p className={'mt-1 ' + MUTED}>Waiting to convert...</p>}
++                {item.status === 'converting' && <p className={'mt-1 ' + MUTED}>Converting, this can take a few seconds...</p>}
++                {item.status === 'error' && <p className="mt-1 text-sm font-bold text-[#C8102E]">{item.error}</p>}
++                {item.status === 'done' && item.convertedSize !== null && (
++                  <>
++                    <p className="mt-1 text-sm">
++                      JPG: <strong>{formatBytes(item.convertedSize)}</strong>
++                    </p>
++                    <button type="button" onClick={() => void downloadItem(item)} className={BTN_RED + ' mt-3 px-4'}>
++                      Download JPG
++                    </button>
++                  </>
++                )}
++              </article>
++            ))}
++          </div>
++        </section>
++      )}
++    </ToolPage>
++  )
++}
+diff --git a/src/pages/ImageCompressor.tsx b/src/pages/ImageCompressor.tsx
+index 0ff01ed..e63e892 100644
+--- a/src/pages/ImageCompressor.tsx
++++ b/src/pages/ImageCompressor.tsx
+@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
+ import { Link } from 'react-router-dom'
+ import { SITE_URL } from '../data/site'
+ import { useSeo } from '../App'
++import { AppIcon, toolMetaByName } from './toolIcons'
+ 
+ type OutputFormat = 'original' | 'image/jpeg' | 'image/webp' | 'image/png'
+ 
+@@ -214,8 +215,13 @@ export default function ImageCompressor() {
+ 
+   return (
+     <div>
+-      <p className="text-xs font-bold tracking-wide text-[#C8102E]">FREE TOOL</p>
+-      <h1 className="font-serif text-3xl md:text-4xl font-black mt-2 leading-tight">Image Compressor</h1>
++      <div className="flex items-center gap-4">
++        {toolMetaByName('Image Compressor') && <AppIcon tool={toolMetaByName('Image Compressor')!} size={56} />}
++        <div>
++          <p className="text-xs font-bold tracking-wide text-[#C8102E]">FREE TOOL</p>
++          <h1 className="text-3xl md:text-4xl font-black mt-1 leading-tight">Image Compressor</h1>
++        </div>
++      </div>
+       <p className="text-[#6B7280] mt-3 leading-relaxed">
+         Shrink your JPG, PNG, and WebP images to smaller files without uploading them anywhere.
+         Pick a quality, set a maximum size, and download the result.
+diff --git a/src/pages/MoneyTools.tsx b/src/pages/MoneyTools.tsx
+new file mode 100644
+index 0000000..4eec412
+--- /dev/null
++++ b/src/pages/MoneyTools.tsx
+@@ -0,0 +1,1028 @@
++import { useMemo, useState, type ReactNode } from 'react'
++import { Link } from 'react-router-dom'
++import { SITE_URL, SITE_NAME } from '../data/site'
++import { useSeo } from '../App'
++import { AppIcon, toolMetaByName } from './toolIcons'
++
++const money = new Intl.NumberFormat('en-US', {
++  style: 'currency',
++  currency: 'USD',
++})
++
++function parseNumber(value: string): number {
++  const n = Number(value.replace(/[^0-9.]/g, ''))
++  return Number.isFinite(n) ? n : 0
++}
++
++const CARD =
++  'bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]'
++const LABEL = 'block text-sm font-bold text-[#0F2A44] dark:text-slate-100'
++const INPUT_WRAP =
++  'mt-1 flex items-center border rounded px-3 dark:border-[#24405E] focus-within:border-[#C8102E]'
++const INPUT = 'w-full bg-transparent px-2 py-2 outline-none'
++const HELP = 'text-xs text-[#6B7280] mt-1'
++const SELECT =
++  'mt-1 w-full border rounded px-3 py-2 bg-transparent outline-none dark:border-[#24405E] dark:bg-[#122840] focus:border-[#C8102E]'
++
++interface FieldProps {
++  id: string
++  label: string
++  value: string
++  onChange: (value: string) => void
++  prefix?: string
++  suffix?: string
++  help?: string
++}
++
++function Field({ id, label, value, onChange, prefix, suffix, help }: FieldProps) {
++  return (
++    <div>
++      <label htmlFor={id} className={LABEL}>
++        {label}
++      </label>
++      <div className={INPUT_WRAP}>
++        {prefix && <span className="text-[#6B7280]">{prefix}</span>}
++        <input
++          id={id}
++          inputMode="decimal"
++          value={value}
++          onChange={(e) => onChange(e.target.value)}
++          className={INPUT}
++          aria-describedby={help ? id + '-help' : undefined}
++        />
++        {suffix && <span className="text-[#6B7280]">{suffix}</span>}
++      </div>
++      {help && (
++        <p id={id + '-help'} className={HELP}>
++          {help}
++        </p>
++      )}
++    </div>
++  )
++}
++
++interface ResultCardProps {
++  label: string
++  value: string
++  sub?: string
++  hero?: boolean
++}
++
++function ResultCard({ label, value, sub, hero }: ResultCardProps) {
++  if (hero) {
++    return (
++      <div className="bg-[#0F2A44] text-white rounded-lg p-6 dark:bg-[#081524]">
++        <p className="text-sm font-bold tracking-wide text-slate-300">{label}</p>
++        <p className="text-3xl font-black mt-2">{value}</p>
++        {sub && <p className="mt-1 text-slate-300">{sub}</p>}
++      </div>
++    )
++  }
++  return (
++    <div className={CARD}>
++      <p className="text-sm font-bold tracking-wide text-[#6B7280]">{label}</p>
++      <p className="text-3xl font-black mt-2 text-[#0F2A44] dark:text-slate-100">
++        {value}
++      </p>
++      {sub && <p className="mt-1 text-[#6B7280]">{sub}</p>}
++    </div>
++  )
++}
++
++const RELATED = {
++  paycheck: {
++    name: 'Paycheck Calculator',
++    path: '/tools/paycheck-calculator',
++    description: 'Estimate your take-home pay after taxes, 401(k), and other deductions.',
++  },
++  tip: {
++    name: 'Tip Calculator',
++    path: '/tools/tip-calculator',
++    description: 'Work out the tip, the total, and what each person pays when splitting a bill.',
++  },
++  compound: {
++    name: 'Compound Interest Calculator',
++    path: '/tools/compound-interest-calculator',
++    description: 'See how savings grow with monthly contributions and compound interest.',
++  },
++  carLoan: {
++    name: 'Car Loan Calculator',
++    path: '/tools/car-loan-calculator',
++    description: 'Estimate your monthly car payment, total interest, and total cost.',
++  },
++  bmi: {
++    name: 'BMI Calculator',
++    path: '/tools/bmi-calculator',
++    description: 'Check your body mass index and the healthy weight range for your height.',
++  },
++  studentLoan: {
++    name: 'Student Loan Payoff Calculator',
++    path: '/tools/student-loan-payoff-calculator',
++    description: 'See your debt-free date and how extra payments can save you interest.',
++  },
++  mortgage: {
++    name: 'Mortgage Calculator',
++    path: '/tools/mortgage-calculator',
++    description: 'Estimate your monthly mortgage payment with taxes, insurance, HOA and PMI.',
++  },
++  imageCompressor: {
++    name: 'Image Compressor',
++    path: '/tools/image-compressor',
++    description: 'Shrink JPG, PNG and WebP images right in your browser.',
++  },
++} as const
++
++type ToolKey = keyof typeof RELATED
++
++interface ToolShellProps {
++  slug: string
++  name: string
++  seoDescription: string
++  intro: string
++  howTo: string[]
++  faqs: { question: string; answer: string }[]
++  related: ToolKey[]
++  disclaimer?: string
++  children: ReactNode
++}
++
++function ToolShell({
++  slug,
++  name,
++  seoDescription,
++  intro,
++  howTo,
++  faqs,
++  related,
++  disclaimer,
++  children,
++}: ToolShellProps) {
++  const pageUrl = SITE_URL + '/tools/' + slug
++  useSeo(name, seoDescription, {
++    canonical: pageUrl,
++    ogUrl: pageUrl,
++    ogType: 'website',
++    breadcrumbs: [
++      { name: 'Home', url: SITE_URL + '/' },
++      { name: 'Tools', url: SITE_URL + '/tools' },
++      { name, url: pageUrl },
++    ],
++  })
++  return (
++    <div>
++      <div className="flex items-center gap-4">
++        {toolMetaByName(name) && <AppIcon tool={toolMetaByName(name)!} size={56} />}
++        <div>
++          <p className="text-xs font-bold tracking-wide text-[#C8102E]">TOOLS</p>
++          <h1 className="text-3xl font-black mt-1">{name}</h1>
++        </div>
++      </div>
++      <p className="text-[#6B7280] mt-3 leading-relaxed">{intro}</p>
++      <p className="text-sm text-[#6B7280] mt-2">
++        Everything runs in your browser. Nothing you type is sent anywhere or
++        stored.
++      </p>
++
++      {children}
++
++      <section className="mt-8">
++        <h2 className="text-2xl font-bold">How to use this calculator</h2>
++        <div className={'mt-4 ' + CARD}>
++          <ol className="list-decimal pl-5 space-y-3 leading-relaxed">
++            {howTo.map((step) => (
++              <li key={step}>{step}</li>
++            ))}
++          </ol>
++        </div>
++      </section>
++
++      <section className="mt-8">
++        <h2 className="text-2xl font-bold">Frequently asked questions</h2>
++        <div className="mt-4 space-y-4">
++          {faqs.map((faq) => (
++            <div key={faq.question} className={CARD}>
++              <h3 className="font-bold text-[#0F2A44] dark:text-slate-100">
++                {faq.question}
++              </h3>
++              <p className="mt-2 leading-relaxed text-[#4B5563] dark:text-slate-300">
++                {faq.answer}
++              </p>
++            </div>
++          ))}
++        </div>
++      </section>
++
++      <section className="mt-8">
++        <h2 className="text-2xl font-bold">Related tools</h2>
++        <div className="mt-4 grid gap-4 md:grid-cols-3">
++          {related.map((key) => {
++            const tool = RELATED[key]
++            return (
++              <Link
++                key={tool.path}
++                to={tool.path}
++                className="block bg-white border rounded-lg p-5 shadow-sm hover:border-[#C8102E] dark:bg-[#122840] dark:border-[#24405E] dark:hover:border-[#C8102E]"
++              >
++                <h3 className="text-lg font-bold">{tool.name}</h3>
++                <p className="mt-2 text-sm text-[#4B5563] dark:text-slate-300">
++                  {tool.description}
++                </p>
++                <p className="mt-4 text-sm font-bold text-[#C8102E]">
++                  Use the tool &rarr;
++                </p>
++              </Link>
++            )
++          })}
++        </div>
++      </section>
++
++      <p className="mt-6 text-sm text-[#6B7280]">
++        {disclaimer ?? 'This calculator is for planning only. It is not financial advice.'}{' '}
++        | {SITE_NAME}
++      </p>
++    </div>
++  )
++}
++
++function BreakdownRow({ label, value, bold }: { label: string; value: string; bold?: boolean }) {
++  return (
++    <div
++      className={
++        'flex items-center justify-between gap-4 py-2 border-b border-gray-100 dark:border-[#24405E] last:border-0' +
++        (bold ? ' font-bold text-[#0F2A44] dark:text-slate-100' : '')
++      }
++    >
++      <span>{label}</span>
++      <span>{value}</span>
++    </div>
++  )
++}
++
++export function PaycheckCalculator() {
++  const [salaryInput, setSalaryInput] = useState('60000')
++  const [frequency, setFrequency] = useState('26')
++  const [federalInput, setFederalInput] = useState('12')
++  const [stateInput, setStateInput] = useState('5')
++  const [retirementInput, setRetirementInput] = useState('6')
++  const [otherInput, setOtherInput] = useState('0')
++
++  const salary = parseNumber(salaryInput)
++  const periods = Number(frequency) || 26
++  const gross = salary / periods
++  const federal = (gross * parseNumber(federalInput)) / 100
++  const state = (gross * parseNumber(stateInput)) / 100
++  const retirement = (gross * parseNumber(retirementInput)) / 100
++  const other = parseNumber(otherInput)
++  const totalDeductions = federal + state + retirement + other
++  const net = gross - totalDeductions
++  const annualNet = net * periods
++
++  return (
++    <ToolShell
++      slug="paycheck-calculator"
++      name="Paycheck Calculator"
++      seoDescription="Free paycheck calculator: estimate your take-home pay per paycheck and per year after federal tax, state tax, 401(k), and other deductions."
++      intro="Estimate how much of your salary actually lands in your bank account each payday. Enter your annual salary, how often you are paid, and your deduction percentages to see your gross pay, every deduction, and your net take-home pay."
++      howTo={[
++        'Enter your annual salary before taxes and deductions.',
++        'Choose how often you are paid: weekly, every two weeks, twice a month, or monthly.',
++        'Enter the percentages taken out for federal tax, state tax, and your 401(k). You can copy these from a recent pay stub.',
++        'Add any other flat deduction per paycheck, such as health insurance premiums.',
++        'Your net pay per paycheck and per year update instantly as you type.',
++      ]}
++      faqs={[
++        {
++          question: 'Why is my actual paycheck different from this estimate?',
++          answer:
++            'Real paychecks also reflect tax brackets, pre-tax benefits, garnishments, overtime, bonuses, and payroll taxes such as Social Security and Medicare. This calculator uses the flat percentages you enter, so treat the result as a planning estimate, not an exact payroll figure.',
++        },
++        {
++          question: 'What is the difference between biweekly and semimonthly pay?',
++          answer:
++            'Biweekly means you are paid every two weeks, which is 26 paychecks a year. Semimonthly means you are paid twice a month on set dates, which is 24 paychecks a year. Two months each year have an extra biweekly paycheck.',
++        },
++        {
++          question: 'How do I find my tax percentages?',
++          answer:
++            'Look at a recent pay stub. Divide the federal tax withheld by your gross pay for that period, then multiply by 100. Do the same for state tax. Those percentages give you a realistic starting point for this calculator.',
++        },
++      ]}
++      related={['compound', 'carLoan', 'studentLoan']}
++      disclaimer="Estimate only, not tax advice. The percentages are the ones you enter, so your real withholding will differ."
++    >
++      <div className={'mt-6 ' + CARD}>
++        <div className="grid gap-5 md:grid-cols-2">
++          <Field
++            id="paycheck-salary"
++            label="Annual salary"
++            value={salaryInput}
++            onChange={setSalaryInput}
++            prefix="$"
++            help="Your yearly pay before taxes and deductions."
++          />
++          <div>
++            <label htmlFor="paycheck-frequency" className={LABEL}>
++              Pay frequency
++            </label>
++            <select
++              id="paycheck-frequency"
++              value={frequency}
++              onChange={(e) => setFrequency(e.target.value)}
++              className={SELECT}
++            >
++              <option value="52">Weekly (52 paychecks)</option>
++              <option value="26">Biweekly (26 paychecks)</option>
++              <option value="24">Semimonthly (24 paychecks)</option>
++              <option value="12">Monthly (12 paychecks)</option>
++            </select>
++            <p className={HELP}>How often your employer pays you.</p>
++          </div>
++          <Field
++            id="paycheck-federal"
++            label="Federal tax"
++            value={federalInput}
++            onChange={setFederalInput}
++            suffix="%"
++            help="Percent of gross pay withheld for federal tax."
++          />
++          <Field
++            id="paycheck-state"
++            label="State tax"
++            value={stateInput}
++            onChange={setStateInput}
++            suffix="%"
++            help="Percent of gross pay withheld for state tax. Use 0 if your state has none."
++          />
++          <Field
++            id="paycheck-401k"
++            label="401(k) contribution"
++            value={retirementInput}
++            onChange={setRetirementInput}
++            suffix="%"
++            help="Percent of gross pay going into your 401(k)."
++          />
++          <Field
++            id="paycheck-other"
++            label="Other deductions per paycheck"
++            value={otherInput}
++            onChange={setOtherInput}
++            prefix="$"
++            help="Flat amount per paycheck, such as health insurance."
++          />
++        </div>
++      </div>
++
++      <div className="mt-6 grid gap-4 md:grid-cols-2">
++        <ResultCard
++          hero
++          label="NET PAY PER PAYCHECK"
++          value={money.format(net)}
++          sub={'Gross pay per paycheck: ' + money.format(gross)}
++        />
++        <ResultCard
++          label="ANNUAL TAKE-HOME PAY"
++          value={money.format(annualNet)}
++          sub={'Based on ' + periods + ' paychecks a year'}
++        />
++      </div>
++
++      <div className={'mt-4 ' + CARD}>
++        <h2 className="text-xl font-bold">Where each paycheck goes</h2>
++        <div className="mt-3">
++          <BreakdownRow label="Gross pay" value={money.format(gross)} />
++          <BreakdownRow label="Federal tax" value={'-' + money.format(federal)} />
++          <BreakdownRow label="State tax" value={'-' + money.format(state)} />
++          <BreakdownRow label="401(k) contribution" value={'-' + money.format(retirement)} />
++          <BreakdownRow label="Other deductions" value={'-' + money.format(other)} />
++          <BreakdownRow label="Net pay" value={money.format(net)} bold />
++        </div>
++        {net < 0 && (
++          <p className="mt-3 text-sm font-bold text-[#C8102E]" role="alert">
++            Your deductions are larger than your gross pay. Check the
++            percentages you entered.
++          </p>
++        )}
++      </div>
++    </ToolShell>
++  )
++}
++
++export function TipCalculator() {
++  const [billInput, setBillInput] = useState('60')
++  const [tipInput, setTipInput] = useState('20')
++  const [peopleInput, setPeopleInput] = useState('2')
++  const [roundUp, setRoundUp] = useState(false)
++
++  const bill = parseNumber(billInput)
++  const tipPercent = parseNumber(tipInput)
++  const people = Math.max(1, Math.floor(parseNumber(peopleInput)) || 1)
++
++  const rawTip = (bill * tipPercent) / 100
++  const total = roundUp ? Math.ceil(bill + rawTip) : bill + rawTip
++  const tip = total - bill
++  const perPerson = total / people
++  const tipPerPerson = tip / people
++
++  return (
++    <ToolShell
++      slug="tip-calculator"
++      name="Tip Calculator"
++      seoDescription="Free tip calculator: enter your bill, pick a tip percentage, and split the total evenly between everyone at the table."
++      intro="Work out the right tip in seconds. Enter your bill, tap a tip percentage or type your own, and see the tip amount, the total, and what each person pays when you split the check."
++      howTo={[
++        'Enter the bill amount before the tip.',
++        'Tap a preset tip percentage (15%, 18%, 20%, or 25%) or type your own.',
++        'Enter how many people are splitting the bill.',
++        'Turn on round up if you want the final total to be a whole dollar amount.',
++        'The tip, total, and per-person amounts update instantly.',
++      ]}
++      faqs={[
++        {
++          question: 'How much should you tip at a restaurant in the US?',
++          answer:
++            'A common range is 15% to 20% of the pre-tax bill for table service, with 20% widely treated as standard for good service. For excellent service many people tip 25%. Counter service and takeout usually get less, or nothing.',
++        },
++        {
++          question: 'Should you tip on the pre-tax or post-tax amount?',
++          answer:
++            'Most people tip on the pre-tax subtotal, but tipping on the post-tax total is also common and only adds a small amount. Either way is acceptable; this calculator tips on the bill amount you enter.',
++        },
++        {
++          question: 'What does round up the total do?',
++          answer:
++            'It raises the final total to the next whole dollar and adds the difference to the tip. That makes the amount easy to pay in cash or split, while the server gets a slightly bigger tip.',
++        },
++      ]}
++      related={['paycheck', 'bmi', 'imageCompressor']}
++    >
++      <div className={'mt-6 ' + CARD}>
++        <div className="grid gap-5 md:grid-cols-2">
++          <Field
++            id="tip-bill"
++            label="Bill amount"
++            value={billInput}
++            onChange={setBillInput}
++            prefix="$"
++            help="The total before tip."
++          />
++          <Field
++            id="tip-people"
++            label="Number of people"
++            value={peopleInput}
++            onChange={setPeopleInput}
++            help="How many people are splitting the bill."
++          />
++          <div>
++            <span className={LABEL}>Tip percentage</span>
++            <div className="mt-2 flex flex-wrap gap-2">
++              {[15, 18, 20, 25].map((preset) => {
++                const active = tipPercent === preset
++                return (
++                  <button
++                    key={preset}
++                    type="button"
++                    aria-pressed={active}
++                    onClick={() => setTipInput(String(preset))}
++                    className={
++                      'rounded px-4 py-2 font-bold border ' +
++                      (active
++                        ? 'bg-[#C8102E] text-white border-[#C8102E]'
++                        : 'bg-white text-[#0F2A44] border-gray-300 hover:border-[#C8102E] dark:bg-[#122840] dark:text-slate-100 dark:border-[#24405E]')
++                    }
++                  >
++                    {preset}%
++                  </button>
++                )
++              })}
++            </div>
++          </div>
++          <Field
++            id="tip-percent"
++            label="Custom tip percentage"
++            value={tipInput}
++            onChange={setTipInput}
++            suffix="%"
++            help="Or type any percentage you like."
++          />
++        </div>
++        <label className="mt-5 flex items-center gap-3 cursor-pointer">
++          <input
++            type="checkbox"
++            checked={roundUp}
++            onChange={(e) => setRoundUp(e.target.checked)}
++            className="h-5 w-5 accent-[#C8102E]"
++          />
++          <span className="font-bold text-[#0F2A44] dark:text-slate-100">
++            Round up the total to the next dollar
++          </span>
++        </label>
++      </div>
++
++      <div className="mt-6 grid gap-4 md:grid-cols-3">
++        <ResultCard label="TIP AMOUNT" value={money.format(tip)} sub={tipPercent + '% of the bill'} />
++        <ResultCard hero label="TOTAL" value={money.format(total)} sub="Bill plus tip" />
++        <ResultCard
++          label="PER PERSON"
++          value={money.format(perPerson)}
++          sub={
++            people === 1
++              ? 'One person pays the whole total'
++              : 'Split between ' + people + ' people, including ' + money.format(tipPerPerson) + ' tip each'
++          }
++        />
++      </div>
++    </ToolShell>
++  )
++}
++
++export function CompoundInterestCalculator() {
++  const [startingInput, setStartingInput] = useState('5000')
++  const [monthlyInput, setMonthlyInput] = useState('200')
++  const [rateInput, setRateInput] = useState('7')
++  const [yearsInput, setYearsInput] = useState('20')
++
++  const starting = parseNumber(startingInput)
++  const monthly = parseNumber(monthlyInput)
++  const rate = parseNumber(rateInput)
++  const years = Math.min(60, Math.max(0, Math.floor(parseNumber(yearsInput))))
++
++  const result = useMemo(() => {
++    const monthlyRate = rate / 100 / 12
++    let balance = starting
++    const rows: {
++      year: number
++      contributed: number
++      interest: number
++      balance: number
++    }[] = []
++    for (let year = 1; year <= years; year += 1) {
++      for (let month = 0; month < 12; month += 1) {
++        balance = balance * (1 + monthlyRate) + monthly
++      }
++      const contributed = starting + monthly * 12 * year
++      rows.push({
++        year,
++        contributed,
++        interest: balance - contributed,
++        balance,
++      })
++    }
++    const totalContributions = starting + monthly * 12 * years
++    return {
++      finalBalance: balance,
++      totalContributions,
++      interestEarned: balance - totalContributions,
++      rows,
++    }
++  }, [starting, monthly, rate, years])
++
++  return (
++    <ToolShell
++      slug="compound-interest-calculator"
++      name="Compound Interest Calculator"
++      seoDescription="Free compound interest calculator: see how your savings grow with a starting amount, monthly contributions, and monthly compounding over time."
++      intro="See how your money can grow when interest earns interest. Enter a starting amount, a monthly contribution, an annual interest rate, and how many years you will save, and watch the balance build year by year."
++      howTo={[
++        'Enter the amount you are starting with.',
++        'Enter how much you will add every month.',
++        'Enter the annual interest rate you expect to earn, such as a savings account APY or an average investment return.',
++        'Enter how many years you plan to save.',
++        'The final balance, total contributions, interest earned, and a year-by-year table update instantly. Interest is compounded monthly and contributions are added at the end of each month.',
++      ]}
++      faqs={[
++        {
++          question: 'What is compound interest?',
++          answer:
++            'Compound interest is interest earned on both your original money and the interest it has already earned. Over long periods this snowball effect can make your balance grow much faster than simple interest, where interest is only paid on the original amount.',
++        },
++        {
++          question: 'Why does starting early matter so much?',
++          answer:
++            'Because growth builds on itself, extra years at the end add far more than extra years at the start. Someone who starts saving at 25 can often end up ahead of someone who saves more per month but starts at 35, even with the same interest rate.',
++        },
++        {
++          question: 'Is the interest rate guaranteed?',
++          answer:
++            'No. Savings account rates change over time, and investment returns go up and down year to year. This calculator assumes a steady rate so you can compare plans. Your actual balance will differ.',
++        },
++      ]}
++      related={['paycheck', 'studentLoan', 'mortgage']}
++    >
++      <div className={'mt-6 ' + CARD}>
++        <div className="grid gap-5 md:grid-cols-2">
++          <Field
++            id="compound-starting"
++            label="Starting amount"
++            value={startingInput}
++            onChange={setStartingInput}
++            prefix="$"
++            help="Money you already have saved or invested."
++          />
++          <Field
++            id="compound-monthly"
++            label="Monthly contribution"
++            value={monthlyInput}
++            onChange={setMonthlyInput}
++            prefix="$"
++            help="Added at the end of each month."
++          />
++          <Field
++            id="compound-rate"
++            label="Annual interest rate"
++            value={rateInput}
++            onChange={setRateInput}
++            suffix="%"
++            help="Compounded monthly."
++          />
++          <Field
++            id="compound-years"
++            label="Years"
++            value={yearsInput}
++            onChange={setYearsInput}
++            help="How long the money stays invested, up to 60 years."
++          />
++        </div>
++      </div>
++
++      <div className="mt-6 grid gap-4 md:grid-cols-3">
++        <ResultCard
++          hero
++          label="FINAL BALANCE"
++          value={money.format(result.finalBalance)}
++          sub={'After ' + years + (years === 1 ? ' year' : ' years')}
++        />
++        <ResultCard
++          label="TOTAL CONTRIBUTIONS"
++          value={money.format(result.totalContributions)}
++          sub="Starting amount plus monthly deposits"
++        />
++        <ResultCard
++          label="INTEREST EARNED"
++          value={money.format(result.interestEarned)}
++          sub="Growth from compounding"
++        />
++      </div>
++
++      {result.rows.length > 0 && (
++        <section className="mt-8">
++          <h2 className="text-2xl font-bold">Growth year by year</h2>
++          <div className="mt-4 max-h-96 overflow-auto bg-white border rounded-lg shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
++            <table className="w-full text-left text-sm">
++              <thead>
++                <tr className="border-b border-gray-200 dark:border-[#24405E]">
++                  <th className="px-4 py-3 font-bold">Year</th>
++                  <th className="px-4 py-3 font-bold">You put in</th>
++                  <th className="px-4 py-3 font-bold">Interest earned</th>
++                  <th className="px-4 py-3 font-bold">Balance</th>
++                </tr>
++              </thead>
++              <tbody>
++                {result.rows.map((row) => (
++                  <tr
++                    key={row.year}
++                    className="border-b border-gray-100 dark:border-[#24405E] last:border-0"
++                  >
++                    <td className="px-4 py-2 font-bold">{row.year}</td>
++                    <td className="px-4 py-2">{money.format(row.contributed)}</td>
++                    <td className="px-4 py-2">{money.format(row.interest)}</td>
++                    <td className="px-4 py-2">{money.format(row.balance)}</td>
++                  </tr>
++                ))}
++              </tbody>
++            </table>
++          </div>
++        </section>
++      )}
++    </ToolShell>
++  )
++}
++
++export function CarLoanCalculator() {
++  const [priceInput, setPriceInput] = useState('30000')
++  const [downInput, setDownInput] = useState('5000')
++  const [tradeInput, setTradeInput] = useState('0')
++  const [taxInput, setTaxInput] = useState('7')
++  const [aprInput, setAprInput] = useState('7.5')
++  const [term, setTerm] = useState('60')
++
++  const price = parseNumber(priceInput)
++  const down = parseNumber(downInput)
++  const trade = parseNumber(tradeInput)
++  const taxRate = parseNumber(taxInput)
++  const apr = parseNumber(aprInput)
++  const months = Number(term) || 60
++
++  const taxable = Math.max(0, price - trade)
++  const salesTax = (taxable * taxRate) / 100
++  const financed = Math.max(0, price + salesTax - down - trade)
++  const monthlyRate = apr / 100 / 12
++  const monthlyPayment =
++    financed <= 0
++      ? 0
++      : monthlyRate > 0
++        ? (financed * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months))
++        : financed / months
++  const totalInterest = Math.max(0, monthlyPayment * months - financed)
++  const totalCost = price + salesTax + totalInterest
++
++  return (
++    <ToolShell
++      slug="car-loan-calculator"
++      name="Car Loan Calculator"
++      seoDescription="Free car loan calculator: estimate your monthly payment, amount financed, total interest, and total cost with down payment, trade-in, and sales tax."
++      intro="Estimate your monthly car payment before you visit the dealership. Enter the car price, your down payment and trade-in, sales tax, APR, and loan term to see how much you will finance and what the car will really cost."
++      howTo={[
++        'Enter the price of the car.',
++        'Enter your down payment and the value of your trade-in, if you have one.',
++        'Enter your state sales tax rate. Tax is calculated on the price minus your trade-in, which is how many states do it.',
++        'Enter the APR you expect and pick a loan term in months.',
++        'Your amount financed, monthly payment, total interest, and total cost update instantly.',
++      ]}
++      faqs={[
++        {
++          question: 'How does the loan term affect my payment?',
++          answer:
++            'A longer term lowers your monthly payment but means you pay interest for more months, so the total interest and total cost go up. A shorter term costs more each month but usually saves you a lot of interest overall.',
++        },
++        {
++          question: 'Does a trade-in reduce the sales tax?',
++          answer:
++            'In many states, yes: you only pay sales tax on the price minus your trade-in value. A few states tax the full price. This calculator subtracts the trade-in before tax, so check your state rules for an exact figure.',
++        },
++        {
++          question: 'What is not included in this estimate?',
++          answer:
++            'Registration, title and dealer fees, insurance, fuel, and maintenance are not included. Dealers may also add fees to the amount financed, which raises your payment. Ask for an itemized out-the-door price before you sign.',
++        },
++      ]}
++      related={['mortgage', 'paycheck', 'compound']}
++    >
++      <div className={'mt-6 ' + CARD}>
++        <div className="grid gap-5 md:grid-cols-2">
++          <Field
++            id="car-price"
++            label="Car price"
++            value={priceInput}
++            onChange={setPriceInput}
++            prefix="$"
++            help="The agreed price before tax and fees."
++          />
++          <Field
++            id="car-down"
++            label="Down payment"
++            value={downInput}
++            onChange={setDownInput}
++            prefix="$"
++            help="Cash you pay up front."
++          />
++          <Field
++            id="car-trade"
++            label="Trade-in value"
++            value={tradeInput}
++            onChange={setTradeInput}
++            prefix="$"
++            help="What the dealer gives you for your current car."
++          />
++          <Field
++            id="car-tax"
++            label="Sales tax"
++            value={taxInput}
++            onChange={setTaxInput}
++            suffix="%"
++            help="Your state and local sales tax rate."
++          />
++          <Field
++            id="car-apr"
++            label="APR"
++            value={aprInput}
++            onChange={setAprInput}
++            suffix="%"
++            help="The annual interest rate on the loan."
++          />
++          <div>
++            <label htmlFor="car-term" className={LABEL}>
++              Loan term
++            </label>
++            <select
++              id="car-term"
++              value={term}
++              onChange={(e) => setTerm(e.target.value)}
++              className={SELECT}
++            >
++              <option value="36">36 months (3 years)</option>
++              <option value="48">48 months (4 years)</option>
++              <option value="60">60 months (5 years)</option>
++              <option value="72">72 months (6 years)</option>
++              <option value="84">84 months (7 years)</option>
++            </select>
++            <p className={HELP}>Longer terms mean lower payments but more interest.</p>
++          </div>
++        </div>
++      </div>
++
++      <div className="mt-6 grid gap-4 md:grid-cols-2">
++        <ResultCard
++          hero
++          label="MONTHLY PAYMENT"
++          value={money.format(monthlyPayment)}
++          sub={'For ' + months + ' months at ' + apr + '% APR'}
++        />
++        <ResultCard
++          label="AMOUNT FINANCED"
++          value={money.format(financed)}
++          sub={'Includes ' + money.format(salesTax) + ' in sales tax'}
++        />
++        <ResultCard
++          label="TOTAL INTEREST"
++          value={money.format(totalInterest)}
++          sub="Interest paid over the life of the loan"
++        />
++        <ResultCard
++          label="TOTAL COST"
++          value={money.format(totalCost)}
++          sub="Car price plus sales tax plus interest"
++        />
++      </div>
++    </ToolShell>
++  )
++}
++
++export function BmiCalculator() {
++  const [unit, setUnit] = useState<'imperial' | 'metric'>('imperial')
++  const [feetInput, setFeetInput] = useState('5')
++  const [inchesInput, setInchesInput] = useState('9')
++  const [poundsInput, setPoundsInput] = useState('160')
++  const [cmInput, setCmInput] = useState('175')
++  const [kgInput, setKgInput] = useState('72')
++
++  const totalInches = parseNumber(feetInput) * 12 + parseNumber(inchesInput)
++  const pounds = parseNumber(poundsInput)
++  const meters = parseNumber(cmInput) / 100
++  const kg = parseNumber(kgInput)
++
++  const bmi =
++    unit === 'imperial'
++      ? totalInches > 0
++        ? (703 * pounds) / (totalInches * totalInches)
++        : 0
++      : meters > 0
++        ? kg / (meters * meters)
++        : 0
++
++  const category =
++    bmi <= 0
++      ? ''
++      : bmi < 18.5
++        ? 'Underweight'
++        : bmi < 25
++          ? 'Healthy weight'
++          : bmi < 30
++            ? 'Overweight'
++            : 'Obese'
++
++  const healthyRange =
++    unit === 'imperial'
++      ? totalInches > 0
++        ? Math.round((18.5 * totalInches * totalInches) / 703) +
++          ' to ' +
++          Math.round((24.9 * totalInches * totalInches) / 703) +
++          ' lb'
++        : ''
++      : meters > 0
++        ? (18.5 * meters * meters).toFixed(1) +
++          ' to ' +
++          (24.9 * meters * meters).toFixed(1) +
++          ' kg'
++        : ''
++
++  const unitButton = (value: 'imperial' | 'metric', label: string) => (
++    <button
++      type="button"
++      aria-pressed={unit === value}
++      onClick={() => setUnit(value)}
++      className={
++        'rounded px-4 py-2 font-bold border ' +
++        (unit === value
++          ? 'bg-[#C8102E] text-white border-[#C8102E]'
++          : 'bg-white text-[#0F2A44] border-gray-300 hover:border-[#C8102E] dark:bg-[#122840] dark:text-slate-100 dark:border-[#24405E]')
++      }
++    >
++      {label}
++    </button>
++  )
++
++  return (
++    <ToolShell
++      slug="bmi-calculator"
++      name="BMI Calculator"
++      seoDescription="Free BMI calculator: enter your height and weight in imperial or metric units to see your body mass index, category, and healthy weight range."
++      intro="Check your body mass index (BMI) in seconds. Enter your height and weight in feet and pounds or in centimeters and kilograms, and see your BMI, which category it falls in, and the healthy weight range for your height."
++      howTo={[
++        'Choose imperial (feet, inches, and pounds) or metric (centimeters and kilograms).',
++        'Enter your height.',
++        'Enter your weight.',
++        'Your BMI, category, and the healthy weight range for your height update instantly.',
++      ]}
++      faqs={[
++        {
++          question: 'What is BMI?',
++          answer:
++            'Body mass index is a simple number calculated from your height and weight. It is widely used as a first screening tool: below 18.5 is underweight, 18.5 to 24.9 is the healthy range, 25 to 29.9 is overweight, and 30 or above is obese.',
++        },
++        {
++          question: 'Is BMI accurate for everyone?',
++          answer:
++            'Not always. BMI does not tell muscle from fat, so athletes can score high while being very fit, and it can understate risk for older adults who have lost muscle. It also does not show where weight is carried. Treat it as a rough guide, not a diagnosis.',
++        },
++        {
++          question: 'What should I do with my result?',
++          answer:
++            'If your BMI falls outside the healthy range, or you have concerns about your weight or health, talk to your doctor. They can look at the full picture, including blood pressure, blood tests, and your medical history.',
++        },
++      ]}
++      related={['tip', 'paycheck', 'imageCompressor']}
++      disclaimer="General information only, not medical advice. Talk to your doctor about your health."
++    >
++      <div className={'mt-6 ' + CARD}>
++        <span className={LABEL}>Units</span>
++        <div className="mt-2 flex flex-wrap gap-2">
++          {unitButton('imperial', 'Imperial (ft, lb)')}
++          {unitButton('metric', 'Metric (cm, kg)')}
++        </div>
++        {unit === 'imperial' ? (
++          <div className="mt-5 grid gap-5 md:grid-cols-3">
++            <Field
++              id="bmi-feet"
++              label="Height (feet)"
++              value={feetInput}
++              onChange={setFeetInput}
++              suffix="ft"
++            />
++            <Field
++              id="bmi-inches"
++              label="Height (inches)"
++              value={inchesInput}
++              onChange={setInchesInput}
++              suffix="in"
++              help="The inches part of your height, 0 to 11."
++            />
++            <Field
++              id="bmi-pounds"
++              label="Weight"
++              value={poundsInput}
++              onChange={setPoundsInput}
++              suffix="lb"
++            />
++          </div>
++        ) : (
++          <div className="mt-5 grid gap-5 md:grid-cols-2">
++            <Field
++              id="bmi-cm"
++              label="Height"
++              value={cmInput}
++              onChange={setCmInput}
++              suffix="cm"
++            />
++            <Field
++              id="bmi-kg"
++              label="Weight"
++              value={kgInput}
++              onChange={setKgInput}
++              suffix="kg"
++            />
++          </div>
++        )}
++      </div>
++
++      {bmi > 0 ? (
++        <div className="mt-6 grid gap-4 md:grid-cols-2">
++          <ResultCard
++            hero
++            label="YOUR BMI"
++            value={bmi.toFixed(1)}
++            sub={'Category: ' + category}
++          />
++          <ResultCard
++            label="HEALTHY WEIGHT RANGE"
++            value={healthyRange}
++            sub="For your height, based on a BMI of 18.5 to 24.9"
++          />
++        </div>
++      ) : (
++        <p className="mt-6 text-[#6B7280]">
++          Enter your height and weight to see your BMI.
++        </p>
++      )}
++
++      <div className={'mt-4 ' + CARD}>
++        <h2 className="text-xl font-bold">BMI categories</h2>
++        <div className="mt-3">
++          <BreakdownRow label="Underweight" value="Below 18.5" bold={category === 'Underweight'} />
++          <BreakdownRow label="Healthy weight" value="18.5 to 24.9" bold={category === 'Healthy weight'} />
++          <BreakdownRow label="Overweight" value="25 to 29.9" bold={category === 'Overweight'} />
++          <BreakdownRow label="Obese" value="30 or above" bold={category === 'Obese'} />
++        </div>
++      </div>
++    </ToolShell>
++  )
++}
+diff --git a/src/pages/StudentLoanCalculator.tsx b/src/pages/StudentLoanCalculator.tsx
+index c1689b8..e099d14 100644
+--- a/src/pages/StudentLoanCalculator.tsx
++++ b/src/pages/StudentLoanCalculator.tsx
+@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
+ import { Link } from 'react-router-dom'
+ import { SITE_URL, SITE_NAME } from '../data/site'
+ import { useSeo } from '../App'
++import { AppIcon, toolMetaByName } from './toolIcons'
+ 
+ const PAGE_URL = SITE_URL + '/tools/student-loan-payoff-calculator'
+ 
+@@ -126,8 +127,13 @@ export default function StudentLoanCalculator() {
+ 
+   return (
+     <div>
+-      <p className="text-xs font-bold tracking-wide text-[#C8102E]">TOOLS</p>
+-      <h1 className="text-3xl font-black mt-2">Student Loan Payoff Calculator</h1>
++      <div className="flex items-center gap-4">
++        {toolMetaByName('Student Loan Payoff Calculator') && <AppIcon tool={toolMetaByName('Student Loan Payoff Calculator')!} size={56} />}
++        <div>
++          <p className="text-xs font-bold tracking-wide text-[#C8102E]">TOOLS</p>
++          <h1 className="text-3xl font-black mt-1">Student Loan Payoff Calculator</h1>
++        </div>
++      </div>
+       <p className="text-[#6B7280] mt-3 leading-relaxed">
+         See exactly when your student loan will be paid off, how much interest
+         you will pay, and how much an extra monthly payment can save you. All
+diff --git a/src/pages/Tools.tsx b/src/pages/Tools.tsx
+index 11ad691..49b1faf 100644
+--- a/src/pages/Tools.tsx
++++ b/src/pages/Tools.tsx
+@@ -1,56 +1,21 @@
++import { useState } from 'react'
+ import { Link } from 'react-router-dom'
+ import { SITE_URL } from '../data/site'
+ import { useSeo } from '../App'
++import { TOOL_META, AppIcon } from './toolIcons'
++import type { ToolCategory } from './toolIcons'
+ 
+ const PAGE_URL = SITE_URL + '/tools'
+ 
+-const ICON_CLASS = 'h-7 w-7 text-white'
+-
+-const TOOLS = [
+-  {
+-    name: 'Student Loan Payoff Calculator',
+-    path: '/tools/student-loan-payoff-calculator',
+-    description: 'See your debt-free date and total interest, and how much extra monthly payments can save you.',
+-    icon: (
+-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={ICON_CLASS} aria-hidden="true">
+-        <rect x="4" y="2" width="16" height="20" rx="2" />
+-        <line x1="8" x2="16" y1="6" y2="6" />
+-        <line x1="16" y1="14" x2="16" y2="18" />
+-        <path d="M8 10h.01" />
+-        <path d="M12 10h.01" />
+-        <path d="M16 10h.01" />
+-        <path d="M8 14h.01" />
+-        <path d="M12 14h.01" />
+-      </svg>
+-    ),
+-  },
+-  {
+-    name: 'Mortgage Calculator',
+-    path: '/tools/mortgage-calculator',
+-    description: 'Estimate your monthly payment with taxes, insurance, HOA and PMI, plus total interest and payoff date.',
+-    icon: (
+-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={ICON_CLASS} aria-hidden="true">
+-        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+-        <polyline points="9 22 9 12 15 12 15 22" />
+-      </svg>
+-    ),
+-  },
+-  {
+-    name: 'Image Compressor',
+-    path: '/tools/image-compressor',
+-    description: 'Shrink JPG, PNG and WebP images right in your browser. Your files never leave your device.',
+-    icon: (
+-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={ICON_CLASS} aria-hidden="true">
+-        <rect x="3" y="3" width="18" height="18" rx="2" />
+-        <circle cx="9" cy="9" r="2" />
+-        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+-      </svg>
+-    ),
+-  },
++const CATEGORIES: { name: ToolCategory; blurb: string }[] = [
++  { name: 'Money', blurb: 'Loans, paychecks, tips and savings, worked out in seconds.' },
++  { name: 'Everyday', blurb: 'Quick answers for health, words, dates, units and passwords.' },
++  { name: 'Image and Files', blurb: 'Shrink, resize and convert photos without uploading them.' },
+ ]
+ 
+ export default function Tools() {
+-  useSeo('Free Tools', 'Free tools from The Newsroom Daily: pay off student loans faster, estimate a mortgage payment, and compress images in your browser.', {
++  const [openCategory, setOpenCategory] = useState<ToolCategory | null>(null)
++  useSeo('Free Tools', 'Free tools from The Newsroom Daily: paycheck, tip, mortgage, car loan and BMI calculators, a word counter, unit converter, password and QR code generators, and image tools, all in your browser.', {
+     canonical: PAGE_URL,
+     ogUrl: PAGE_URL,
+     ogType: 'website',
+@@ -61,18 +26,98 @@ export default function Tools() {
+   })
+   return (
+     <div>
+-      <h1 className="font-serif text-3xl md:text-4xl font-black">Free Tools</h1>
+-      <p className="mt-3 text-[#4B5563] dark:text-slate-300">Simple, free tools that run entirely in your browser. No sign-up, no downloads.</p>
+-      <div className="mt-8 grid gap-4 md:grid-cols-3">
+-        {TOOLS.map((tool) => (
+-          <Link key={tool.path} to={tool.path} className="block bg-white border rounded-lg p-5 shadow-sm hover:border-[#C8102E] dark:bg-[#122840] dark:border-[#24405E] dark:hover:border-[#C8102E]">
+-            <span className="flex h-14 w-14 items-center justify-center rounded-lg bg-[#0F2A44] dark:bg-[#C8102E]">{tool.icon}</span>
+-            <h2 className="mt-4 font-serif text-xl font-bold">{tool.name}</h2>
+-            <p className="mt-2 text-sm text-[#4B5563] dark:text-slate-300">{tool.description}</p>
+-            <p className="mt-4 text-sm font-bold text-[#C8102E]">Use the tool &rarr;</p>
+-          </Link>
+-        ))}
++      <h1 className="text-3xl md:text-4xl font-black">Free Tools</h1>
++      <p className="mt-3 text-[#4B5563] dark:text-slate-300">Simple, free tools that run entirely in your browser. No sign-up, no downloads. Tap an app to open it.</p>
++
++      <div
++        className="mt-8 overflow-hidden rounded-[2rem] px-3 py-6 shadow-xl ring-1 ring-black/20 sm:px-8 sm:py-8"
++        style={{
++          background:
++            'radial-gradient(120% 90% at 15% 0%, rgba(56,189,248,.45) 0%, rgba(56,189,248,0) 55%), radial-gradient(110% 90% at 90% 100%, rgba(200,16,46,.35) 0%, rgba(200,16,46,0) 55%), linear-gradient(160deg,#0B2440 0%,#0F2A44 45%,#123B63 100%)',
++        }}
++      >
++        <div className="mb-7 flex items-center justify-between rounded-3xl bg-white/10 px-5 py-4 text-white ring-1 ring-white/15 backdrop-blur">
++          <div>
++            <p className="text-lg font-extrabold leading-tight">The Newsroom Daily</p>
++            <p className="text-sm text-white/75">15 free apps, right in your browser</p>
++          </div>
++          <span className="hidden shrink-0 rounded-full bg-[#C8102E] px-3 py-1 text-xs font-bold uppercase tracking-wide sm:block">Free</span>
++        </div>
++
++        <nav aria-label="Free tools" className="grid grid-cols-3 gap-x-1 gap-y-6 sm:grid-cols-5 sm:gap-x-4">
++          {TOOL_META.map((tool) => (
++            <Link
++              key={tool.slug}
++              to={'/tools/' + tool.slug}
++              aria-label={tool.name + ': ' + tool.description}
++              title={tool.name}
++              className="group flex flex-col items-center gap-2 rounded-2xl px-1 py-1 outline-none transition-transform duration-150 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-white active:scale-95"
++            >
++              <AppIcon tool={tool} size={62} />
++              <span
++                className="flex h-8 w-full max-w-[7.5rem] items-start justify-center text-center text-[11.5px] font-medium leading-[1.35] tracking-[-0.02em] text-white sm:h-10 sm:max-w-[8.5rem] sm:text-[13px] sm:tracking-normal"
++                style={{ textShadow: '0 1px 3px rgba(0,0,0,.55)', textWrap: 'balance' }}
++              >
++                {tool.shortName}
++              </span>
++            </Link>
++          ))}
++        </nav>
++
++        <div className="mx-auto mt-8 h-1.5 w-32 rounded-full bg-white/50" aria-hidden="true" />
+       </div>
++
++      <div className="mt-10 space-y-3">
++      {CATEGORIES.map((category) => {
++        const tools = TOOL_META.filter((tool) => tool.category === category.name)
++        const open = openCategory === category.name
++        const panelId = 'tools-category-' + category.name.toLowerCase().replace(/[^a-z]+/g, '-')
++        return (
++        <section key={category.name} aria-label={category.name + ' tools'} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/90 dark:bg-slate-800/70 dark:ring-slate-700">
++          <h3>
++            <button
++              type="button"
++              aria-expanded={open}
++              aria-controls={panelId}
++              onClick={() => setOpenCategory(open ? null : category.name)}
++              className="flex w-full items-center gap-3 px-5 py-5 text-left outline-none transition duration-150 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8102E] dark:hover:bg-slate-800 sm:py-4"
++            >
++              <span className="min-w-0 flex-1">
++                <span className="block text-xl font-extrabold text-[#0F2A44] dark:text-slate-100 sm:text-lg">{category.name}</span>
++                <span className="mt-0.5 hidden text-sm text-[#4B5563] dark:text-slate-300 sm:block">{category.blurb}</span>
++              </span>
++              <span className="hidden shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-[#4B5563] dark:bg-slate-700 dark:text-slate-200 sm:block">{tools.length} tools</span>
++              <span aria-hidden="true" className={'shrink-0 text-[#C8102E] transition-transform duration-200 ' + (open ? 'rotate-180' : '')}>
++                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
++              </span>
++            </button>
++          </h3>
++          <div id={panelId} className={'grid transition-[grid-template-rows] duration-300 ease-in-out ' + (open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
++            <div className="min-h-0 overflow-hidden">
++          <ul className="grid gap-3 px-4 pb-4 sm:grid-cols-2">
++            {tools.map((tool) => (
++              <li key={tool.slug}>
++                <Link
++                  to={'/tools/' + tool.slug}
++                  className="group flex h-full items-start gap-3.5 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/90 outline-none transition duration-150 hover:-translate-y-0.5 hover:shadow-md hover:ring-slate-300 focus-visible:ring-2 focus-visible:ring-[#C8102E] dark:bg-slate-800/70 dark:ring-slate-700 dark:hover:ring-slate-600"
++                >
++                  <AppIcon tool={tool} size={42} />
++                  <span className="min-w-0 flex-1">
++                    <span className="block font-bold leading-snug text-[#0F2A44] group-hover:underline group-hover:underline-offset-2 dark:text-slate-100">{tool.name}</span>
++                    <span className="mt-1 block text-sm leading-relaxed text-[#4B5563] dark:text-slate-300">{tool.description}</span>
++                  </span>
++                  <span aria-hidden="true" className="mt-1 shrink-0 font-bold text-[#C8102E] transition-transform duration-150 group-hover:translate-x-0.5">&rarr;</span>
++                </Link>
++              </li>
++            ))}
++          </ul>
++            </div>
++          </div>
++        </section>
++        )
++      })}
++      </div>
++
+       <p className="mt-8"><Link to="/" className="text-[#C8102E] underline">&larr; Back to home</Link></p>
+     </div>
+   )
+diff --git a/src/pages/toolIcons.tsx b/src/pages/toolIcons.tsx
+new file mode 100644
+index 0000000..badbbc9
+--- /dev/null
++++ b/src/pages/toolIcons.tsx
+@@ -0,0 +1,195 @@
++import type { ReactNode } from 'react'
++
++export type ToolCategory = 'Money' | 'Everyday' | 'Image and Files'
++
++export interface ToolMeta {
++  slug: string
++  name: string
++  shortName: string
++  description: string
++  category: ToolCategory
++  gradient: string
++  glyph: ReactNode
++}
++
++const G = 'h-[56%] w-[56%]'
++
++function glyph(children: ReactNode, filled = false) {
++  return (
++    <svg
++      viewBox="0 0 24 24"
++      fill={filled ? 'currentColor' : 'none'}
++      stroke="currentColor"
++      strokeWidth="2"
++      strokeLinecap="round"
++      strokeLinejoin="round"
++      className={G}
++      aria-hidden="true"
++    >
++      {children}
++    </svg>
++  )
++}
++
++export const TOOL_META: ToolMeta[] = [
++  {
++    slug: 'student-loan-payoff-calculator',
++    name: 'Student Loan Payoff Calculator',
++    shortName: 'Student Loan Calculator',
++    description: 'See your debt-free date and total interest, and how much extra monthly payments can save you.',
++    category: 'Money',
++    gradient: 'linear-gradient(145deg,#6366F1,#8B5CF6)',
++    glyph: glyph(<><path d="M22 9 12 4 2 9l10 5 10-5z" /><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5" /><path d="M22 9v5" /></>),
++  },
++  {
++    slug: 'mortgage-calculator',
++    name: 'Mortgage Calculator',
++    shortName: 'Mortgage Calculator',
++    description: 'Estimate your monthly payment with taxes, insurance, HOA and PMI, plus total interest and payoff date.',
++    category: 'Money',
++    gradient: 'linear-gradient(145deg,#1D4ED8,#38BDF8)',
++    glyph: glyph(<><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22v-8h6v8" /></>),
++  },
++  {
++    slug: 'image-compressor',
++    name: 'Image Compressor',
++    shortName: 'Image Compress',
++    description: 'Shrink JPG, PNG and WebP images right in your browser. Your files never leave your device.',
++    category: 'Image and Files',
++    gradient: 'linear-gradient(145deg,#F59E0B,#F97316)',
++    glyph: glyph(<><rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="9" cy="9" r="2" /><path d="m21 15-4.5-4.5L6 21" /></>),
++  },
++  {
++    slug: 'paycheck-calculator',
++    name: 'Paycheck Calculator',
++    shortName: 'Paycheck Calculator',
++    description: 'Estimate your take-home pay after taxes, 401(k) and deductions, per paycheck and per year.',
++    category: 'Money',
++    gradient: 'linear-gradient(145deg,#059669,#34D399)',
++    glyph: glyph(<><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /><path d="M6 12h.01M18 12h.01" /></>),
++  },
++  {
++    slug: 'tip-calculator',
++    name: 'Tip Calculator',
++    shortName: 'Tip Calculator',
++    description: "Work out the tip, total bill and each person's share in seconds.",
++    category: 'Money',
++    gradient: 'linear-gradient(145deg,#EC4899,#F43F5E)',
++    glyph: glyph(<><path d="M19 5 5 19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></>),
++  },
++  {
++    slug: 'compound-interest-calculator',
++    name: 'Compound Interest Calculator',
++    shortName: 'Compound Interest Calculator',
++    description: 'See how savings grow with monthly contributions and compound interest.',
++    category: 'Money',
++    gradient: 'linear-gradient(145deg,#2563EB,#7C3AED)',
++    glyph: glyph(<><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></>),
++  },
++  {
++    slug: 'car-loan-calculator',
++    name: 'Car Loan Calculator',
++    shortName: 'Car Loan Calculator',
++    description: 'Estimate your monthly car payment with trade-in, sales tax and APR.',
++    category: 'Money',
++    gradient: 'linear-gradient(145deg,#0F766E,#2DD4BF)',
++    glyph: glyph(<><path d="M5 11l1.6-4.6A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.4L19 11" /><path d="M3 17v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /><path d="M9 17h6" /></>),
++  },
++  {
++    slug: 'bmi-calculator',
++    name: 'BMI Calculator',
++    shortName: 'BMI Calculator',
++    description: 'Check your body mass index and healthy weight range in seconds.',
++    category: 'Everyday',
++    gradient: 'linear-gradient(145deg,#E11D48,#FB7185)',
++    glyph: glyph(<><path d="M12 20.5s-7.5-4.7-9.7-9.3A5.4 5.4 0 0 1 12 6.4a5.4 5.4 0 0 1 9.7 4.8C19.5 15.8 12 20.5 12 20.5z" /><path d="M4 12h4l1.5-2.5L12 14l1.5-2H20" /></>),
++  },
++  {
++    slug: 'word-counter',
++    name: 'Word Counter',
++    shortName: 'Word Counter',
++    description: 'Count words, characters and reading time instantly.',
++    category: 'Everyday',
++    gradient: 'linear-gradient(145deg,#7C3AED,#C084FC)',
++    glyph: glyph(<><path d="M4 6V4h16v2" /><path d="M12 4v16" /><path d="M9 20h6" /></>),
++  },
++  {
++    slug: 'age-calculator',
++    name: 'Age Calculator',
++    shortName: 'Age Calculator',
++    description: 'Your exact age, days lived and next birthday countdown.',
++    category: 'Everyday',
++    gradient: 'linear-gradient(145deg,#D97706,#FBBF24)',
++    glyph: glyph(<><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M16 3v4M8 3v4M3 11h18" /><path d="M8 15h.01M12 15h.01M16 15h.01" /></>),
++  },
++  {
++    slug: 'unit-converter',
++    name: 'Unit Converter',
++    shortName: 'Unit Converter',
++    description: 'Convert length, temperature, weight and volume instantly.',
++    category: 'Everyday',
++    gradient: 'linear-gradient(145deg,#0891B2,#22D3EE)',
++    glyph: glyph(<><path d="M8 3 4 7l4 4" /><path d="M4 7h16" /><path d="m16 21 4-4-4-4" /><path d="M20 17H4" /></>),
++  },
++  {
++    slug: 'password-generator',
++    name: 'Password Generator',
++    shortName: 'Password Generator',
++    description: 'Create strong random passwords safely in your browser.',
++    category: 'Everyday',
++    gradient: 'linear-gradient(145deg,#1F2937,#4B5563)',
++    glyph: glyph(<><rect x="4" y="11" width="16" height="10" rx="3" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none" /></>),
++  },
++  {
++    slug: 'qr-code-generator',
++    name: 'QR Code Generator',
++    shortName: 'QR Code Generator',
++    description: 'Turn any link or text into a downloadable QR code.',
++    category: 'Everyday',
++    gradient: 'linear-gradient(145deg,#FFFFFF,#E5E7EB)',
++    glyph: glyph(<><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18.5 18.5H21V21h-2.5z" /></>),
++  },
++  {
++    slug: 'image-resizer',
++    name: 'Image Resizer',
++    shortName: 'Image Resizer',
++    description: 'Resize photos to exact pixels, right in your browser.',
++    category: 'Image and Files',
++    gradient: 'linear-gradient(145deg,#9333EA,#DB2777)',
++    glyph: glyph(<><path d="M15 3h6v6" /><path d="m21 3-7.5 7.5" /><path d="M9 21H3v-6" /><path d="m3 21 7.5-7.5" /></>),
++  },
++  {
++    slug: 'heic-to-jpg-converter',
++    name: 'HEIC to JPG Converter',
++    shortName: 'HEIC to JPG Converter',
++    description: 'Convert iPhone HEIC photos to JPG in your browser.',
++    category: 'Image and Files',
++    gradient: 'linear-gradient(145deg,#16A34A,#84CC16)',
++    glyph: glyph(<><rect x="7" y="3" width="14" height="14" rx="3" /><path d="M3 11v8a2 2 0 0 0 2 2h8" /><circle cx="11.5" cy="8" r="1.4" /><path d="m21 14-3.5-3.5L11 17" /></>),
++  },
++]
++
++export function toolMetaByName(name: string): ToolMeta | undefined {
++  return TOOL_META.find((t) => t.name === name)
++}
++
++export function AppIcon({ tool, size = 64 }: { tool: ToolMeta; size?: number }) {
++  const dark = tool.slug === 'qr-code-generator'
++  return (
++    <span
++      aria-hidden="true"
++      className="flex shrink-0 items-center justify-center"
++      style={{
++        width: size,
++        height: size,
++        borderRadius: Math.round(size * 0.26),
++        background: tool.gradient,
++        color: dark ? '#111827' : '#FFFFFF',
++        boxShadow:
++          'inset 0 1px 1px rgba(255,255,255,.45), inset 0 -8px 14px rgba(0,0,0,.14), 0 6px 14px rgba(2,12,27,.35)',
++      }}
++    >
++      {tool.glyph}
++    </span>
++  )
++}
