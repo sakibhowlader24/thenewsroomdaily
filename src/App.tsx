@@ -273,7 +273,7 @@ function RelatedArticles({ a }: { a: PublicArticle }) {
           </nav>
           {searchOpen && (<form className="hidden md:flex gap-0 pb-4" role="search" action="/search" method="get">
             <SearchBox />
-            <button className="bg-[#C8102E] text-white font-bold px-4 rounded-r">Search</button>
+          
           </form>)}
           {searchOpen && (
             <div className="md:hidden pb-4">
