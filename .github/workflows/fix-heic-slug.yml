@@ -1,0 +1,24 @@
+name: Fix HEIC slug (temporary)
+on:
+  push:
+    branches: [tools-daily-use]
+    paths: [.github/workflows/fix-heic-slug.yml]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tools-daily-use
+      - run: |
+          set -eux
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sed -i 's|tools/heic-to-jpg</loc>|tools/heic-to-jpg-converter</loc>|' public/sitemap.xml
+          grep 'heic' public/sitemap.xml
+          rm .github/workflows/fix-heic-slug.yml
+          git add -A
+          git commit -m "Fix HEIC tool URL in sitemap"
+          git push origin HEAD:tools-daily-use
