@@ -1,0 +1,38 @@
+name: Apply tools patch (temporary)
+on:
+  push:
+    branches: [tools-daily-use]
+    paths: [tools-daily-use.patch]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tools-daily-use
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Apply patch, build, commit and push
+        run: |
+          set -eux
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git apply --stat tools-daily-use.patch
+          git apply --index tools-daily-use.patch || git apply --3way --index tools-daily-use.patch
+          rm tools-daily-use.patch .github/workflows/apply-tools-patch.yml
+          git add -A
+          git status --short
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          npm run build
+          npm run verify:prerender
+          git checkout -- package.json package-lock.json || true
+          git add -A
+          git status --short
+          git diff --cached --stat
+          git commit -m "Add 12 daily-use tools with app grid design and category accordion"
+          git push origin HEAD:tools-daily-use
