@@ -13,7 +13,7 @@ import {
   ALL_CATEGORY_SLUGS,
   type PublicArticle,
 } from './lib/supabase'; import { CookieConsent } from './lib/CookieConsent.tsx'
-import { AppIcon, toolMetaByName } from './pages/toolIcons'
+import { AppShell } from './pages/appShell'
 import { SearchBox, ShareButtons, ReadingProgressBar, BookmarkButton, useBookmarks, buildToc, blockAnchorId, searchArticles, renderRichText } from './lib/reader'
 import { FontSizeControl, ListenControl, PrintButton, ArticleFeedback, ReportCorrectionForm, NewsletterForm, MostReadList, getSavedFontSize, ARTICLE_FONT_SIZE_PX, FONT_SIZE_KEY, type ArticleFontSize } from './lib/reader-features'
 const Admin = lazy(() => import('./pages/Admin'))
@@ -664,10 +664,23 @@ function MortgageCalculatorPage() {
   ]
 
   return (
-    <div>
-      <div className="flex items-center gap-4">{toolMetaByName('Mortgage Calculator') && <AppIcon tool={toolMetaByName('Mortgage Calculator')!} size={56} />}<h1 className="text-3xl font-black">Mortgage Calculator</h1></div>
-      <p className="text-[#6B7280] mt-2">Work out your monthly mortgage payment, total interest, and payoff date. Enter your numbers below and the results update instantly. Everything runs in your browser, nothing is sent anywhere.</p>
-      <div className="grid gap-6 md:grid-cols-2 mt-6">
+    <AppShell
+      name="Mortgage Calculator"
+      intro="Work out your monthly mortgage payment, total interest, and payoff date. Enter your numbers below and the results update instantly. Everything runs in your browser, nothing is sent anywhere."
+      howTo={[
+        'Enter the home price and your down payment, as an amount or a percentage.',
+        'Enter the interest rate and loan term.',
+        'Add property tax, homeowners insurance, HOA dues, and PMI if they apply.',
+        'Your monthly payment, total interest, payoff date, and year-by-year breakdown update instantly.',
+      ]}
+      related={[
+        { name: 'Car Loan Calculator', path: '/tools/car-loan-calculator', description: 'Estimate your monthly car payment, total interest, and total cost.' },
+        { name: 'Paycheck Calculator', path: '/tools/paycheck-calculator', description: 'Estimate your take-home pay after taxes, 401(k), and other deductions.' },
+        { name: 'Student Loan Payoff Calculator', path: '/tools/student-loan-payoff-calculator', description: 'See your debt-free date and how extra payments can save you interest.' },
+      ]}
+      disclaimer="This is an estimate, not financial advice. Property tax, insurance, HOA dues and PMI can change over time, and your lender's actual payment may differ."
+    >
+      <div className="grid gap-6 md:grid-cols-2">
         <div className="space-y-4 bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
           <MoneyField label="Home price" value={homePrice} onChange={setHomePrice} />
           <div>
@@ -766,8 +779,7 @@ function MortgageCalculatorPage() {
           </div>
         </section>
       )}
-      <p className="mt-8"><Link to="/" className="text-[#C8102E] underline">&larr; Back to home</Link></p>
-    </div>
+    </AppShell>
   )
 }
 

@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { SITE_URL } from '../data/site'
 import { useSeo } from '../App'
-import { AppIcon, toolMetaByName } from './toolIcons'
+import { AppShell } from './appShell'
 
 type OutputFormat = 'original' | 'image/jpeg' | 'image/webp' | 'image/png'
 
@@ -214,22 +213,25 @@ export default function ImageCompressor() {
   const readyCount = items.filter((i) => i.compressedUrl).length
 
   return (
-    <div>
-      <div className="flex items-center gap-4">
-        {toolMetaByName('Image Compressor') && <AppIcon tool={toolMetaByName('Image Compressor')!} size={56} />}
-        <div>
-          <p className="text-xs font-bold tracking-wide text-[#C8102E]">FREE TOOL</p>
-          <h1 className="text-3xl md:text-4xl font-black mt-1 leading-tight">Image Compressor</h1>
-        </div>
-      </div>
-      <p className="text-[#6B7280] mt-3 leading-relaxed">
-        Shrink your JPG, PNG, and WebP images to smaller files without uploading them anywhere.
-        Pick a quality, set a maximum size, and download the result.
-      </p>
-
+    <AppShell
+      name="Image Compressor"
+      intro="Shrink your JPG, PNG, and WebP images to smaller files without uploading them anywhere. Pick a quality, set a maximum size, and download the result."
+      howTo={[
+        'Add your images, then choose a quality and a maximum width or height.',
+        'The tool compresses each image. Smaller images load faster on your site and are easier to share by email or chat.',
+        'WebP is a good default when you want the smallest file. JPEG is best for photos. PNG is best when you need sharp lines or transparency, but its files are usually larger.',
+        'Download each compressed image, or download them all at once.',
+      ]}
+      privacy="Your privacy: your files never leave your device. Everything runs in your browser, and nothing is uploaded to our servers."
+      related={[
+        { name: 'Image Resizer', path: '/tools/image-resizer', description: 'Resize a photo to exact pixels, right on your device.' },
+        { name: 'HEIC to JPG Converter', path: '/tools/heic-to-jpg-converter', description: 'Convert iPhone HEIC photos to JPG files.' },
+        { name: 'QR Code Generator', path: '/tools/qr-code-generator', description: 'Turn a link or text into a downloadable QR code.' },
+      ]}
+    >
       <div
         className={
-          'mt-6 border-2 border-dashed rounded-lg p-8 text-center ' +
+          'border-2 border-dashed rounded-lg p-8 text-center ' +
           (dragOver ? 'border-[#C8102E] bg-red-50 dark:bg-[#1a2f47]' : 'border-gray-300 dark:border-[#24405E]')
         }
         onDragOver={(e) => { e.preventDefault(); setDragOver(true) }}
@@ -420,15 +422,6 @@ export default function ImageCompressor() {
         </section>
       )}
 
-      <section className="mt-8 bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
-        <h2 className="text-xl font-bold">How it works</h2>
-        <div className="mt-3 space-y-3 leading-relaxed">
-          <p>Add your images, choose a quality and a maximum width or height, and the tool compresses each one. Smaller images load faster on your site and are easier to share by email or chat.</p>
-          <p>WebP is a good default when you want the smallest file. JPEG is best for photos. PNG is best when you need sharp lines or transparency, but its files are usually larger.</p>
-          <p><strong>Your privacy:</strong> your files never leave your device. Everything runs in your browser, and nothing is uploaded to our servers.</p>
-        </div>
-        <p className="mt-4"><Link to="/" className="text-[#C8102E] underline">&larr; Back to home</Link></p>
-      </section>
-    </div>
+    </AppShell>
   )
 }

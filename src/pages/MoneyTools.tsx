@@ -143,6 +143,7 @@ interface ToolShellProps {
   faqs: { question: string; answer: string }[]
   related: ToolKey[]
   disclaimer?: string
+  appGui?: boolean
   children: ReactNode
 }
 
@@ -155,6 +156,7 @@ function ToolShell({
   faqs,
   related,
   disclaimer,
+  appGui,
   children,
 }: ToolShellProps) {
   const pageUrl = SITE_URL + '/tools/' + slug
@@ -168,10 +170,107 @@ function ToolShell({
       { name, url: pageUrl },
     ],
   })
+  const meta = toolMetaByName(name)
+  const [howOpen, setHowOpen] = useState(false)
+  if (appGui) {
+    return (
+      <div>
+        <div
+          className="overflow-hidden rounded-[2rem] shadow-xl ring-1 ring-black/20"
+          style={{
+            background:
+              'radial-gradient(120% 90% at 15% 0%, rgba(56,189,248,.45) 0%, rgba(56,189,248,0) 55%), radial-gradient(110% 90% at 90% 100%, rgba(200,16,46,.35) 0%, rgba(200,16,46,0) 55%), linear-gradient(160deg,#0B2440 0%,#0F2A44 45%,#123B63 100%)',
+          }}
+        >
+          <div className="px-3 pt-3 sm:px-5 sm:pt-4">
+            <div className="flex items-center gap-2 sm:gap-2.5">
+              <Link
+                to="/tools"
+                aria-label="Back to Tools"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-xl font-bold text-white ring-1 ring-white/20 transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white active:scale-95"
+              >
+                <span aria-hidden="true">&lsaquo;</span>
+              </Link>
+              {meta && <AppIcon tool={meta} size={32} />}
+              <h1 className="min-w-0 flex-1 text-xs font-extrabold leading-tight tracking-tight min-[420px]:text-sm sm:text-lg" style={{ color: '#FFFFFF' }}>{name}</h1>
+              <button
+                type="button"
+                aria-expanded={howOpen}
+                onClick={() => setHowOpen((open) => !open)}
+                className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full px-2 py-2 text-[11px] font-bold min-[420px]:px-2.5 min-[420px]:text-xs sm:gap-1.5 sm:px-3.5 sm:text-sm text-white/85 ring-1 ring-white/25 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white active:scale-95"
+              >
+                How to use
+                <span aria-hidden="true" className={'text-xs transition-transform ' + (howOpen ? 'rotate-180' : '')}>&#9662;</span>
+              </button>
+            </div>
+            <div hidden={!howOpen} className="mt-3 rounded-3xl bg-white/10 p-5 ring-1 ring-white/15 backdrop-blur">
+              <p className="leading-relaxed text-white/85">{intro}</p>
+              <ol className="mt-4 list-decimal space-y-2.5 pl-5 leading-relaxed text-white/85">
+                {howTo.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+              <p className="mt-4 text-sm font-semibold text-white/70">
+                Runs in your browser. Nothing you type is sent anywhere or stored.
+              </p>
+            </div>
+          </div>
+          <div className="mt-3 rounded-t-[1.75rem] bg-[#F4F7FB] px-4 py-5 dark:bg-[#0B1D31] sm:px-8 sm:py-6">
+            {children}
+            <div className="mx-auto mt-8 h-1.5 w-32 rounded-full bg-slate-300 dark:bg-slate-600" aria-hidden="true" />
+          </div>
+        </div>
+
+        <details className="group mt-6 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200/90 dark:bg-[#122840] dark:ring-[#24405E]">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-lg font-extrabold text-[#0F2A44] dark:text-slate-100 [&::-webkit-details-marker]:hidden">
+            Frequently asked questions
+            <span aria-hidden="true" className="text-[#C8102E] transition-transform group-open:rotate-180">&#9662;</span>
+          </summary>
+          <div className="space-y-5 px-5 pb-6">
+            {faqs.map((faq) => (
+              <div key={faq.question}>
+                <h3 className="font-bold text-[#0F2A44] dark:text-slate-100">{faq.question}</h3>
+                <p className="mt-1 leading-relaxed text-[#4B5563] dark:text-slate-300">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </details>
+
+        <section className="mt-8">
+          <h2 className="text-2xl font-bold">Related tools</h2>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {related.map((key) => {
+              const tool = RELATED[key]
+              const toolMeta = toolMetaByName(tool.name)
+              return (
+                <Link
+                  key={tool.path}
+                  to={tool.path}
+                  className="flex items-start gap-3.5 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/90 transition hover:-translate-y-0.5 hover:shadow-md dark:bg-[#122840] dark:ring-[#24405E]"
+                >
+                  {toolMeta && <AppIcon tool={toolMeta} size={46} />}
+                  <span>
+                    <span className="block text-lg font-bold leading-snug">{tool.name}</span>
+                    <span className="mt-1 block text-sm text-[#4B5563] dark:text-slate-300">{tool.description}</span>
+                    <span className="mt-3 block text-sm font-bold text-[#C8102E]">Open app &rarr;</span>
+                  </span>
+                </Link>
+              )
+            })}
+          </div>
+        </section>
+
+        <p className="mt-6 text-sm text-[#6B7280]">
+          {disclaimer ?? 'This calculator is for planning only. It is not financial advice.'}{' '}
+          | {SITE_NAME}
+        </p>
+      </div>
+    )
+  }
   return (
     <div>
       <div className="flex items-center gap-4">
-        {toolMetaByName(name) && <AppIcon tool={toolMetaByName(name)!} size={56} />}
+        {meta && <AppIcon tool={meta} size={56} />}
         <div>
           <p className="text-xs font-bold tracking-wide text-[#C8102E]">TOOLS</p>
           <h1 className="text-3xl font-black mt-1">{name}</h1>
@@ -309,99 +408,232 @@ export function PaycheckCalculator() {
       ]}
       related={['compound', 'carLoan', 'studentLoan']}
       disclaimer="Estimate only, not tax advice. The percentages are the ones you enter, so your real withholding will differ."
+      appGui
     >
-      <div className={'mt-6 ' + CARD}>
-        <div className="grid gap-5 md:grid-cols-2">
-          <Field
-            id="paycheck-salary"
-            label="Annual salary"
-            value={salaryInput}
-            onChange={setSalaryInput}
-            prefix="$"
-            help="Your yearly pay before taxes and deductions."
-          />
+      <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+        <section aria-label="Your pay details" className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/90 dark:bg-[#122840] dark:ring-[#24405E] sm:p-6">
           <div>
-            <label htmlFor="paycheck-frequency" className={LABEL}>
-              Pay frequency
+            <label htmlFor="paycheck-salary" className="text-sm font-extrabold uppercase tracking-wide text-[#0F2A44] dark:text-slate-100">
+              Annual salary
             </label>
-            <select
-              id="paycheck-frequency"
-              value={frequency}
-              onChange={(e) => setFrequency(e.target.value)}
-              className={SELECT}
-            >
-              <option value="52">Weekly (52 paychecks)</option>
-              <option value="26">Biweekly (26 paychecks)</option>
-              <option value="24">Semimonthly (24 paychecks)</option>
-              <option value="12">Monthly (12 paychecks)</option>
-            </select>
-            <p className={HELP}>How often your employer pays you.</p>
+            <div className="mt-2 flex min-h-16 items-center rounded-2xl bg-[#F4F7FB] px-4 ring-1 ring-slate-200 focus-within:ring-2 focus-within:ring-[#C8102E] dark:bg-[#0B1D31] dark:ring-[#24405E]">
+              <span className="text-2xl font-extrabold text-[#6B7280]">$</span>
+              <input
+                id="paycheck-salary"
+                inputMode="decimal"
+                value={salaryInput}
+                onChange={(e) => setSalaryInput(e.target.value)}
+                className="w-full min-w-0 bg-transparent px-2 text-3xl font-black text-[#0F2A44] outline-none dark:text-white"
+                aria-describedby="paycheck-salary-help"
+              />
+            </div>
+            <input
+              type="range"
+              min={20000}
+              max={200000}
+              step={1000}
+              value={Math.min(200000, Math.max(20000, salary || 20000))}
+              onChange={(e) => setSalaryInput(e.target.value)}
+              aria-label="Annual salary slider"
+              className="mt-4 h-2 w-full cursor-pointer accent-[#C8102E]"
+            />
+            <div className="flex justify-between text-xs font-semibold text-[#6B7280]">
+              <span>$20k</span>
+              <span>$200k</span>
+            </div>
+            <p id="paycheck-salary-help" className="mt-2 text-xs text-[#6B7280]">
+              Your yearly pay before taxes and deductions.
+            </p>
           </div>
-          <Field
-            id="paycheck-federal"
-            label="Federal tax"
-            value={federalInput}
-            onChange={setFederalInput}
-            suffix="%"
-            help="Percent of gross pay withheld for federal tax."
-          />
-          <Field
-            id="paycheck-state"
-            label="State tax"
-            value={stateInput}
-            onChange={setStateInput}
-            suffix="%"
-            help="Percent of gross pay withheld for state tax. Use 0 if your state has none."
-          />
-          <Field
-            id="paycheck-401k"
-            label="401(k) contribution"
-            value={retirementInput}
-            onChange={setRetirementInput}
-            suffix="%"
-            help="Percent of gross pay going into your 401(k)."
-          />
-          <Field
-            id="paycheck-other"
-            label="Other deductions per paycheck"
-            value={otherInput}
-            onChange={setOtherInput}
-            prefix="$"
-            help="Flat amount per paycheck, such as health insurance."
-          />
-        </div>
-      </div>
 
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <ResultCard
-          hero
-          label="NET PAY PER PAYCHECK"
-          value={money.format(net)}
-          sub={'Gross pay per paycheck: ' + money.format(gross)}
-        />
-        <ResultCard
-          label="ANNUAL TAKE-HOME PAY"
-          value={money.format(annualNet)}
-          sub={'Based on ' + periods + ' paychecks a year'}
-        />
-      </div>
+          <fieldset className="mt-7">
+            <legend className="text-sm font-extrabold uppercase tracking-wide text-[#0F2A44] dark:text-slate-100">
+              How often are you paid?
+            </legend>
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {[
+                { value: '52', label: 'Weekly', sub: '52 pays' },
+                { value: '26', label: 'Biweekly', sub: '26 pays' },
+                { value: '24', label: 'Twice a month', sub: '24 pays' },
+                { value: '12', label: 'Monthly', sub: '12 pays' },
+              ].map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  aria-pressed={frequency === option.value}
+                  onClick={() => setFrequency(option.value)}
+                  className={
+                    'min-h-14 rounded-2xl px-2 py-2 text-sm font-extrabold leading-tight ring-1 transition active:scale-95 ' +
+                    (frequency === option.value
+                      ? 'bg-[#0F2A44] text-white ring-[#0F2A44]'
+                      : 'bg-[#F4F7FB] text-[#0F2A44] ring-slate-200 hover:ring-[#C8102E] dark:bg-[#0B1D31] dark:text-slate-100 dark:ring-[#24405E]')
+                  }
+                >
+                  {option.label}
+                  <span className={'mt-0.5 block text-xs font-semibold ' + (frequency === option.value ? 'text-white/70' : 'text-[#6B7280]')}>
+                    {option.sub}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
 
-      <div className={'mt-4 ' + CARD}>
-        <h2 className="text-xl font-bold">Where each paycheck goes</h2>
-        <div className="mt-3">
-          <BreakdownRow label="Gross pay" value={money.format(gross)} />
-          <BreakdownRow label="Federal tax" value={'-' + money.format(federal)} />
-          <BreakdownRow label="State tax" value={'-' + money.format(state)} />
-          <BreakdownRow label="401(k) contribution" value={'-' + money.format(retirement)} />
-          <BreakdownRow label="Other deductions" value={'-' + money.format(other)} />
-          <BreakdownRow label="Net pay" value={money.format(net)} bold />
-        </div>
-        {net < 0 && (
-          <p className="mt-3 text-sm font-bold text-[#C8102E]" role="alert">
-            Your deductions are larger than your gross pay. Check the
-            percentages you entered.
-          </p>
-        )}
+          <div className="mt-7 space-y-6">
+            {[
+              {
+                id: 'paycheck-federal',
+                label: 'Federal tax',
+                value: federalInput,
+                set: setFederalInput,
+                max: 40,
+                help: 'Percent of gross pay withheld for federal tax.',
+              },
+              {
+                id: 'paycheck-state',
+                label: 'State tax',
+                value: stateInput,
+                set: setStateInput,
+                max: 15,
+                help: 'Percent of gross pay withheld for state tax. Use 0 if your state has none.',
+              },
+              {
+                id: 'paycheck-401k',
+                label: '401(k) contribution',
+                value: retirementInput,
+                set: setRetirementInput,
+                max: 30,
+                help: 'Percent of gross pay going into your 401(k).',
+              },
+            ].map((field) => (
+              <div key={field.id}>
+                <div className="flex items-center justify-between gap-3">
+                  <label htmlFor={field.id} className="font-extrabold text-[#0F2A44] dark:text-slate-100">
+                    {field.label}
+                  </label>
+                  <div className="flex min-h-12 w-28 items-center rounded-2xl bg-[#F4F7FB] px-3 ring-1 ring-slate-200 focus-within:ring-2 focus-within:ring-[#C8102E] dark:bg-[#0B1D31] dark:ring-[#24405E]">
+                    <input
+                      id={field.id}
+                      inputMode="decimal"
+                      value={field.value}
+                      onChange={(e) => field.set(e.target.value)}
+                      className="w-full min-w-0 bg-transparent text-right text-lg font-black text-[#0F2A44] outline-none dark:text-white"
+                      aria-describedby={field.id + '-help'}
+                    />
+                    <span className="font-extrabold text-[#6B7280]">%</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={field.max}
+                  step={0.5}
+                  value={Math.min(field.max, Math.max(0, parseNumber(field.value)))}
+                  onChange={(e) => field.set(e.target.value)}
+                  aria-label={field.label + ' slider'}
+                  className="mt-3 h-2 w-full cursor-pointer accent-[#C8102E]"
+                />
+                <p id={field.id + '-help'} className="mt-1 text-xs text-[#6B7280]">
+                  {field.help}
+                </p>
+              </div>
+            ))}
+
+            <div>
+              <label htmlFor="paycheck-other" className="font-extrabold text-[#0F2A44] dark:text-slate-100">
+                Other deductions per paycheck
+              </label>
+              <div className="mt-2 flex min-h-14 items-center rounded-2xl bg-[#F4F7FB] px-4 ring-1 ring-slate-200 focus-within:ring-2 focus-within:ring-[#C8102E] dark:bg-[#0B1D31] dark:ring-[#24405E]">
+                <span className="text-lg font-extrabold text-[#6B7280]">$</span>
+                <input
+                  id="paycheck-other"
+                  inputMode="decimal"
+                  value={otherInput}
+                  onChange={(e) => setOtherInput(e.target.value)}
+                  className="w-full min-w-0 bg-transparent px-2 text-xl font-black text-[#0F2A44] outline-none dark:text-white"
+                  aria-describedby="paycheck-other-help"
+                />
+              </div>
+              <p id="paycheck-other-help" className="mt-1 text-xs text-[#6B7280]">
+                Flat amount per paycheck, such as health insurance.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section aria-label="Your take-home pay" className="space-y-4">
+          <div
+            className="overflow-hidden rounded-3xl p-6 text-white shadow-lg ring-1 ring-black/20"
+            style={{
+              background:
+                'radial-gradient(110% 100% at 100% 0%, rgba(200,16,46,.55) 0%, rgba(200,16,46,0) 55%), linear-gradient(150deg,#123B63 0%,#0F2A44 60%,#0B2440 100%)',
+            }}
+          >
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-sky-300">
+              Net pay per paycheck
+            </p>
+            <p className="mt-2 break-words text-5xl font-black leading-none tracking-tight">
+              {money.format(net)}
+            </p>
+            <p className="mt-3 text-white/75">
+              Gross pay per paycheck: {money.format(gross)}
+            </p>
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
+                <p className="text-xs font-bold uppercase tracking-wide text-white/65">Annual take-home</p>
+                <p className="mt-1 whitespace-nowrap text-lg font-black sm:text-xl">{money.format(annualNet)}</p>
+              </div>
+              <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
+                <p className="text-xs font-bold uppercase tracking-wide text-white/65">Paychecks a year</p>
+                <p className="mt-1 text-xl font-black">{periods}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/90 dark:bg-[#122840] dark:ring-[#24405E] sm:p-6">
+            <h2 className="text-xl font-extrabold">Where each paycheck goes</h2>
+            <div className="mt-4 space-y-4">
+              {[
+                { label: 'Federal tax', value: federal },
+                { label: 'State tax', value: state },
+                { label: '401(k) contribution', value: retirement },
+                { label: 'Other deductions', value: other },
+                { label: 'Net pay', value: net },
+              ].map((row) => (
+                <div key={row.label}>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className={row.label === 'Net pay' ? 'font-extrabold text-[#0F2A44] dark:text-white' : 'text-[#4B5563] dark:text-slate-300'}>
+                      {row.label}
+                    </span>
+                    <span className={row.label === 'Net pay' ? 'font-black text-[#0F2A44] dark:text-white' : 'font-bold'}>
+                      {row.label === 'Net pay' ? money.format(row.value) : '-' + money.format(row.value)}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-[#0B1D31]" aria-hidden="true">
+                    <div
+                      className={'h-full rounded-full ' + (row.label === 'Net pay' ? 'bg-[#C8102E]' : 'bg-[#123B63] dark:bg-sky-400')}
+                      style={{
+                        width:
+                          (gross > 0
+                            ? Math.min(100, Math.max(0, (row.value / gross) * 100))
+                            : 0) + '%',
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-5 flex items-baseline justify-between border-t border-slate-100 pt-4 dark:border-[#24405E]">
+              <span className="font-extrabold">Gross pay</span>
+              <span className="font-black">{money.format(gross)}</span>
+            </div>
+            {net < 0 && (
+              <p className="mt-3 text-sm font-bold text-[#C8102E]" role="alert">
+                Your deductions are larger than your gross pay. Check the
+                percentages you entered.
+              </p>
+            )}
+          </div>
+        </section>
       </div>
     </ToolShell>
   )
@@ -454,8 +686,9 @@ export function TipCalculator() {
         },
       ]}
       related={['paycheck', 'bmi', 'imageCompressor']}
+      appGui
     >
-      <div className={'mt-6 ' + CARD}>
+      <div className={CARD}>
         <div className="grid gap-5 md:grid-cols-2">
           <Field
             id="tip-bill"
@@ -607,8 +840,9 @@ export function CompoundInterestCalculator() {
         },
       ]}
       related={['paycheck', 'studentLoan', 'mortgage']}
+      appGui
     >
-      <div className={'mt-6 ' + CARD}>
+      <div className={CARD}>
         <div className="grid gap-5 md:grid-cols-2">
           <Field
             id="compound-starting"
@@ -756,8 +990,9 @@ export function CarLoanCalculator() {
         },
       ]}
       related={['mortgage', 'paycheck', 'compound']}
+      appGui
     >
-      <div className={'mt-6 ' + CARD}>
+      <div className={CARD}>
         <div className="grid gap-5 md:grid-cols-2">
           <Field
             id="car-price"
@@ -941,9 +1176,10 @@ export function BmiCalculator() {
         },
       ]}
       related={['tip', 'paycheck', 'imageCompressor']}
+      appGui
       disclaimer="General information only, not medical advice. Talk to your doctor about your health."
     >
-      <div className={'mt-6 ' + CARD}>
+      <div className={CARD}>
         <span className={LABEL}>Units</span>
         <div className="mt-2 flex flex-wrap gap-2">
           {unitButton('imperial', 'Imperial (ft, lb)')}
