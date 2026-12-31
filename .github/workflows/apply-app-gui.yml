@@ -1,0 +1,22 @@
+name: Apply app GUI patch
+on:
+  push:
+    branches: [tool-app-gui-paycheck]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tool-app-gui-paycheck
+      - name: Apply patch and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git apply --whitespace=nowarn tool-app-gui-paycheck.patch
+          rm tool-app-gui-paycheck.patch .github/workflows/apply-app-gui.yml
+          git add -A
+          git commit -m "feat(tools): app bar design for all tool pages"
+          git push origin HEAD:tool-app-gui-paycheck
