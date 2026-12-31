@@ -52,6 +52,18 @@ const MAIN_PAGES = [
   { path: '/advertising-policy', changefreq: 'monthly', priority: '0.5' },
   { path: '/tools/mortgage-calculator', changefreq: 'monthly', priority: '0.7' },
   { path: '/tools/student-loan-payoff-calculator', changefreq: 'monthly', priority: '0.5' },
+  { path: '/tools/paycheck-calculator', changefreq: 'monthly', priority: '0.6' },
+  { path: '/tools/tip-calculator', changefreq: 'monthly', priority: '0.6' },
+  { path: '/tools/compound-interest-calculator', changefreq: 'monthly', priority: '0.6' },
+  { path: '/tools/car-loan-calculator', changefreq: 'monthly', priority: '0.6' },
+  { path: '/tools/bmi-calculator', changefreq: 'monthly', priority: '0.6' },
+  { path: '/tools/word-counter', changefreq: 'monthly', priority: '0.6' },
+  { path: '/tools/age-calculator', changefreq: 'monthly', priority: '0.6' },
+  { path: '/tools/unit-converter', changefreq: 'monthly', priority: '0.6' },
+  { path: '/tools/password-generator', changefreq: 'monthly', priority: '0.6' },
+  { path: '/tools/qr-code-generator', changefreq: 'monthly', priority: '0.6' },
+  { path: '/tools/image-resizer', changefreq: 'monthly', priority: '0.6' },
+  { path: '/tools/heic-to-jpg-converter', changefreq: 'monthly', priority: '0.6' },
 ];
 
 function toDate(value, fallback) {
