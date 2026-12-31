@@ -146,3 +146,11 @@ nav[aria-label="Table of contents"] a { overflow-wrap: break-word; word-break: b
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Image crop: keep faces/subjects (usually upper-center) in frame. */
+main img.object-cover, .hero-cover { object-position: 50% 35%; }
+@media (max-width: 767px) { .bbc-mobile-hero .hero-cover { height: 220px; object-position: 50% 35%; } }
+
+
+
+@media (max-width: 767px) { .bbc-mobile-hero .hero-cover { max-height: 220px; } }
