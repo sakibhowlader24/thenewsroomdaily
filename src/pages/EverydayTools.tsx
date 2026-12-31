@@ -933,8 +933,7 @@ export function QrCodeGenerator() {
     }
     try {
       // Make sure non-English characters (accents, emoji) encode correctly.
-      const utf8 = qrcode.stringToBytesFuncs['UTF-8']
-      if (utf8) qrcode.stringToBytes = utf8
+      qrcode.stringToBytes = (s: string) => Array.from(new TextEncoder().encode(s))
       const qr = qrcode(0, level)
       qr.addData(text)
       qr.make()
