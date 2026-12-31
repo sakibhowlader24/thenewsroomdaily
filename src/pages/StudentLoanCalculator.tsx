@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SITE_URL, SITE_NAME } from '../data/site'
 import { useSeo } from '../App'
+import { AppIcon, toolMetaByName } from './toolIcons'
 
 const PAGE_URL = SITE_URL + '/tools/student-loan-payoff-calculator'
 
@@ -126,8 +127,13 @@ export default function StudentLoanCalculator() {
 
   return (
     <div>
-      <p className="text-xs font-bold tracking-wide text-[#C8102E]">TOOLS</p>
-      <h1 className="text-3xl font-black mt-2">Student Loan Payoff Calculator</h1>
+      <div className="flex items-center gap-4">
+        {toolMetaByName('Student Loan Payoff Calculator') && <AppIcon tool={toolMetaByName('Student Loan Payoff Calculator')!} size={56} />}
+        <div>
+          <p className="text-xs font-bold tracking-wide text-[#C8102E]">TOOLS</p>
+          <h1 className="text-3xl font-black mt-1">Student Loan Payoff Calculator</h1>
+        </div>
+      </div>
       <p className="text-[#6B7280] mt-3 leading-relaxed">
         See exactly when your student loan will be paid off, how much interest
         you will pay, and how much an extra monthly payment can save you. All

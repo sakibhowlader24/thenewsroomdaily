@@ -13,12 +13,25 @@ import {
   ALL_CATEGORY_SLUGS,
   type PublicArticle,
 } from './lib/supabase'; import { CookieConsent } from './lib/CookieConsent.tsx'
+import { AppIcon, toolMetaByName } from './pages/toolIcons'
 import { SearchBox, ShareButtons, ReadingProgressBar, BookmarkButton, useBookmarks, buildToc, blockAnchorId, searchArticles, renderRichText } from './lib/reader'
 import { FontSizeControl, ListenControl, PrintButton, ArticleFeedback, ReportCorrectionForm, NewsletterForm, MostReadList, getSavedFontSize, ARTICLE_FONT_SIZE_PX, FONT_SIZE_KEY, type ArticleFontSize } from './lib/reader-features'
 const Admin = lazy(() => import('./pages/Admin'))
 const ImageCompressor = lazy(() => import('./pages/ImageCompressor'))
 const StudentLoanCalculator = lazy(() => import('./pages/StudentLoanCalculator'))
 const Tools = lazy(() => import('./pages/Tools'))
+const PaycheckCalculator = lazy(() => import('./pages/MoneyTools').then((m) => ({ default: m.PaycheckCalculator })))
+const TipCalculator = lazy(() => import('./pages/MoneyTools').then((m) => ({ default: m.TipCalculator })))
+const CompoundInterestCalculator = lazy(() => import('./pages/MoneyTools').then((m) => ({ default: m.CompoundInterestCalculator })))
+const CarLoanCalculator = lazy(() => import('./pages/MoneyTools').then((m) => ({ default: m.CarLoanCalculator })))
+const BmiCalculator = lazy(() => import('./pages/MoneyTools').then((m) => ({ default: m.BmiCalculator })))
+const WordCounter = lazy(() => import('./pages/EverydayTools').then((m) => ({ default: m.WordCounter })))
+const AgeCalculator = lazy(() => import('./pages/EverydayTools').then((m) => ({ default: m.AgeCalculator })))
+const UnitConverter = lazy(() => import('./pages/EverydayTools').then((m) => ({ default: m.UnitConverter })))
+const PasswordGenerator = lazy(() => import('./pages/EverydayTools').then((m) => ({ default: m.PasswordGenerator })))
+const QrCodeGenerator = lazy(() => import('./pages/EverydayTools').then((m) => ({ default: m.QrCodeGenerator })))
+const ImageResizer = lazy(() => import('./pages/EverydayTools').then((m) => ({ default: m.ImageResizer })))
+const HeicToJpgConverter = lazy(() => import('./pages/EverydayTools').then((m) => ({ default: m.HeicToJpgConverter })))
 const THEME_KEY = 'newsroom-theme'
 type Theme = 'light' | 'dark'
 
@@ -652,7 +665,7 @@ function MortgageCalculatorPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-black">Mortgage Calculator</h1>
+      <div className="flex items-center gap-4">{toolMetaByName('Mortgage Calculator') && <AppIcon tool={toolMetaByName('Mortgage Calculator')!} size={56} />}<h1 className="text-3xl font-black">Mortgage Calculator</h1></div>
       <p className="text-[#6B7280] mt-2">Work out your monthly mortgage payment, total interest, and payoff date. Enter your numbers below and the results update instantly. Everything runs in your browser, nothing is sent anywhere.</p>
       <div className="grid gap-6 md:grid-cols-2 mt-6">
         <div className="space-y-4 bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
@@ -823,6 +836,18 @@ export default function App() {
             <Route path="/advertising-policy" element={<PolicyPage route="/advertising-policy" />} />
 <Route path="/tools/mortgage-calculator" element={<MortgageCalculatorPage />} />
             <Route path="/tools/student-loan-payoff-calculator" element={<StudentLoanCalculator />} />
+            <Route path="/tools/paycheck-calculator" element={<PaycheckCalculator />} />
+            <Route path="/tools/tip-calculator" element={<TipCalculator />} />
+            <Route path="/tools/compound-interest-calculator" element={<CompoundInterestCalculator />} />
+            <Route path="/tools/car-loan-calculator" element={<CarLoanCalculator />} />
+            <Route path="/tools/bmi-calculator" element={<BmiCalculator />} />
+            <Route path="/tools/word-counter" element={<WordCounter />} />
+            <Route path="/tools/age-calculator" element={<AgeCalculator />} />
+            <Route path="/tools/unit-converter" element={<UnitConverter />} />
+            <Route path="/tools/password-generator" element={<PasswordGenerator />} />
+            <Route path="/tools/qr-code-generator" element={<QrCodeGenerator />} />
+            <Route path="/tools/image-resizer" element={<ImageResizer />} />
+            <Route path="/tools/heic-to-jpg-converter" element={<HeicToJpgConverter />} />
             <Route path="/admin" element={<AdminNoIndex />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>

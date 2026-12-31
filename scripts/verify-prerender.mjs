@@ -102,7 +102,7 @@ for (const route of ['/about', '/contact', '/privacy', '/tools']) {
     check(html.includes('<h1>') || html.includes('<h1 '), route + ' h1 missing');
   }
 }
-for (const route of ['/tools/mortgage-calculator', '/tools/student-loan-payoff-calculator', '/tools/image-compressor']) {
+for (const route of ['/tools/mortgage-calculator', '/tools/student-loan-payoff-calculator', '/tools/image-compressor', '/tools/paycheck-calculator', '/tools/tip-calculator', '/tools/compound-interest-calculator', '/tools/car-loan-calculator', '/tools/bmi-calculator', '/tools/word-counter', '/tools/age-calculator', '/tools/unit-converter', '/tools/password-generator', '/tools/qr-code-generator', '/tools/image-resizer', '/tools/heic-to-jpg-converter']) {
   const html = readDist(routeFile(route));
   check(html !== null, route + ' not prerendered');
   if (html) {

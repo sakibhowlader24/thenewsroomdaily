@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SITE_URL } from '../data/site'
 import { useSeo } from '../App'
+import { AppIcon, toolMetaByName } from './toolIcons'
 
 type OutputFormat = 'original' | 'image/jpeg' | 'image/webp' | 'image/png'
 
@@ -214,8 +215,13 @@ export default function ImageCompressor() {
 
   return (
     <div>
-      <p className="text-xs font-bold tracking-wide text-[#C8102E]">FREE TOOL</p>
-      <h1 className="font-serif text-3xl md:text-4xl font-black mt-2 leading-tight">Image Compressor</h1>
+      <div className="flex items-center gap-4">
+        {toolMetaByName('Image Compressor') && <AppIcon tool={toolMetaByName('Image Compressor')!} size={56} />}
+        <div>
+          <p className="text-xs font-bold tracking-wide text-[#C8102E]">FREE TOOL</p>
+          <h1 className="text-3xl md:text-4xl font-black mt-1 leading-tight">Image Compressor</h1>
+        </div>
+      </div>
       <p className="text-[#6B7280] mt-3 leading-relaxed">
         Shrink your JPG, PNG, and WebP images to smaller files without uploading them anywhere.
         Pick a quality, set a maximum size, and download the result.

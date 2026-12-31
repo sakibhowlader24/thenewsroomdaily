@@ -596,6 +596,114 @@ const TOOL_PAGES = [
       'Shrink your JPG, PNG, and WebP images to smaller files without uploading them anywhere. Pick a quality, set a maximum size, and download the result.',
     category: 'UtilitiesApplication',
   },
+  {
+    route: '/tools/paycheck-calculator',
+    name: "Paycheck Calculator",
+    description:
+      "Free paycheck calculator: estimate your take-home pay after federal tax, state tax, 401(k) and other deductions, per paycheck and per year.",
+    intro:
+      "See how much of your salary actually lands in your bank account. Enter your pay and deduction percentages and the estimate updates instantly in your browser.",
+    category: 'FinanceApplication',
+  },
+  {
+    route: '/tools/tip-calculator',
+    name: "Tip Calculator",
+    description:
+      "Free tip calculator: work out the tip, the total bill and each person's share in seconds, with 15, 18, 20 and 25 percent presets.",
+    intro:
+      "No more guessing at the table. Enter the bill, pick a tip percentage and split the total fairly between everyone.",
+    category: 'FinanceApplication',
+  },
+  {
+    route: '/tools/compound-interest-calculator',
+    name: "Compound Interest Calculator",
+    description:
+      "Free compound interest calculator: see how savings grow with monthly contributions, total interest earned and a year-by-year breakdown.",
+    intro:
+      "Watch small monthly savings turn into real money. See your final balance, what you put in and what interest added.",
+    category: 'FinanceApplication',
+  },
+  {
+    route: '/tools/car-loan-calculator',
+    name: "Car Loan Calculator",
+    description:
+      "Free car loan calculator: estimate your monthly car payment with down payment, trade-in, sales tax, APR and loan term.",
+    intro:
+      "Know your real monthly car payment before you visit the dealer, including sales tax, trade-in and total interest.",
+    category: 'FinanceApplication',
+  },
+  {
+    route: '/tools/bmi-calculator',
+    name: "BMI Calculator",
+    description:
+      "Free BMI calculator in pounds and inches or kilograms and centimeters: your body mass index, category and healthy weight range.",
+    intro:
+      "Check your body mass index in seconds, in imperial or metric units, with the healthy weight range for your height.",
+    category: 'HealthApplication',
+  },
+  {
+    route: '/tools/word-counter',
+    name: "Word Counter",
+    description:
+      "Free word counter: count words, characters, sentences and paragraphs, plus reading and speaking time, instantly in your browser.",
+    intro:
+      "Paste your text and get word count, character count, sentences, paragraphs and reading time right away. Nothing is uploaded.",
+    category: 'UtilitiesApplication',
+  },
+  {
+    route: '/tools/age-calculator',
+    name: "Age Calculator",
+    description:
+      "Free age calculator: your exact age in years, months and days, total days lived and the countdown to your next birthday.",
+    intro:
+      "Find your exact age, how many days you have lived and how long until your next birthday.",
+    category: 'UtilitiesApplication',
+  },
+  {
+    route: '/tools/unit-converter',
+    name: "Unit Converter",
+    description:
+      "Free unit converter for length, temperature, weight and volume: inches to centimeters, Fahrenheit to Celsius, miles to kilometers and more.",
+    intro:
+      "Convert inches, miles, Fahrenheit, pounds, gallons and more, instantly, with a handy table of common conversions.",
+    category: 'UtilitiesApplication',
+  },
+  {
+    route: '/tools/password-generator',
+    name: "Password Generator",
+    description:
+      "Free strong password generator that runs in your browser: choose length and characters, check strength and copy. Passwords are never sent anywhere.",
+    intro:
+      "Create a strong, random password on your own device. It is generated in your browser and never sent to any server.",
+    category: 'UtilitiesApplication',
+  },
+  {
+    route: '/tools/qr-code-generator',
+    name: "QR Code Generator",
+    description:
+      "Free QR code generator: turn any link or text into a downloadable QR code PNG, created in your browser with no sign-up.",
+    intro:
+      "Turn a link or text into a QR code you can download and print, made entirely in your browser.",
+    category: 'UtilitiesApplication',
+  },
+  {
+    route: '/tools/image-resizer',
+    name: "Image Resizer",
+    description:
+      "Free image resizer: change photo dimensions in pixels or percent and download JPG, PNG or WebP. Files never leave your device.",
+    intro:
+      "Resize a photo to the exact pixels you need, or shrink it by percentage, without uploading it anywhere.",
+    category: 'UtilitiesApplication',
+  },
+  {
+    route: '/tools/heic-to-jpg-converter',
+    name: "HEIC to JPG Converter",
+    description:
+      "Free HEIC to JPG converter: convert iPhone HEIC photos to JPG in your browser. No uploads, your photos never leave your device.",
+    intro:
+      "iPhone photo will not open? Convert HEIC to JPG right in your browser, with no upload and no sign-up.",
+    category: 'UtilitiesApplication',
+  },
 ];
 
 function buildToolsIndex() {
@@ -604,13 +712,25 @@ function buildToolsIndex() {
     ['Student Loan Payoff Calculator', '/tools/student-loan-payoff-calculator', 'See your debt-free date and total interest, and how much extra monthly payments can save you.'],
     ['Mortgage Calculator', '/tools/mortgage-calculator', 'Estimate your monthly payment with taxes, insurance, HOA and PMI, plus total interest and payoff date.'],
     ['Image Compressor', '/tools/image-compressor', 'Shrink JPG, PNG and WebP images right in your browser. Your files never leave your device.'],
+    ["Paycheck Calculator", '/tools/paycheck-calculator', "Convert iPhone HEIC photos to JPG in your browser."],
+    ["Tip Calculator", '/tools/tip-calculator', "Convert iPhone HEIC photos to JPG in your browser."],
+    ["Compound Interest Calculator", '/tools/compound-interest-calculator', "Convert iPhone HEIC photos to JPG in your browser."],
+    ["Car Loan Calculator", '/tools/car-loan-calculator', "Convert iPhone HEIC photos to JPG in your browser."],
+    ["BMI Calculator", '/tools/bmi-calculator', "Convert iPhone HEIC photos to JPG in your browser."],
+    ["Word Counter", '/tools/word-counter', "Convert iPhone HEIC photos to JPG in your browser."],
+    ["Age Calculator", '/tools/age-calculator', "Convert iPhone HEIC photos to JPG in your browser."],
+    ["Unit Converter", '/tools/unit-converter', "Convert iPhone HEIC photos to JPG in your browser."],
+    ["Password Generator", '/tools/password-generator', "Convert iPhone HEIC photos to JPG in your browser."],
+    ["QR Code Generator", '/tools/qr-code-generator', "Convert iPhone HEIC photos to JPG in your browser."],
+    ["Image Resizer", '/tools/image-resizer', "Convert iPhone HEIC photos to JPG in your browser."],
+    ["HEIC to JPG Converter", '/tools/heic-to-jpg-converter', "Convert iPhone HEIC photos to JPG in your browser."],
   ]
     .map(([name, path, text]) => '<section><h2><a href="' + path + '">' + name + '</a></h2><p>' + text + '</p><p><a href="' + path + '">Use the tool</a></p></section>')
     .join('\n');
   return renderPage({
     title: 'Free Tools | ' + SITE_NAME,
     description:
-      'Free tools from The Newsroom Daily: pay off student loans faster, estimate a mortgage payment, and compress images in your browser.',
+      'Free tools from The Newsroom Daily: paycheck, tip, mortgage, car loan and BMI calculators, a word counter, unit converter, password and QR code generators, and image tools, all in your browser.',
     canonical: url,
     ogType: 'website',
     extraLd: [
@@ -759,8 +879,8 @@ async function main() {
   const sitemapPath = join(distDir, 'sitemap.xml');
   if (existsSync(sitemapPath)) {
     const locs = (readFileSync(sitemapPath, 'utf8').match(/<loc>/g) || []).length;
-    const expected = articles.length + 16;
-    if (locs !== expected) { console.error('[prerender] ABORT: sitemap has ' + locs + ' URLs, expected ' + expected + ' (' + articles.length + ' articles + 16 main pages)'); process.exit(1); }
+    const expected = articles.length + 13 + TOOL_PAGES.length; // home, 5 categories, about, /tools, 5 policy pages, plus each tool
+    if (locs !== expected) { console.error('[prerender] ABORT: sitemap has ' + locs + ' URLs, expected ' + expected + ' (' + articles.length + ' articles + main and tool pages)'); process.exit(1); }
     console.log('[prerender] Validation passed: ' + articles.length + ' articles, routes present, sitemap ' + locs + ' URLs consistent.');
   }
   const total = 1 + articles.length + CATEGORIES.length + STATIC_PAGES.length + 1 + TOOL_PAGES.length + 3 + 1;
