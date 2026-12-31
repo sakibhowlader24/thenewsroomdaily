@@ -9,7 +9,7 @@
   --color-muted: #6B7280;
 }
 body { background: #ffffff; color: #1F2937; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
-h1, h2, h3 { font-family: "Playfair Display", Merriweather, Georgia, "Times New Roman", serif; color: #0F2A44; }
+h1,h2,h3 { font-family: Inter, system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; color: #0F2A44; }
 @media (max-width: 767px) {
   header nav { scrollbar-width: none; }
   header nav::-webkit-scrollbar { display: none; }
