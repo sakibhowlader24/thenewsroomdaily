@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SITE_URL, SITE_NAME } from '../data/site'
 import { useSeo } from '../App'
-import { AppIcon, toolMetaByName } from './toolIcons'
+import { AppShell } from './appShell'
 
 const PAGE_URL = SITE_URL + '/tools/student-loan-payoff-calculator'
 
@@ -126,21 +126,45 @@ export default function StudentLoanCalculator() {
   const result = extraPlan ?? basePlan
 
   return (
-    <div>
-      <div className="flex items-center gap-4">
-        {toolMetaByName('Student Loan Payoff Calculator') && <AppIcon tool={toolMetaByName('Student Loan Payoff Calculator')!} size={56} />}
-        <div>
-          <p className="text-xs font-bold tracking-wide text-[#C8102E]">TOOLS</p>
-          <h1 className="text-3xl font-black mt-1">Student Loan Payoff Calculator</h1>
+    <AppShell
+      name="Student Loan Payoff Calculator"
+      intro="See exactly when your student loan will be paid off, how much interest you will pay, and how much an extra monthly payment can save you. All math happens in your browser. Nothing you type is sent anywhere."
+      howTo={[
+        'Enter your loan balance, annual interest rate, and monthly payment.',
+        'Add an extra monthly payment if you want to see how much sooner you could be debt-free.',
+        'Your debt-free date, total interest, and year-by-year balance update instantly.',
+      ]}
+      howToExtra={
+        <div className="mt-4 space-y-3 leading-relaxed text-white/85">
+          <p>
+            Each month, interest is added to your balance first, then your
+            payment is applied. The part of your payment left after interest
+            is what actually shrinks the loan. That is why a small extra
+            payment helps so much: it all goes straight to the balance.
+          </p>
+          <p>
+            The results assume a fixed interest rate and the same payment
+            every month. Real loans can differ if your rate changes, you miss
+            a payment, or your servicer charges fees. Use the numbers as a
+            plan, and check your loan statement for the exact terms.
+          </p>
+          <p>
+            Want payoff strategies to go with the numbers? Read our guide:{' '}
+            <Link to="/money-finance/48" className="font-bold text-white underline">
+              How to Pay Off Student Loans Faster
+            </Link>
+            .
+          </p>
         </div>
-      </div>
-      <p className="text-[#6B7280] mt-3 leading-relaxed">
-        See exactly when your student loan will be paid off, how much interest
-        you will pay, and how much an extra monthly payment can save you. All
-        math happens in your browser. Nothing you type is sent anywhere.
-      </p>
-
-      <div className="mt-6 bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
+      }
+      related={[
+        { name: 'Paycheck Calculator', path: '/tools/paycheck-calculator', description: 'Estimate your take-home pay after taxes, 401(k), and other deductions.' },
+        { name: 'Compound Interest Calculator', path: '/tools/compound-interest-calculator', description: 'See how savings grow with monthly contributions and compound interest.' },
+        { name: 'Mortgage Calculator', path: '/tools/mortgage-calculator', description: 'Estimate your monthly mortgage payment with taxes, insurance, HOA and PMI.' },
+      ]}
+      disclaimer={'This calculator is for planning only. It is not financial advice. | ' + SITE_NAME}
+    >
+      <div className="bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
         <div className="grid gap-5 md:grid-cols-2">
           <div>
             <label htmlFor="loan-balance" className="block text-sm font-bold text-[#0F2A44] dark:text-slate-100">
@@ -282,34 +306,6 @@ export default function StudentLoanCalculator() {
         </div>
       )}
 
-      <section className="mt-8">
-        <h2 className="text-2xl font-bold">How this calculator works</h2>
-        <div className="mt-4 space-y-4 leading-relaxed bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
-          <p>
-            Each month, interest is added to your balance first, then your
-            payment is applied. The part of your payment left after interest
-            is what actually shrinks the loan. That is why a small extra
-            payment helps so much: it all goes straight to the balance.
-          </p>
-          <p>
-            The results assume a fixed interest rate and the same payment
-            every month. Real loans can differ if your rate changes, you miss
-            a payment, or your servicer charges fees. Use the numbers as a
-            plan, and check your loan statement for the exact terms.
-          </p>
-          <p>
-            Want payoff strategies to go with the numbers? Read our guide:{' '}
-            <Link to="/money-finance/48" className="text-[#C8102E] underline">
-              How to Pay Off Student Loans Faster
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
-
-      <p className="mt-6 text-sm text-[#6B7280]">
-        This calculator is for planning only. It is not financial advice. | {SITE_NAME}
-      </p>
-    </div>
+    </AppShell>
   )
 }

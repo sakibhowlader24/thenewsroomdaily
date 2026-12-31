@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import qrcode from 'qrcode-generator'
 import { SITE_URL } from '../data/site'
 import { useSeo } from '../App'
-import { AppIcon, toolMetaByName } from './toolIcons'
+import { AppShell } from './appShell'
 
 // Everyday tools for The Newsroom Daily. Every tool on this page runs
 // entirely in the reader's browser: nothing typed, generated, or selected
@@ -95,65 +94,20 @@ function ToolPage({ name, intro, privacy, howTo, faqs, related, children }: Tool
     .map((slug) => ALL_TOOLS.find((t) => t.slug === slug))
     .filter((t): t is ToolInfo => t !== undefined)
   return (
-    <div>
-      <div className="flex items-center gap-4">
-        {toolMetaByName(name) && <AppIcon tool={toolMetaByName(name)!} size={56} />}
-        <div>
-          <p className="text-xs font-bold tracking-wide text-[#C8102E]">FREE TOOL</p>
-          <h1 className="text-3xl md:text-4xl font-black mt-1 leading-tight">{name}</h1>
-        </div>
-      </div>
-      <p className="text-[#4B5563] dark:text-slate-300 mt-3 leading-relaxed">{intro}</p>
-
+    <AppShell
+      name={name}
+      intro={intro}
+      howTo={howTo}
+      privacy={privacy}
+      faqs={faqs.map(([question, answer]) => ({ question, answer }))}
+      related={relatedTools.map((tool) => ({
+        name: tool.name,
+        path: '/tools/' + tool.slug,
+        description: tool.blurb,
+      }))}
+    >
       {children}
-
-      <p className={'mt-4 ' + MUTED}>
-        <strong className="text-[#0F2A44] dark:text-slate-200">Your privacy:</strong> {privacy}
-      </p>
-
-      <section className={'mt-8 ' + CARD}>
-        <h2 className="text-xl font-bold">How to use</h2>
-        <ol className="mt-3 space-y-2 leading-relaxed list-decimal pl-5">
-          {howTo.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-      </section>
-
-      <section className={'mt-6 ' + CARD}>
-        <h2 className="text-xl font-bold">Frequently asked questions</h2>
-        <div className="mt-3 divide-y divide-gray-200 dark:divide-[#24405E]">
-          {faqs.map(([question, answer]) => (
-            <details key={question} className="py-3">
-              <summary className="font-bold cursor-pointer hover:text-[#C8102E]">{question}</summary>
-              <p className="mt-2 leading-relaxed text-[#4B5563] dark:text-slate-300">{answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-8">
-        <h2 className="text-xl font-bold">Related tools</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {relatedTools.map((tool) => (
-            <Link
-              key={tool.slug}
-              to={'/tools/' + tool.slug}
-              className="block bg-white border rounded-lg p-5 shadow-sm hover:border-[#C8102E] dark:bg-[#122840] dark:border-[#24405E] dark:hover:border-[#C8102E]"
-            >
-              <span className="font-bold">{tool.name}</span>
-              <span className="block mt-1 text-sm text-[#4B5563] dark:text-slate-300">{tool.blurb}</span>
-              <span className="block mt-3 text-sm font-bold text-[#C8102E]">Use the tool &rarr;</span>
-            </Link>
-          ))}
-        </div>
-        <p className="mt-6">
-          <Link to="/tools" className="text-[#C8102E] underline">
-            &larr; All free tools
-          </Link>
-        </p>
-      </section>
-    </div>
+    </AppShell>
   )
 }
 
@@ -238,7 +192,7 @@ export function WordCounter() {
       ]}
       related={['age-calculator', 'unit-converter', 'password-generator', 'qr-code-generator']}
     >
-      <section className={'mt-6 ' + CARD}>
+      <section className={CARD}>
         <label htmlFor="word-counter-text" className={LABEL}>
           Your text
         </label>
@@ -384,7 +338,7 @@ export function AgeCalculator() {
       ]}
       related={['word-counter', 'unit-converter', 'password-generator', 'qr-code-generator']}
     >
-      <section className={'mt-6 ' + CARD}>
+      <section className={CARD}>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="age-dob" className={LABEL}>
@@ -648,7 +602,7 @@ export function UnitConverter() {
       ]}
       related={['word-counter', 'age-calculator', 'password-generator', 'image-resizer']}
     >
-      <section className={'mt-6 ' + CARD}>
+      <section className={CARD}>
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Conversion category">
           {CATEGORIES.map((c) => (
             <button
@@ -875,7 +829,7 @@ export function PasswordGenerator() {
       ]}
       related={['qr-code-generator', 'word-counter', 'unit-converter', 'age-calculator']}
     >
-      <section className={'mt-6 ' + CARD}>
+      <section className={CARD}>
         <div className="rounded-lg bg-[#0F2A44] p-4">
           <p className="break-all font-mono text-lg text-white" aria-live="polite">
             {password === '' ? 'Turn on at least one character type below.' : password}
@@ -1045,7 +999,7 @@ export function QrCodeGenerator() {
       ]}
       related={['password-generator', 'image-resizer', 'heic-to-jpg-converter', 'word-counter']}
     >
-      <section className={'mt-6 ' + CARD}>
+      <section className={CARD}>
         <div className="grid gap-6 md:grid-cols-2">
           <div>
             <label htmlFor="qr-text" className={LABEL}>
@@ -1243,7 +1197,7 @@ export function ImageResizer() {
     >
       <div
         className={
-          'mt-6 border-2 border-dashed rounded-lg p-8 text-center ' +
+          'border-2 border-dashed rounded-lg p-8 text-center ' +
           (dragOver ? 'border-[#C8102E] bg-red-50 dark:bg-[#1a2f47]' : 'border-gray-300 dark:border-[#24405E]')
         }
         onDragOver={(e) => {
@@ -1551,7 +1505,7 @@ export function HeicToJpgConverter() {
     >
       <div
         className={
-          'mt-6 border-2 border-dashed rounded-lg p-8 text-center ' +
+          'border-2 border-dashed rounded-lg p-8 text-center ' +
           (dragOver ? 'border-[#C8102E] bg-red-50 dark:bg-[#1a2f47]' : 'border-gray-300 dark:border-[#24405E]')
         }
         onDragOver={(e) => {
