@@ -38,7 +38,7 @@ export const ARTICLE_FONT_SIZE_PX: Record<ArticleFontSize, string> = {
   '150': '1.688rem',
 }
 
-const iconButtonClass = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#0F2A44]/20 bg-white text-[#0F2A44] hover:border-[#C8102E] hover:text-[#C8102E] disabled:opacity-40 dark:border-[#24405E] dark:bg-[#122840] dark:text-slate-100 dark:hover:border-[#C8102E] dark:hover:text-white'
+const iconButtonClass = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0F2A44]/20 bg-white text-[#0F2A44] hover:border-[#C8102E] hover:text-[#C8102E] disabled:opacity-40 dark:border-[#24405E] dark:bg-[#122840] dark:text-slate-100 dark:hover:border-[#C8102E] dark:hover:text-white'
 
 export function FontSizeControl({ size, onChange }: { size: ArticleFontSize; onChange: (next: ArticleFontSize) => void }) {
   const index = FONT_SIZE_STEPS.indexOf(size)
@@ -238,7 +238,7 @@ export function ListenControl({ text, title }: { text: string; title: string }) 
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
             </button>
           )}
-          <button type="button" data-testid="listen-stop" onClick={stop} aria-label="Stop listening" title="Stop" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C8102E] text-white hover:bg-[#A50D26]">
+          <button type="button" data-testid="listen-stop" onClick={stop} aria-label="Stop listening" title="Stop" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#C8102E] text-white hover:bg-[#A50D26]">
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1" /></svg>
           </button>
         </span>
@@ -279,7 +279,7 @@ export function NewsletterForm({ tone = 'dark' }: { tone?: 'light' | 'dark' }) {
         <input id={inputId} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" aria-label="Email address" className="min-w-0 flex-1 rounded border border-gray-300 bg-white px-3 py-2 text-sm text-[#1F2937] dark:border-[#24405E] dark:bg-[#122840] dark:text-slate-100" />
         <button type="submit" disabled={saving} className="rounded bg-[#C8102E] px-4 py-2 text-sm font-bold text-white hover:bg-[#A50D26] disabled:opacity-60">{saving ? 'Subscribing...' : 'Subscribe'}</button>
       </span>
-      <span className={tone === 'light' ? 'mt-2 block text-xs text-slate-300' : 'mt-2 block text-xs text-[#6B7280] dark:text-slate-400'}>No spam. Unsubscribe anytime.</span>
+      <span className={tone === 'light' ? 'mt-2 block text-xs text-slate-300' : 'mt-2 block text-xs text-[#4B5563] dark:text-slate-400'}>No spam. Unsubscribe anytime.</span>
       {error && <span role="alert" className="mt-2 block rounded border border-red-300 bg-red-100 p-2 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-100">{error}</span>}
     </form>
   )
@@ -340,13 +340,13 @@ export function ArticleFeedback({ articleId }: { articleId: number }) {
       <h2 className="font-serif text-xl font-bold text-[#0F2A44] dark:text-white">Was this article helpful?</h2>
       {voted === null ? (
         <span className="mt-3 flex flex-wrap gap-2">
-          <button type="button" data-testid="feedback-yes" disabled={saving} onClick={() => vote(true)} className="rounded bg-[#C8102E] px-4 py-2 text-sm font-bold text-white hover:bg-[#A50D26] disabled:opacity-60">Yes</button>
-          <button type="button" data-testid="feedback-no" disabled={saving} onClick={() => vote(false)} className="rounded border border-[#0F2A44]/20 px-4 py-2 text-sm font-bold text-[#0F2A44] hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E] dark:text-slate-100 dark:hover:border-[#C8102E] dark:hover:text-white">No</button>
+          <button type="button" data-testid="feedback-yes" disabled={saving} onClick={() => vote(true)} className="min-h-[44px] rounded bg-[#C8102E] px-5 text-sm font-bold text-white hover:bg-[#A50D26] disabled:opacity-60">Yes</button>
+          <button type="button" data-testid="feedback-no" disabled={saving} onClick={() => vote(false)} className="min-h-[44px] rounded border border-[#0F2A44]/20 px-5 text-sm font-bold text-[#0F2A44] hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E] dark:text-slate-100 dark:hover:border-[#C8102E] dark:hover:text-white">No</button>
         </span>
       ) : (
         <p role="status" className="mt-3 text-sm font-bold text-[#0F2A44] dark:text-slate-100">Thanks for your feedback!</p>
       )}
-      <p data-testid="feedback-counts" className="mt-2 text-sm text-[#6B7280] dark:text-slate-400">{helpfulText}{notHelpfulCount > 0 ? ' | ' + notHelpfulCount + (notHelpfulCount === 1 ? ' reader did not find it helpful' : ' readers did not find it helpful') : ''}</p>
+      <p data-testid="feedback-counts" className="mt-2 text-sm text-[#4B5563] dark:text-slate-400">{helpfulText}{notHelpfulCount > 0 ? ' | ' + notHelpfulCount + (notHelpfulCount === 1 ? ' reader did not find it helpful' : ' readers did not find it helpful') : ''}</p>
       {error && <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p>}
     </section>
   )
@@ -381,7 +381,7 @@ export function ReportCorrectionForm({ articleId }: { articleId: number }) {
   return (
     <section data-testid="report-error" aria-label="Report an error" className="mt-8 rounded-lg border border-gray-200 bg-white p-5 shadow-sm dark:border-[#24405E] dark:bg-[#122840] print-hidden">
       <h2 className="font-serif text-xl font-bold text-[#0F2A44] dark:text-white">Report an error</h2>
-      <p className="mt-1 text-sm text-[#6B7280] dark:text-slate-400">Spotted a mistake? Tell us what is wrong. Corrections are reviewed before anything changes.</p>
+      <p className="mt-1 text-sm text-[#4B5563] dark:text-slate-400">Spotted a mistake? Tell us what is wrong. Corrections are reviewed before anything changes.</p>
       {done ? (
         <p role="status" data-testid="report-error-success" className="mt-3 rounded border border-green-300 bg-green-100 p-3 text-sm font-bold text-green-800 dark:border-green-800 dark:bg-green-950 dark:text-green-100">Thanks! Your correction has been submitted for review. Nothing changes on the article until the owner checks it.</p>
       ) : open ? (
@@ -409,7 +409,7 @@ export function ReportCorrectionForm({ articleId }: { articleId: number }) {
             </div>
           </div>
           {error && <p role="alert" data-testid="report-error-error" className="rounded border border-red-300 bg-red-100 p-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-100">{error}</p>}
-          <p className="text-xs text-[#6B7280] dark:text-slate-400">Corrections are reviewed before anything changes. Nothing you submit changes the article directly.</p>
+          <p className="text-xs text-[#4B5563] dark:text-slate-400">Corrections are reviewed before anything changes. Nothing you submit changes the article directly.</p>
           <span className="flex flex-wrap gap-2">
             <button type="submit" disabled={saving} className="rounded bg-[#C8102E] px-4 py-2 text-sm font-bold text-white hover:bg-[#A50D26] disabled:opacity-60">{saving ? 'Sending...' : 'Send correction'}</button>
             <button type="button" onClick={() => setOpen(false)} className="rounded border border-[#0F2A44]/20 px-4 py-2 text-sm font-bold text-[#0F2A44] hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E] dark:text-slate-100 dark:hover:border-[#C8102E] dark:hover:text-white">Cancel</button>

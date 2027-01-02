@@ -204,21 +204,21 @@ const relativeDay = (s: string): string => { const d = new Date(s); if (Number.i
   const articleId = a.id
   const saved = articleId != null && isSaved(articleId)
   return (
-    <article className="pb-6 border-b border-gray-200 dark:border-[#24405E]">
+    <article className="flex h-full flex-col pb-6 border-b border-gray-200 dark:border-[#24405E]">
       {a.cover && (
         <Link to={articleUrl(a)} aria-label={a.title}>
           <img src={a.cover} alt={a.cover_alt || a.title} loading="lazy" decoding="async" width={768} height={432} className="w-full aspect-video object-cover" />
         </Link>
   )}
-      <div className="pt-4">
+      <div className="flex flex-1 flex-col pt-4">
         <p className="text-xs font-bold tracking-wide text-[#C8102E]">{cat?.name.toUpperCase()}</p>
         <h3 className="text-[22px] font-bold mt-2 leading-snug">
           <Link to={articleUrl(a)} className="hover:text-[#C8102E] hover:underline">{a.title}</Link>
         </h3>
-        <p className="text-[#6B7280] mt-2 line-clamp-1">{a.excerpt}</p>
-        <span className="flex items-end justify-between gap-3">
-          <p className="text-sm text-[#6B7280] mt-3">{relativeDay(a.date)} | The Newsroom Daily</p>
-          <button onClick={() => { if (articleId != null) toggleSaved(articleId) }} disabled={articleId == null} className="shrink-0 border rounded-full px-3 py-1 text-xs font-bold hover:border-[#C8102E] hover:text-[#C8102E]">{saved ? 'Saved' : 'Save'}</button>
+        <p className="text-[#4B5563] mt-2 line-clamp-2">{a.excerpt}</p>
+        <span className="mt-auto flex items-center justify-between gap-3 pt-3">
+          <p className="text-sm text-[#4B5563]">{relativeDay(a.date)} | The Newsroom Daily</p>
+          <button onClick={() => { if (articleId != null) toggleSaved(articleId) }} disabled={articleId == null} className="inline-flex min-h-[44px] shrink-0 items-center border rounded-full px-4 text-xs font-bold hover:border-[#C8102E] hover:text-[#C8102E]">{saved ? 'Saved' : 'Save'}</button>
         </span>
       </div>
     </article>
@@ -262,7 +262,7 @@ function RelatedArticles({ a }: { a: PublicArticle }) {
       <header className="sticky top-0 z-40 bg-[#0F2A44] text-white dark:bg-[#081524] dark:text-slate-100 print:hidden">
         <div className="max-w-5xl mx-auto px-4">
           <div className="flex items-center justify-between gap-2">
-            <button className="md:hidden w-9 h-9 shrink-0 flex items-center justify-center -ml-1" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => { setMenuOpen(!menuOpen); setSearchOpen(false) }}>
+            <button className="md:hidden w-11 h-11 shrink-0 flex items-center justify-center -ml-1" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => { setMenuOpen(!menuOpen); setSearchOpen(false) }}>
               <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
             </button>
             <Link to="/" className="site-header-logo text-center py-3 md:py-4 hover:opacity-90 min-w-0" aria-label="The Newsroom Daily home">
@@ -270,10 +270,10 @@ function RelatedArticles({ a }: { a: PublicArticle }) {
               <span className="mt-1 site-header-logo-daily flex items-center justify-center gap-2 text-[#C8102E] font-black tracking-[0.35em] md:tracking-[0.45em] text-xs md:text-sm">DAILY <span className="inline-block w-3 h-3 bg-[#C8102E]" aria-hidden="true" /></span>
             </Link>
             <span className="flex items-center gap-1.5 shrink-0">
-              <button type="button" className="w-9 h-9 flex items-center justify-center rounded-full border border-white/50 text-white hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E] dark:hover:border-[#C8102E]" aria-label={searchOpen ? 'Close search' : 'Open search'} aria-expanded={searchOpen} onClick={() => { setSearchOpen(!searchOpen); setMenuOpen(false) }}>
+              <button type="button" className="w-11 h-11 flex items-center justify-center rounded-full border border-white/50 text-white hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E] dark:hover:border-[#C8102E]" aria-label={searchOpen ? 'Close search' : 'Open search'} aria-expanded={searchOpen} onClick={() => { setSearchOpen(!searchOpen); setMenuOpen(false) }}>
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
               </button>
-              <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} className="w-9 h-9 md:w-auto md:h-auto md:p-2 flex items-center justify-center rounded-full border border-gray-300 hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E] dark:hover:border-[#C8102E]">{theme === 'dark' ? '\u2600\uFE0F' : '\uD83C\uDF19'}</button>
+              <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} className="w-11 h-11 flex items-center justify-center rounded-full border border-gray-300 hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E] dark:hover:border-[#C8102E]">{theme === 'dark' ? '\u2600\uFE0F' : '\uD83C\uDF19'}</button>
             </span>
           </div>
           <nav className="hidden md:flex flex-wrap items-center justify-center gap-6 md:gap-8 pb-3 md:pb-4 text-xs font-bold uppercase tracking-[0.25em] text-white">
@@ -308,8 +308,8 @@ function RelatedArticles({ a }: { a: PublicArticle }) {
       </header>
       <div className="border-t-2 border-[#C8102E]" />
       <main className="max-w-5xl mx-auto px-4 py-6 md:py-8">{children}</main>
-      <footer className="bg-[#0F2A44] text-gray-300 dark:bg-[#081524] dark:text-slate-300 print:hidden"><div className="max-w-5xl mx-auto px-4 py-6 md:py-8"><div className="grid gap-6 md:grid-cols-3"><div><p className="font-serif text-lg font-bold text-white">Categories</p><ul className="mt-2 space-y-1 text-sm">{CATEGORIES.map((c) => (<li key={c.slug}><Link to={'/category/' + c.slug} className="hover:text-white">{c.name}</Link></li>))}</ul></div><div><p className="font-serif text-lg font-bold text-white">About</p><ul className="mt-2 space-y-1 text-sm"><li><Link to="/about" className="hover:text-white">About</Link></li><li><Link to="/contact" className="hover:text-white">Contact</Link></li><li><Link to="/privacy" className="hover:text-white">Privacy</Link></li><li><Link to="/editorial-policy" className="hover:text-white">Editorial Policy</Link></li><li><Link to="/corrections-policy" className="hover:text-white">Corrections Policy</Link></li><li><Link to="/advertising-policy" className="hover:text-white">Advertising Policy</Link></li>
-        <li><Link to="/tools/image-compressor" className="hover:text-white">Image Compressor</Link></li><li><Link to="/tools/student-loan-payoff-calculator" className="hover:text-white">Student Loan Payoff Calculator</Link></li><li><Link to="/tools/mortgage-calculator" className="hover:text-white">Mortgage Calculator</Link></li></ul></div><div><p className="font-serif text-lg font-bold text-white">Follow</p><p className="mt-3 flex gap-3"> <a href="https://www.facebook.com/profile.php?id=61596209297932" target="_blank" rel="noopener noreferrer" title="The Newsroom on Facebook" aria-label="The Newsroom on Facebook" className="w-9 h-9 flex items-center justify-center rounded-full border border-white/40 text-white"><svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg></a><a href="https://www.youtube.com/@TheNewsroomDailyUS" target="_blank" rel="noopener noreferrer" title="The Newsroom Daily on YouTube" aria-label="The Newsroom Daily on YouTube" className="w-9 h-9 flex items-center justify-center rounded-full border border-white/40 text-white"><svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg></a></p></div></div><p className="mt-6 pt-4 border-t border-white/15 text-xs text-slate-400">© {new Date().getFullYear()} {SITE_NAME} | Clear, practical guides for everyday readers.</p></div></footer><CookieConsent />
+      <footer className="bg-[#0F2A44] text-gray-300 dark:bg-[#081524] dark:text-slate-300 print:hidden"><div className="max-w-5xl mx-auto px-4 py-6 md:py-8"><div className="grid gap-6 md:grid-cols-3"><div><p className="font-serif text-lg font-bold text-white">Categories</p><ul className="mt-1 text-sm">{CATEGORIES.map((c) => (<li key={c.slug}><Link to={'/category/' + c.slug} className="inline-flex min-h-[44px] items-center hover:text-white">{c.name}</Link></li>))}</ul></div><div><p className="font-serif text-lg font-bold text-white">About</p><ul className="mt-1 text-sm"><li><Link to="/about" className="inline-flex min-h-[44px] items-center hover:text-white">About</Link></li><li><Link to="/contact" className="inline-flex min-h-[44px] items-center hover:text-white">Contact</Link></li><li><Link to="/privacy" className="inline-flex min-h-[44px] items-center hover:text-white">Privacy</Link></li><li><Link to="/editorial-policy" className="inline-flex min-h-[44px] items-center hover:text-white">Editorial Policy</Link></li><li><Link to="/corrections-policy" className="inline-flex min-h-[44px] items-center hover:text-white">Corrections Policy</Link></li><li><Link to="/advertising-policy" className="inline-flex min-h-[44px] items-center hover:text-white">Advertising Policy</Link></li>
+        <li><Link to="/tools/image-compressor" className="inline-flex min-h-[44px] items-center hover:text-white">Image Compressor</Link></li><li><Link to="/tools/student-loan-payoff-calculator" className="inline-flex min-h-[44px] items-center hover:text-white">Student Loan Payoff Calculator</Link></li><li><Link to="/tools/mortgage-calculator" className="inline-flex min-h-[44px] items-center hover:text-white">Mortgage Calculator</Link></li></ul></div><div><p className="font-serif text-lg font-bold text-white">Follow</p><p className="mt-3 flex gap-3"> <a href="https://www.facebook.com/profile.php?id=61596209297932" target="_blank" rel="noopener noreferrer" title="The Newsroom on Facebook" aria-label="The Newsroom on Facebook" className="w-11 h-11 flex items-center justify-center rounded-full border border-white/40 text-white"><svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg></a><a href="https://www.youtube.com/@TheNewsroomDailyUS" target="_blank" rel="noopener noreferrer" title="The Newsroom Daily on YouTube" aria-label="The Newsroom Daily on YouTube" className="w-11 h-11 flex items-center justify-center rounded-full border border-white/40 text-white"><svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg></a></p></div></div><p className="mt-6 pt-4 border-t border-white/15 text-xs text-slate-400">© {new Date().getFullYear()} {SITE_NAME} | Clear, practical guides for everyday readers.</p></div></footer><CookieConsent />
     </div>
   )
 }
@@ -329,42 +329,42 @@ function Home() {
   const shownCategories = CATEGORIES.filter((c) => homeCategories.includes(c.slug))
   return (
     <div>
-      {loading && <p className="text-[#6B7280]">Loading articles...</p>}
+      {loading && <p className="text-[#4B5563]">Loading articles...</p>}
       {latest && (
         <section className="bbc-mobile-hero mb-12 md:mb-16 pb-8 md:pb-10 border-b border-gray-200 dark:border-[#24405E]">
           <div className="grid gap-8 md:grid-cols-5 md:gap-6"><div className="home-hero-feature md:col-span-3">{latest.cover && (<img src={latest.cover} alt={latest.cover_alt || latest.title} fetchPriority="high" decoding="async" width={1200} height={675} className="hero-cover w-full aspect-video md:aspect-auto md:h-[440px] object-cover" />)}
           <div className="pt-5">
             <p className="text-xs font-bold tracking-widest text-[#C8102E]">LATEST ARTICLE</p>
             <h1 className="text-4xl md:text-[40px] font-black mt-2 leading-tight"><Link to={articleUrl(latest)} className="hover:text-[#C8102E] hover:underline">{latest.title}</Link></h1>
-            <p className="home-hero-excerpt text-[#6B7280] mt-3 line-clamp-2">{latest.excerpt}</p>
-            <p className="home-hero-date text-sm text-[#6B7280] mt-3">{latest.date} | The Newsroom Daily</p>
-            <Link to={articleUrl(latest)} className="home-hero-cta inline-block mt-4 bg-[#C8102E] text-white font-bold px-4 py-2 rounded hover:bg-[#A50D26]">Read the guide &rarr;</Link></div></div><div className="home-most-read md:col-span-2 flex flex-col md:border-l md:border-gray-200 md:dark:border-[#24405E] md:pl-6"><MostReadList articles={visible} compact /></div></div></section>
+            <p className="home-hero-excerpt text-[#4B5563] mt-3 line-clamp-2">{latest.excerpt}</p>
+            <p className="home-hero-date text-sm text-[#4B5563] mt-3">{latest.date} | The Newsroom Daily</p>
+            <Link to={articleUrl(latest)} className="home-hero-cta inline-flex min-h-[44px] items-center mt-4 bg-[#C8102E] text-white font-bold px-5 rounded hover:bg-[#A50D26]">Read the guide &rarr;</Link></div></div><div className="home-most-read md:col-span-2 flex flex-col md:border-l md:border-gray-200 md:dark:border-[#24405E] md:pl-6"><MostReadList articles={visible} compact /></div></div></section>
       )}
       
       <section className="home-latest"><div className="mb-4"><h2 className="text-lg font-bold uppercase tracking-wide text-[#0F2A44] dark:text-slate-100">Latest articles</h2><div className="mt-2 h-[3px] w-10 bg-[#C8102E]" /></div>
       <div className="bbc-mobile-rows grid gap-6 md:grid-cols-3 mb-12 md:mb-16">
         {visible.slice(0, 6).map((a) => (<ArticleCard key={a.slug} a={a} />))}
-      </div></section>{feature && (<section className="bbc-mobile-feature mb-12 md:mb-16 pb-8 md:pb-10 border-b border-gray-200 dark:border-[#24405E]"><div className="grid gap-6 md:grid-cols-3 md:gap-8 items-center"><div className="order-2 md:order-1 md:col-span-1"><p className="text-xs font-bold tracking-widest text-[#C8102E]">FEATURED GUIDE</p><h2 className="feature-headline font-serif text-3xl md:text-4xl font-black leading-tight mt-2"><Link to={articleUrl(feature)} className="hover:underline">{feature.title}</Link></h2><p className="text-[#6B7280] mt-3 line-clamp-3">{feature.excerpt}</p><p className="mt-4"><span className="rounded-full border border-[#C8102E] text-[#C8102E] text-xs font-bold px-3 py-1">{(categoryBySlug(feature.category)?.name ?? feature.category).toUpperCase()}</span></p><Link to={articleUrl(feature)} className="inline-block mt-4 text-sm font-bold uppercase tracking-wide text-[#C8102E] hover:underline">Read more &rarr;</Link></div><div className="order-1 md:order-2 md:col-span-2">{feature.cover && (<Link to={articleUrl(feature)}><img src={feature.cover} alt={feature.cover_alt || feature.title} loading="lazy" decoding="async" width={1200} height={675} className="w-full aspect-video object-cover" /></Link>)}</div></div></section>)}<section className="home-newsletter mb-12 md:mb-16 bg-[#0F2A44] dark:bg-[#081524] text-white px-6 py-8 md:px-10 md:py-10"><h2 className="newsletter-title font-serif text-2xl md:text-3xl font-black">Get one useful guide a week</h2><p className="mt-2 text-slate-300">One clear, practical guide in your inbox every week. No spam.</p><NewsletterForm tone="light" /></section>{shownCategories.map((c) => {
+      </div></section>{feature && (<section className="bbc-mobile-feature mb-12 md:mb-16 pb-8 md:pb-10 border-b border-gray-200 dark:border-[#24405E]"><div className="grid gap-6 md:grid-cols-3 md:gap-8 items-center"><div className="order-2 md:order-1 md:col-span-1"><p className="text-xs font-bold tracking-widest text-[#C8102E]">FEATURED GUIDE</p><h2 className="feature-headline font-serif text-3xl md:text-4xl font-black leading-tight mt-2"><Link to={articleUrl(feature)} className="hover:underline">{feature.title}</Link></h2><p className="text-[#4B5563] mt-3 line-clamp-3">{feature.excerpt}</p><p className="mt-4"><span className="inline-flex min-h-[32px] items-center rounded-full border border-[#C8102E] text-[#C8102E] text-xs font-bold px-3">{(categoryBySlug(feature.category)?.name ?? feature.category).toUpperCase()}</span></p><Link to={articleUrl(feature)} className="inline-flex min-h-[44px] items-center mt-2 text-sm font-bold uppercase tracking-wide text-[#C8102E] hover:underline">Read more &rarr;</Link></div><div className="order-1 md:order-2 md:col-span-2">{feature.cover && (<Link to={articleUrl(feature)}><img src={feature.cover} alt={feature.cover_alt || feature.title} loading="lazy" decoding="async" width={1200} height={675} className="w-full aspect-video object-cover" /></Link>)}</div></div></section>)}<section className="home-newsletter mb-12 md:mb-16 bg-[#0F2A44] dark:bg-[#081524] text-white px-6 py-8 md:px-10 md:py-10"><h2 className="newsletter-title font-serif text-2xl md:text-3xl font-black">Get one useful guide a week</h2><p className="mt-2 text-slate-300">One clear, practical guide in your inbox every week. No spam.</p><NewsletterForm tone="light" /></section>{shownCategories.map((c) => {
         const list = visible.filter((a) => a.category === c.slug)
         if (list.length === 0) {
           return (
             <section key={c.slug} className="bbc-mobile-category mb-12 md:mb-16">
-              <div className="flex items-end justify-between gap-4 mb-4"><div><h2 className="text-lg font-bold uppercase tracking-wide text-[#0F2A44] dark:text-slate-100"><Link to={'/category/' + c.slug} className="hover:text-[#C8102E] hover:underline">{c.name}</Link></h2><div className="mt-2 h-[3px] w-10 bg-[#C8102E]" /></div><Link to={'/category/' + c.slug} className="shrink-0 text-sm font-bold text-[#C8102E] hover:underline">View all &rarr;</Link></div>
-              <p className="text-[#6B7280] mt-2">{c.description}</p>
-              <p className="text-[#6B7280] mt-2">More guides in this category are coming soon.</p>
+              <div className="flex items-end justify-between gap-4 mb-4"><div><h2 className="text-lg font-bold uppercase tracking-wide text-[#0F2A44] dark:text-slate-100"><Link to={'/category/' + c.slug} className="hover:text-[#C8102E] hover:underline">{c.name}</Link></h2><div className="mt-2 h-[3px] w-10 bg-[#C8102E]" /></div><Link to={'/category/' + c.slug} className="inline-flex min-h-[44px] shrink-0 items-center text-sm font-bold text-[#C8102E] hover:underline">View all &rarr;</Link></div>
+              <p className="text-[#4B5563] mt-2">{c.description}</p>
+              <p className="text-[#4B5563] mt-2">More guides in this category are coming soon.</p>
             </section>
           )
         }
         return (
           <section key={c.slug} className="bbc-mobile-category mb-12 md:mb-16">
-            <div className="flex items-end justify-between gap-4 mb-4"><div><h2 className="text-lg font-bold uppercase tracking-wide text-[#0F2A44] dark:text-slate-100"><Link to={'/category/' + c.slug} className="hover:text-[#C8102E] hover:underline">{c.name}</Link></h2><div className="mt-2 h-[3px] w-10 bg-[#C8102E]" /></div><Link to={'/category/' + c.slug} className="shrink-0 text-sm font-bold text-[#C8102E] hover:underline">View all &rarr;</Link></div>
-            <p className="text-[#6B7280] mt-2">{c.description}</p>
+            <div className="flex items-end justify-between gap-4 mb-4"><div><h2 className="text-lg font-bold uppercase tracking-wide text-[#0F2A44] dark:text-slate-100"><Link to={'/category/' + c.slug} className="hover:text-[#C8102E] hover:underline">{c.name}</Link></h2><div className="mt-2 h-[3px] w-10 bg-[#C8102E]" /></div><Link to={'/category/' + c.slug} className="inline-flex min-h-[44px] shrink-0 items-center text-sm font-bold text-[#C8102E] hover:underline">View all &rarr;</Link></div>
+            <p className="text-[#4B5563] mt-2">{c.description}</p>
             <div className="grid gap-6 md:grid-cols-2 mt-6">
               {list.slice(0, 4).map((a) => (<ArticleCard key={a.slug} a={a} />))}
             </div>
           </section>
         )
-      })}<section className="home-more-guides mb-12 md:mb-16"><div className="mb-4"><h2 className="text-lg font-bold uppercase tracking-wide text-[#0F2A44] dark:text-slate-100">More guides</h2><div className="mt-2 h-[3px] w-10 bg-[#C8102E]" /></div><div className="border-t border-gray-200 dark:border-[#24405E]">{visible.slice(6).map((a) => (<article key={a.slug} className="flex flex-col gap-1 border-b border-gray-200 dark:border-[#24405E] py-4"><h3 className="text-[18px] font-bold leading-snug"><Link to={articleUrl(a)} className="hover:text-[#C8102E] hover:underline">{a.title}</Link></h3><p className="text-sm text-[#6B7280] line-clamp-1">{a.excerpt}</p><p className="text-xs text-[#6B7280]">{relativeDay(a.date)}</p></article>))}</div></section>
+      })}<section className="home-more-guides mb-12 md:mb-16"><div className="mb-4"><h2 className="text-lg font-bold uppercase tracking-wide text-[#0F2A44] dark:text-slate-100">More guides</h2><div className="mt-2 h-[3px] w-10 bg-[#C8102E]" /></div><div className="border-t border-gray-200 dark:border-[#24405E]">{visible.slice(6).map((a) => (<article key={a.slug} className="flex flex-col gap-1 border-b border-gray-200 dark:border-[#24405E] py-4"><h3 className="text-[18px] font-bold leading-snug"><Link to={articleUrl(a)} className="hover:text-[#C8102E] hover:underline">{a.title}</Link></h3><p className="text-sm text-[#4B5563] line-clamp-1">{a.excerpt}</p><p className="text-xs text-[#4B5563]">{relativeDay(a.date)}</p></article>))}</div></section>
       
     </div>
   )
@@ -380,9 +380,9 @@ function CategoryPage() {
   return (
     <div>
       <h1 className="text-3xl font-black">{cat.name}</h1>
-      <p className="text-[#6B7280] mt-2">{cat.description}</p>
-      {loading && <p className="text-[#6B7280] mt-4">Loading articles...</p>}
-      {list.length === 0 ? (<p className="text-[#6B7280] mt-4">No articles in this category yet.</p>) : (
+      <p className="text-[#4B5563] mt-2">{cat.description}</p>
+      {loading && <p className="text-[#4B5563] mt-4">Loading articles...</p>}
+      {list.length === 0 ? (<p className="text-[#4B5563] mt-4">No articles in this category yet.</p>) : (
         <div className="grid gap-4 md:grid-cols-2 mt-6">
           {list.map((a) => (<ArticleCard key={a.slug} a={a} />))}
         </div>
@@ -400,8 +400,8 @@ function SearchPage() {
   return (
     <div>
       <h1 className="text-3xl font-black">Search results for &ldquo;{q}&rdquo;</h1>
-      {loading && <p className="text-[#6B7280] mt-4">Loading articles...</p>}
-      {results.length === 0 ? (<p className="text-[#6B7280] mt-4">No articles matched your search.</p>) : (
+      {loading && <p className="text-[#4B5563] mt-4">Loading articles...</p>}
+      {results.length === 0 ? (<p className="text-[#4B5563] mt-4">No articles matched your search.</p>) : (
         <div className="grid gap-4 md:grid-cols-2 mt-6">
           {results.map((a) => (<ArticleCard key={a.slug} a={a} />))}
         </div>
@@ -418,12 +418,36 @@ function SavedPage() {
   return (
     <div>
       <h1 className="text-3xl font-black">Saved articles</h1>
-      {loading && <p className="text-[#6B7280] mt-4">Loading articles...</p>}
-      {list.length === 0 ? (<p className="text-[#6B7280] mt-4">No saved articles yet. Use the Save button on an article to keep it here.</p>) : (
+      {loading && <p className="text-[#4B5563] mt-4">Loading articles...</p>}
+      {list.length === 0 ? (<p className="text-[#4B5563] mt-4">No saved articles yet. Use the Save button on an article to keep it here.</p>) : (
         <div className="grid gap-4 md:grid-cols-2 mt-6">
           {list.map((a) => (<ArticleCard key={a.slug} a={a} />))}
         </div>
       )}
+    </div>
+  )
+}
+
+// Sources are stored as one content block ("Sources: url - url"). Render
+// a clean link list labelled by domain only; titles are never invented.
+function SourcesBlock({ block }: { block: string }) {
+  const urls = block.match(/https?:\/\/[^\s)]+/g) ?? []
+  if (urls.length === 0) return <p>{renderRichText(block)}</p>
+  return (
+    <div className="scroll-mt-24">
+      <h2 className="text-2xl font-bold mt-2">Sources</h2>
+      <ul className="mt-3 space-y-1">
+        {urls.map((raw) => {
+          const url = raw.replace(/[.,;:!?]+$/, '')
+          let label = url
+          try { label = new URL(url).hostname.replace(/^www\./, '') } catch { /* keep url */ }
+          return (
+            <li key={url}>
+              <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-[#C8102E] underline">{label}</a>
+            </li>
+          )
+        })}
+      </ul>
     </div>
   )
 }
@@ -481,7 +505,7 @@ function ArticlePage() {
       { name: a.title, url: articleUrlValue },
     ],
   } : undefined)
-  if (loading) return <p className="text-[#6B7280]">Loading article...</p>
+  if (loading) return <p className="text-[#4B5563]">Loading article...</p>
   if (!a) return <p>Article not found. <Link to="/" className="text-[#C8102E] underline">Go home</Link></p>
   if (category && a.category !== category) return <Navigate to={articleUrl(a)} replace />
   const words = countWords(a.content.join(' '))
@@ -491,7 +515,7 @@ function ArticlePage() {
       <ReadingProgressBar />
       <header className="bbc-article-headline-block mx-auto w-full max-w-[728px] text-left"><p className="text-xs font-bold tracking-wide text-[#C8102E]">{categoryBySlug(a.category)?.name.toUpperCase()}</p>
       <h1 className="bbc-article-headline font-serif text-3xl md:text-4xl lg:text-[42px] lg:leading-[48px] font-black mt-2 leading-tight">{a.title}</h1>
-      <p className="text-sm text-[#6B7280] mt-3">{a.date} | The Newsroom Daily | {minutes} min read</p>
+      <p className="text-sm text-[#4B5563] mt-3">{a.date} | The Newsroom Daily | {minutes} min read</p>
       <div className="mt-4 flex flex-nowrap items-center gap-1.5 overflow-x-auto print-hidden" data-testid="reader-controls" aria-label="Article toolbar">
         <FontSizeControl size={fontSize} onChange={setFontSize} />
         <ListenControl text={a.content.join(' ')} title={a.title} />
@@ -500,7 +524,7 @@ function ArticlePage() {
         <ShareButtons article={a} />
         <BookmarkButton article={a} />
       </div>
-      <div className="mt-5 flex items-center gap-3"><span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0F2A44] text-base font-bold text-white dark:bg-[#24405E]">{a.author ? a.author.charAt(0).toUpperCase() : 'N'}</span><span><span className="block text-[15px] font-bold leading-tight text-[#0F2A44] dark:text-white">{a.author}</span><span className="block text-sm leading-tight text-[#6B7280] dark:text-slate-400">{a.author === 'The Newsroom Daily' ? 'Editorial team' : SITE_NAME}</span></span></div>{toc.length > 0 && (
+      <div className="mt-5 flex items-center gap-3"><span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0F2A44] text-base font-bold text-white dark:bg-[#24405E]">{a.author ? a.author.charAt(0).toUpperCase() : 'N'}</span><span><span className="block text-[15px] font-bold leading-tight text-[#0F2A44] dark:text-white">{a.author}</span><span className="block text-sm leading-tight text-[#4B5563] dark:text-slate-400">{a.author === 'The Newsroom Daily' ? 'Editorial team' : SITE_NAME}</span></span></div>{toc.length > 0 && (
         <nav aria-label="Table of contents" className="mt-6 w-full max-w-full box-border overflow-hidden bg-white border rounded-lg p-5 shadow-sm dark:bg-[#122840] dark:border-[#24405E] print-hidden">
           <button type="button" data-testid="toc-toggle" aria-expanded={tocOpen} aria-controls="toc-list" onClick={() => setTocOpen(!tocOpen)} className="flex w-full items-center justify-between gap-2 text-left font-bold text-[#0F2A44] dark:text-slate-100">
             <span>On this page</span>
@@ -513,14 +537,15 @@ function ArticlePage() {
           )}
         </nav>
       )}
-      </header>{a.cover && (<figure className="bbc-article-hero mx-auto mt-8 w-full max-w-[930px]"><img src={a.cover} alt={a.cover_alt || a.title} fetchPriority="high" decoding="async" width={1200} height={675} className="w-full rounded-lg print:hidden" /><figcaption className="mt-2 text-sm text-[#6B7280] dark:text-slate-400">Cover image &middot; {SITE_NAME}</figcaption></figure>)}
+      </header>{a.cover && (<figure className="bbc-article-hero mx-auto mt-8 w-full max-w-[930px]"><img src={a.cover} alt={a.cover_alt || a.title} fetchPriority="high" decoding="async" width={1200} height={675} className="w-full rounded-lg print:hidden" /><figcaption className="mx-auto mt-2 w-full max-w-[728px] text-sm text-[#4B5563] dark:text-slate-400">Cover image &middot; {SITE_NAME}</figcaption></figure>)}
       <div className="bbc-article-body mx-auto w-full max-w-[728px]"><div data-testid="article-body" data-font-size={fontSize} style={{ fontSize: ARTICLE_FONT_SIZE_PX[fontSize] }} className="bbc-article-body-text mt-6 space-y-4 leading-relaxed bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E] lg:space-y-0 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:dark:bg-transparent">
         {a.content.map((block, i) => {
           if (block.startsWith('## ')) return <h2 key={i} id={blockAnchorId(a.content, i)} className="text-2xl font-bold mt-2 scroll-mt-24">{block.slice(3)}</h2>
+          if (/^\s*sources?\s*:/i.test(block)) return <SourcesBlock key={i} block={block} />
           return <p key={i} id={blockAnchorId(a.content, i)} className="scroll-mt-24">{renderRichText(block)}</p>
         })}
       </div>
-      {a.corrected_at && <p data-testid="article-corrected" className="mt-3 text-sm text-[#6B7280] dark:text-slate-400">Corrected: {formatUsDate(a.corrected_at)}</p>}
+      {a.corrected_at && <p data-testid="article-corrected" className="mt-3 text-sm text-[#4B5563] dark:text-slate-400">Corrected: {formatUsDate(a.corrected_at)}</p>}
       {a.id != null && <ArticleFeedback articleId={a.id} />}
       {a.id != null && <ReportCorrectionForm articleId={a.id} />}
       <div className="mt-6 print-hidden">
@@ -551,7 +576,7 @@ function PolicyPage({ route }: { route: string }) {
   return (
     <div>
       <h1 className="text-3xl font-black">{page.heading}</h1>
-      <p className="text-sm text-[#6B7280] mt-2">Last updated: {page.updated}</p>
+      <p className="text-sm text-[#4B5563] mt-2">Last updated: {page.updated}</p>
       <div className="mt-4 space-y-4 leading-relaxed bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
         {page.sections.map((section) => (
           <section key={section.h}>
@@ -581,10 +606,10 @@ function MoneyField({ label, value, onChange, hint }: { label: string; value: st
     <label className="block">
       <span className="block text-sm font-bold text-[#0F2A44] dark:text-slate-100">{label}</span>
       <span className="mt-1 flex items-center rounded border border-gray-300 bg-white px-3 dark:border-[#24405E] dark:bg-[#0B1E33]">
-        <span className="text-[#6B7280]" aria-hidden="true">$</span>
+        <span className="text-[#4B5563]" aria-hidden="true">$</span>
         <input type="number" min="0" inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-transparent px-2 py-2 outline-none dark:text-slate-100" />
       </span>
-      {hint && <span className="mt-1 block text-xs text-[#6B7280] dark:text-slate-400">{hint}</span>}
+      {hint && <span className="mt-1 block text-xs text-[#4B5563] dark:text-slate-400">{hint}</span>}
     </label>
   )
 }
@@ -658,7 +683,7 @@ function MortgageCalculatorPage() {
   const parts = [
     { label: 'Principal and interest', amount: principalInterest, color: '#0F2A44' },
     { label: 'Property tax', amount: monthlyTax, color: '#C8102E' },
-    { label: 'Homeowners insurance', amount: monthlyInsurance, color: '#6B7280' },
+    { label: 'Homeowners insurance', amount: monthlyInsurance, color: '#4B5563' },
     { label: 'HOA dues', amount: monthlyHoa, color: '#9CA3AF' },
     { label: 'PMI', amount: monthlyPmi, color: '#D97706' },
   ]
@@ -687,7 +712,7 @@ function MortgageCalculatorPage() {
             <span className="block text-sm font-bold text-[#0F2A44] dark:text-slate-100">Down payment</span>
             <span className="mt-1 flex items-center gap-2">
               <span className="flex flex-1 items-center rounded border border-gray-300 bg-white px-3 dark:border-[#24405E] dark:bg-[#0B1E33]">
-                <span className="text-[#6B7280]" aria-hidden="true">{downMode === 'percent' ? '%' : '$'}</span>
+                <span className="text-[#4B5563]" aria-hidden="true">{downMode === 'percent' ? '%' : '$'}</span>
                 <input type="number" min="0" inputMode="decimal" value={downPayment} onChange={(e) => setDownPayment(e.target.value)} className="w-full bg-transparent px-2 py-2 outline-none dark:text-slate-100" />
               </span>
               <span className="flex rounded border border-gray-300 overflow-hidden dark:border-[#24405E]" role="group" aria-label="Down payment type">
@@ -695,13 +720,13 @@ function MortgageCalculatorPage() {
                 <button type="button" aria-pressed={downMode === 'percent'} onClick={() => { if (downMode === 'amount') { setDownPayment(downPct > 0 ? String(Math.round(downPct * 10) / 10) : '20'); setDownMode('percent') } }} className={downMode === 'percent' ? 'bg-[#0F2A44] px-3 py-2 text-sm font-bold text-white' : 'px-3 py-2 text-sm font-bold text-[#0F2A44] dark:text-slate-100'}>%</button>
               </span>
             </span>
-            <span className="mt-1 block text-xs text-[#6B7280] dark:text-slate-400">Down payment: {usd(down)} ({downPct.toFixed(1)}% of the home price). Loan amount: {usd(loan)}.</span>
+            <span className="mt-1 block text-xs text-[#4B5563] dark:text-slate-400">Down payment: {usd(down)} ({downPct.toFixed(1)}% of the home price). Loan amount: {usd(loan)}.</span>
           </div>
           <label className="block">
             <span className="block text-sm font-bold text-[#0F2A44] dark:text-slate-100">Interest rate (APR %)</span>
             <span className="mt-1 flex items-center rounded border border-gray-300 bg-white px-3 dark:border-[#24405E] dark:bg-[#0B1E33]">
               <input type="number" min="0" step="0.01" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} className="w-full bg-transparent px-2 py-2 outline-none dark:text-slate-100" />
-              <span className="text-[#6B7280]" aria-hidden="true">%</span>
+              <span className="text-[#4B5563]" aria-hidden="true">%</span>
             </span>
           </label>
           <label className="block">
@@ -721,12 +746,12 @@ function MortgageCalculatorPage() {
           {!valid ? (
             <div className="bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
               <p className="font-bold text-[#C8102E]">Check your numbers</p>
-              <p className="text-[#6B7280] mt-2">Enter a home price above zero, a down payment smaller than the home price, and a loan term.</p>
+              <p className="text-[#4B5563] mt-2">Enter a home price above zero, a down payment smaller than the home price, and a loan term.</p>
             </div>
           ) : (
             <div className="bg-white border rounded-lg p-6 shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
               <p className="text-sm font-bold tracking-wide text-[#C8102E]">MONTHLY PAYMENT</p>
-              <p className="font-serif text-4xl font-black mt-1">{usd(totalMonthly, 2)}<span className="text-lg font-bold text-[#6B7280]"> /mo</span></p>
+              <p className="font-serif text-4xl font-black mt-1">{usd(totalMonthly, 2)}<span className="text-lg font-bold text-[#4B5563]"> /mo</span></p>
               <div className="mt-4 flex h-3 w-full overflow-hidden rounded-full" aria-hidden="true">
                 {parts.filter((p) => p.amount > 0).map((p) => (
                   <span key={p.label} style={{ width: (p.amount / totalMonthly) * 100 + '%', backgroundColor: p.color }} />
@@ -741,12 +766,12 @@ function MortgageCalculatorPage() {
                 ))}
               </ul>
               <dl className="mt-6 space-y-2 border-t border-gray-200 pt-4 text-sm dark:border-[#24405E]">
-                <div className="flex justify-between gap-3"><dt className="text-[#6B7280]">Loan amount</dt><dd className="font-bold">{usd(loan)}</dd></div>
-                <div className="flex justify-between gap-3"><dt className="text-[#6B7280]">Total interest paid</dt><dd className="font-bold">{usd(totalInterest)}</dd></div>
-                <div className="flex justify-between gap-3"><dt className="text-[#6B7280]">Total of all payments</dt><dd className="font-bold">{usd(totalPaid)}</dd></div>
-                <div className="flex justify-between gap-3"><dt className="text-[#6B7280]">Payoff date</dt><dd className="font-bold">{payoffLabel}</dd></div>
+                <div className="flex justify-between gap-3"><dt className="text-[#4B5563]">Loan amount</dt><dd className="font-bold">{usd(loan)}</dd></div>
+                <div className="flex justify-between gap-3"><dt className="text-[#4B5563]">Total interest paid</dt><dd className="font-bold">{usd(totalInterest)}</dd></div>
+                <div className="flex justify-between gap-3"><dt className="text-[#4B5563]">Total of all payments</dt><dd className="font-bold">{usd(totalPaid)}</dd></div>
+                <div className="flex justify-between gap-3"><dt className="text-[#4B5563]">Payoff date</dt><dd className="font-bold">{payoffLabel}</dd></div>
               </dl>
-              <p className="mt-4 text-xs text-[#6B7280] dark:text-slate-400">This is an estimate, not financial advice. Property tax, insurance, HOA dues and PMI can change over time, and your lender&rsquo;s actual payment may differ.</p>
+              <p className="mt-4 text-xs text-[#4B5563] dark:text-slate-400">This is an estimate, not financial advice. Property tax, insurance, HOA dues and PMI can change over time, and your lender&rsquo;s actual payment may differ.</p>
             </div>
           )}
         </div>
@@ -754,7 +779,7 @@ function MortgageCalculatorPage() {
       {valid && schedule.length > 0 && (
         <section className="mt-8">
           <h2 className="text-2xl font-bold">Year-by-year breakdown</h2>
-          <p className="text-[#6B7280] mt-2">How much of each year&rsquo;s payments goes to interest and how much pays down the loan.</p>
+          <p className="text-[#4B5563] mt-2">How much of each year&rsquo;s payments goes to interest and how much pays down the loan.</p>
           <div className="mt-4 overflow-x-auto bg-white border rounded-lg shadow-sm dark:bg-[#122840] dark:border-[#24405E]">
             <table className="w-full min-w-[520px] text-sm">
               <thead>
@@ -830,7 +855,7 @@ export default function App() {
   useArticlePrefetch()
   return (
     <BrowserRouter>
-      <Suspense fallback={<p className="p-6 text-[#6B7280]">Loading...</p>}>
+      <Suspense fallback={<p className="p-6 text-[#4B5563]">Loading...</p>}>
         <Layout>
           <Routes>
             <Route path="/" element={<Home />} />
