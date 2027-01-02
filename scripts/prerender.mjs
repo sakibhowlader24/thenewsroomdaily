@@ -247,6 +247,18 @@ function renderBlocks(content) {
       const id = blockAnchorId(content, i);
       if (block.startsWith('### ')) return '<h3 id="' + id + '">' + richText(block.slice(4).trim()) + '</h3>';
       if (block.startsWith('## ')) return '<h2 id="' + id + '">' + richText(block.slice(3).trim()) + '</h2>';
+      if (/^\s*sources?\s*:/i.test(block)) {
+        const urls = block.match(/https?:\/\/[^\s)]+/g) || [];
+        if (urls.length > 0) {
+          const items = urls.map((raw) => {
+            const url = raw.replace(/[.,;:!?]+$/, '');
+            let label = url;
+            try { label = new URL(url).hostname.replace(/^www\./, ''); } catch { /* keep url */ }
+            return '<li><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a></li>';
+          }).join('');
+          return '<h2>Sources</h2><ul>' + items + '</ul>';
+        }
+      }
       const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
       if (lines.length > 1 && lines.every((l) => /^[-*]\s+/.test(l))) {
         return '<ul>' + lines.map((l) => '<li>' + richText(l.replace(/^[-*]\s+/, '')) + '</li>').join('') + '</ul>';

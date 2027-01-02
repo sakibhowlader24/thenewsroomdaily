@@ -55,7 +55,7 @@ export function BookmarkButton({ article }: { article: PublicArticle }) {
   if (articleId == null) return null
   const saved = isSaved(articleId)
   return (
-    <button type="button" onClick={() => toggleSaved(articleId)} aria-pressed={saved} aria-label={saved ? 'Saved. Tap to remove bookmark' : 'Save for later'} title={saved ? 'Saved' : 'Save for later'} className={saved ? 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C8102E] text-white hover:bg-[#A50D26]' : 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#0F2A44]/20 bg-white text-[#0F2A44] hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E] dark:bg-[#122840] dark:text-slate-100 dark:hover:border-[#C8102E] dark:hover:text-white'}>
+    <button type="button" onClick={() => toggleSaved(articleId)} aria-pressed={saved} aria-label={saved ? 'Saved. Tap to remove bookmark' : 'Save for later'} title={saved ? 'Saved' : 'Save for later'} className={saved ? 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#C8102E] text-white hover:bg-[#A50D26]' : 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0F2A44]/20 bg-white text-[#0F2A44] hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E] dark:bg-[#122840] dark:text-slate-100 dark:hover:border-[#C8102E] dark:hover:text-white'}>
       <svg className="h-4 w-4" viewBox="0 0 24 24" fill={saved ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>
     </button>
   )
@@ -93,23 +93,23 @@ export function SearchBox() {
     <div ref={boxRef} className="relative w-full">
       <form role="search" onSubmit={submit} className="flex w-full">
         <label htmlFor="site-search" className="sr-only">Search articles</label>
-        <input id="site-search" type="search" value={query} onChange={(e) => { setQuery(e.target.value); setOpen(true) }} onFocus={() => setOpen(true)} placeholder="Search guides, e.g. GTA 6 map or debt" autoComplete="off" className="w-full rounded-l-lg border border-[#0F2A44]/20 bg-white px-4 py-2.5 text-sm text-[#1F2937] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#C8102E] dark:border-[#24405E] dark:bg-[#122840] dark:text-slate-100 dark:placeholder:text-slate-400" />
-        <button type="submit" className="shrink-0 rounded-r-lg bg-[#C8102E] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#A50D26]">Search</button>
+        <input id="site-search" type="search" value={query} onChange={(e) => { setQuery(e.target.value); setOpen(true) }} onFocus={() => setOpen(true)} placeholder="Search guides, e.g. GTA 6 map or debt" autoComplete="off" className="w-full rounded-l-lg border border-[#0F2A44]/20 bg-white px-4 py-2.5 text-sm text-[#1F2937] placeholder:text-[#4B5563] focus:outline-none focus:ring-2 focus:ring-[#C8102E] dark:border-[#24405E] dark:bg-[#122840] dark:text-slate-100 dark:placeholder:text-slate-400" />
+        <button type="submit" className="min-h-[44px] shrink-0 rounded-r-lg bg-[#C8102E] px-4 text-sm font-bold text-white hover:bg-[#A50D26]">Search</button>
       </form>
       {open && query.trim().length >= 2 && (
         <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xl dark:border-[#24405E] dark:bg-[#122840]">
           {results.length === 0 ? (
-            <p className="px-4 py-3 text-sm text-[#6B7280] dark:text-slate-400">No articles match &ldquo;{query.trim()}&rdquo;.</p>
+            <p className="px-4 py-3 text-sm text-[#4B5563] dark:text-slate-400">No articles match &ldquo;{query.trim()}&rdquo;.</p>
           ) : (
             results.map((a) => (
               <Link key={a.slug} to={articleUrl(a)} onClick={() => { setOpen(false); setQuery('') }} className="block border-b border-gray-100 px-4 py-3 last:border-b-0 hover:bg-gray-50 dark:border-[#24405E] dark:hover:bg-[#1A3550]">
                 <span className="block text-sm font-bold text-[#0F2A44] dark:text-slate-100">{a.title}</span>
-                <span className="mt-0.5 block text-xs text-[#6B7280] dark:text-slate-400">{a.excerpt}</span>
+                <span className="mt-0.5 block text-xs text-[#4B5563] dark:text-slate-400">{a.excerpt}</span>
               </Link>
             ))
           )}
           {results.length > 0 && (
-            <Link to={'/search?q=' + encodeURIComponent(query.trim())} onClick={() => setOpen(false)} className="block bg-gray-50 px-4 py-2.5 text-sm font-bold text-[#C8102E] dark:bg-[#0D2138]">See all results for &ldquo;{query.trim()}&rdquo;</Link>
+            <Link to={'/search?q=' + encodeURIComponent(query.trim())} onClick={() => setOpen(false)} className="flex min-h-[44px] items-center bg-gray-50 px-4 text-sm font-bold text-[#C8102E] dark:bg-[#0D2138]">See all results for &ldquo;{query.trim()}&rdquo;</Link>
           )}
         </div>
       )}
@@ -137,10 +137,10 @@ export function ShareButtons({ article }: { article: PublicArticle }) {
     setCopied(true)
     window.setTimeout(() => setCopied(false), 2000)
   }
-  const buttonClass = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#0F2A44]/20 bg-white text-[#0F2A44] hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E] dark:bg-[#122840] dark:text-slate-100 dark:hover:border-[#C8102E] dark:hover:text-white'
+  const buttonClass = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0F2A44]/20 bg-white text-[#0F2A44] hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E] dark:bg-[#122840] dark:text-slate-100 dark:hover:border-[#C8102E] dark:hover:text-white'
   return (
     <div className="flex items-center gap-1.5" aria-label="Share this article">
-      <button type="button" onClick={copyLink} aria-live="polite" aria-label={copied ? 'Copied' : 'Copy link'} title={copied ? 'Copied' : 'Copy link'} className={copied ? 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C8102E] text-white' : buttonClass}>
+      <button type="button" onClick={copyLink} aria-live="polite" aria-label={copied ? 'Copied' : 'Copy link'} title={copied ? 'Copied' : 'Copy link'} className={copied ? 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#C8102E] text-white' : buttonClass}>
         {copied ? (
           <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
         ) : (
@@ -265,11 +265,11 @@ export function ReaderArticleCard({ a }: { a: PublicArticle }) {
         {a.is_featured && (<span className="ml-2 bg-[#C8102E] text-white px-2 py-0.5 rounded normal-case tracking-normal">Featured</span>)}
       </p>
       <h3 className="text-xl font-bold mt-2 leading-snug"><Link to={articleUrl(a)} className="hover:underline">{a.title}</Link></h3>
-      <p className="text-[#6B7280] mt-2 dark:text-slate-400">{a.excerpt}</p>
+      <p className="text-[#4B5563] mt-2 dark:text-slate-400">{a.excerpt}</p>
       <div className="mt-3 flex items-center justify-between gap-2">
-        <p className="text-sm text-[#6B7280] dark:text-slate-400">{a.date} | {a.author}</p>
+        <p className="text-sm text-[#4B5563] dark:text-slate-400">{a.date} | {a.author}</p>
         {articleId != null && (
-          <button type="button" onClick={() => toggleSaved(articleId)} aria-pressed={saved} aria-label={(saved ? 'Remove bookmark for ' : 'Save for later: ') + a.title} className={saved ? 'shrink-0 rounded-full bg-[#C8102E] px-3 py-1 text-xs font-bold text-white hover:bg-[#A50D26]' : 'shrink-0 rounded-full border border-[#0F2A44]/20 px-3 py-1 text-xs font-bold text-[#0F2A44] hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E] dark:text-slate-100 dark:hover:border-[#C8102E] dark:hover:text-white'}>
+          <button type="button" onClick={() => toggleSaved(articleId)} aria-pressed={saved} aria-label={(saved ? 'Remove bookmark for ' : 'Save for later: ') + a.title} className={saved ? 'shrink-0 inline-flex min-h-[44px] items-center rounded-full bg-[#C8102E] px-4 text-xs font-bold text-white hover:bg-[#A50D26]' : 'shrink-0 inline-flex min-h-[44px] items-center rounded-full border border-[#0F2A44]/20 px-4 text-xs font-bold text-[#0F2A44] hover:border-[#C8102E] hover:text-[#C8102E] dark:border-[#24405E] dark:text-slate-100 dark:hover:border-[#C8102E] dark:hover:text-white'}>
             {saved ? 'Saved' : 'Save'}
           </button>
         )}
