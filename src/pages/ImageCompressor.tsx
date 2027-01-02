@@ -14,6 +14,7 @@ interface ImageItem {
   width: number
   height: number
   compressedUrl: string | null
+  compressedBlob: Blob | null
   compressedSize: number | null
   error: string | null
 }
@@ -112,9 +113,9 @@ export default function ImageCompressor() {
           const mime = format === 'original' ? item.type : format
           const blob = await compressImage(img, mime, quality / 100, maxWidth, maxHeight)
           if (item.compressedUrl) URL.revokeObjectURL(item.compressedUrl)
-          return { ...item, compressedUrl: URL.createObjectURL(blob), compressedSize: blob.size, error: null }
+          return { ...item, compressedUrl: URL.createObjectURL(blob), compressedBlob: blob, compressedSize: blob.size, error: null }
         } catch (e) {
-          return { ...item, error: e instanceof Error ? e.message : 'Compression failed.', compressedUrl: null, compressedSize: null }
+          return { ...item, error: e instanceof Error ? e.message : 'Compression failed.', compressedUrl: null, compressedBlob: null, compressedSize: null }
         }
       }),
     )
@@ -159,6 +160,7 @@ export default function ImageCompressor() {
       width: 0,
       height: 0,
       compressedUrl: null,
+      compressedBlob: null,
       compressedSize: null,
       error: null,
     }))
@@ -186,12 +188,13 @@ export default function ImageCompressor() {
     setItems(itemsRef.current.filter((i) => i.id !== id))
   }
 
-  const downloadItem = async (item: ImageItem) => {
-    if (!item.compressedUrl) return
-    const res = await fetch(item.compressedUrl)
-    const blob = await res.blob()
+  const downloadItem = (item: ImageItem) => {
+    // Download the stored Blob directly. Fetching the blob: preview URL is
+    // blocked by the site CSP (connect-src has no blob:), which silently
+    // broke this button.
+    if (!item.compressedBlob) return
     const mime = format === 'original' ? item.type : format
-    const url = URL.createObjectURL(blob)
+    const url = URL.createObjectURL(item.compressedBlob)
     const a = document.createElement('a')
     a.href = url
     a.download = outputName(item.name, mime)
